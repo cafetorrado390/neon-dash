@@ -478,6 +478,41 @@
             transform: scale(0.95);
         }
 
+        .restore-panel {
+            margin-top: 8px;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(0, 243, 255, 0.28);
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .restore-panel.open {
+            display: flex;
+        }
+
+        .restore-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .restore-save-btn {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8800 100%);
+            color: #050814;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 900;
+            padding: 0 14px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .restore-save-btn:active {
+            transform: scale(0.95);
+        }
+
         .controls-hint {
             font-size: 0.8rem;
             color: #cbd5e1;
@@ -541,7 +576,7 @@
 
         <!-- Tela Inicial -->
         <div class="overlay-screen" id="startScreen">
-            <div class="game-title">NEON DASH</div>
+            <div class="game-title" id="menuGameTitle">NEON DASH</div>
             <div class="game-subtitle">DESVIO ESPACIAL</div>
 
             <div class="card-panel">
@@ -560,6 +595,15 @@
                 <div class="stat-row" id="savedProgressRow" style="display: none;">
                     <span class="stat-label">PROGRESSO SALVO</span>
                     <span class="stat-value" id="savedProgressSummary" style="color: #ffaa00; font-size: 0.85rem;">NV. 0 • 0/300</span>
+                </div>
+
+                <!-- Painel Oculto de Restauração Única (Desbloqueado com 5 toques no título) -->
+                <div class="restore-panel" id="restorePanel">
+                    <span class="stat-label" style="color: #ffd700; text-align: left;">MIGRAÇÃO ÚNICA DE SAVE ANTIGO</span>
+                    <div class="restore-row">
+                        <input type="number" id="restoreScoreInput" class="pilot-input" min="1" placeholder="DIGITE SEU RECORDE...">
+                        <button type="button" class="restore-save-btn" id="confirmRestoreBtn">SALVAR</button>
+                    </div>
                 </div>
             </div>
 
@@ -867,12 +911,14 @@
         let bestLevel = 0;
         let totalCareerKills = 0;
         let savedProgress = null;
+        let hasUsedOneTimeRestore = false;
 
         try {
             playerName = localStorage.getItem('neonDashUsername') || 'PILOTO 01';
             highScore = parseInt(localStorage.getItem('neonDashHighScore') || '0', 10);
             bestLevel = parseInt(localStorage.getItem('neonDashBestLevel') || '0', 10);
             totalCareerKills = parseInt(localStorage.getItem('neonDashTotalKills') || '0', 10);
+            hasUsedOneTimeRestore = localStorage.getItem('neonDashOneTimeRestoreUsed') === 'true';
             const rawProgress = localStorage.getItem('neonDashSavedProgress');
             if (rawProgress) {
                 savedProgress = JSON.parse(rawProgress);
@@ -920,6 +966,10 @@
         const savedProgressRow = document.getElementById('savedProgressRow');
         const savedProgressSummary = document.getElementById('savedProgressSummary');
         const continueBtn = document.getElementById('continueBtn');
+        const menuGameTitle = document.getElementById('menuGameTitle');
+        const restorePanel = document.getElementById('restorePanel');
+        const restoreScoreInput = document.getElementById('restoreScoreInput');
+        const confirmRestoreBtn = document.getElementById('confirmRestoreBtn');
 
         const endScreenTitle = document.getElementById('endScreenTitle');
         const endScreenReason = document.getElementById('endScreenReason');
@@ -981,6 +1031,42 @@
             try {
                 localStorage.setItem('neonDashUsername', playerName);
             } catch (e) {}
+        });
+
+        // Desbloqueio secreto com 5 toques rápidos no título (apenas 1 vez na vida)
+        let titleTapCount = 0;
+        let titleTapTimer = null;
+        menuGameTitle.addEventListener('click', () => {
+            if (hasUsedOneTimeRestore) return;
+            titleTapCount++;
+            clearTimeout(titleTapTimer);
+            titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 2000);
+
+            if (titleTapCount >= 5) {
+                titleTapCount = 0;
+                restorePanel.classList.add('open');
+                restoreScoreInput.focus();
+            }
+        });
+
+        confirmRestoreBtn.addEventListener('click', () => {
+            if (hasUsedOneTimeRestore) return;
+            const parsedVal = parseInt(restoreScoreInput.value, 10);
+            if (!isNaN(parsedVal) && parsedVal > 0) {
+                if (parsedVal > highScore) {
+                    highScore = parsedVal;
+                }
+                hasUsedOneTimeRestore = true;
+                try {
+                    localStorage.setItem('neonDashHighScore', String(highScore));
+                    localStorage.setItem('neonDashOneTimeRestoreUsed', 'true');
+                } catch (e) {}
+
+                restorePanel.classList.remove('open');
+                restorePanel.remove();
+                refreshMenuProgressUI();
+                sound.playWeaponUpgrade();
+            }
         });
 
         refreshMenuProgressUI();
@@ -2053,7 +2139,7 @@
         }
 
         window.addEventListener('keydown', (e) => {
-            if (document.activeElement === playerNameInput) return;
+            if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
             if (e.key in keys) keys[e.key] = true;
         });
 
