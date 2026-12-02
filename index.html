@@ -1237,12 +1237,16 @@
         closeChangelogBtn.addEventListener('click', closeChangelog);
 
         renderChangelogModal();
+        let shouldShowChangelog = true;
         try {
             const lastSeenVersion = localStorage.getItem('neonDashLastSeenVersion');
-            if (lastSeenVersion !== UPDATE_INFO.version) {
-                openChangelog();
+            if (lastSeenVersion === UPDATE_INFO.version) {
+                shouldShowChangelog = false;
             }
         } catch (e) {}
+        if (shouldShowChangelog) {
+            openChangelog();
+        }
 
         function saveCurrentProgress() {
             if (gameState !== 'PLAYING') return;
@@ -2537,4 +2541,231 @@
 
                 let destroyedByBullet = false;
                 for (let j = bullets.length - 1; j >= 0; j--) {
-                    const b = bulle
+                    const b = bullets[j];
+                    const dist = Math.hypot(b.x - obs.x, b.y - obs.y);
+                    if (dist < obs.radius + b.radius) {
+                        bullets.splice(j, 1);
+                        createExplosion(b.x, b.y, b.color, 4);
+
+                        if (obs.hit(1)) {
+                            destroyedByBullet = true;
+                            asteroidsDestroyed++;
+                            hudDestroyedCount.textContent = asteroidsDestroyed;
+
+                            const newLevel = Math.floor(asteroidsDestroyed / 13);
+                            if (newLevel > currentLevel) {
+                                currentLevel = newLevel;
+                                hudLevelCount.textContent = currentLevel;
+                                sound.playWeaponUpgrade();
+                                addFloatingText(player.x, player.y - 44, `NÍVEL ${currentLevel}! TIROS +RÁPIDOS`, '#00ff88');
+                            }
+
+                            if (asteroidsDestroyed === 103 && !isHostileActive) {
+                                isHostileActive = true;
+                                hostileAlertTimer = 3.5;
+                                hudDestroyedContainer.classList.add('hostile-mode');
+                                hostileAlertBanner.classList.add('visible');
+                                screenShake = 18;
+                                sound.playHostileAlert();
+                            }
+
+                            const gained = obs.points * combo;
+                            score += gained;
+                            combo = Math.min(8, combo + 1);
+                            comboTimer = 3.2;
+                            updateComboHUD();
+                            saveCurrentProgress();
+
+                            sound.playExplosion();
+                            createExplosion(obs.x, obs.y, obs.color, 18);
+                            addFloatingText(obs.x, obs.y, `+${gained}`, '#ffd700');
+
+                            if (asteroidsDestroyed >= TARGET_DESTROYED) {
+                                obstacles.splice(i, 1);
+                                score += 5000;
+                                scoreDisplay.textContent = Math.floor(score);
+                                triggerEndGame(true, '300 INIMIGOS DESTRUÍDOS!');
+                                return;
+                            }
+                        } else {
+                            sound.playAsteroidHit();
+                        }
+                        break;
+                    }
+                }
+
+                if (destroyedByBullet) {
+                    obstacles.splice(i, 1);
+                    continue;
+                }
+
+                const playerDist = Math.hypot(obs.x - player.x, obs.y - player.y);
+                if (playerDist < obs.radius + player.radius * 0.8) {
+                    obstacles.splice(i, 1);
+                    createExplosion(obs.x, obs.y, obs.color, 20);
+                    const dead = player.takeDamage();
+                    if (dead) {
+                        triggerEndGame(false, 'NAVE DESTRUÍDA');
+                        return;
+                    }
+                }
+            }
+
+            for (let i = powerUps.length - 1; i >= 0; i--) {
+                const pu = powerUps[i];
+                pu.update(dt);
+
+                if (pu.y - pu.radius > height) {
+                    powerUps.splice(i, 1);
+                    continue;
+                }
+
+                const dist = Math.hypot(pu.x - player.x, pu.y - player.y);
+                if (dist < pu.radius + player.radius + 6) {
+                    powerUps.splice(i, 1);
+                    createExplosion(pu.x, pu.y, pu.color, 14);
+                    if (pu.type === 'health') {
+                        player.heal();
+                    } else if (pu.type === 'shield') {
+                        player.activateShield();
+                        addFloatingText(player.x, player.y - 35, 'ESCUDO ATIVO!', '#00f3ff');
+                    } else if (pu.type === 'weapon') {
+                        player.upgradeWeapon();
+                        const shotCount = player.weaponLevel === 2 ? 3 : 5;
+                        addFloatingText(player.x, player.y - 35, `DISPARO ${shotCount}x PERMANENTE!`, '#ffaa00');
+                    }
+                }
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update(dt);
+                if (particles[i].alpha <= 0) particles.splice(i, 1);
+            }
+
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                floatingTexts[i].update(dt);
+                if (floatingTexts[i].alpha <= 0) floatingTexts.splice(i, 1);
+            }
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            ctx.save();
+            if (screenShake > 0) {
+                const sx = (Math.random() - 0.5) * screenShake;
+                const sy = (Math.random() - 0.5) * screenShake;
+                ctx.translate(sx, sy);
+            }
+
+            stars.forEach(s => s.draw());
+
+            if (gameState === 'PLAYING' || gameState === 'GAMEOVER') {
+                powerUps.forEach(pu => pu.draw());
+                bullets.forEach(b => b.draw());
+                enemyBullets.forEach(eb => eb.draw());
+                obstacles.forEach(obs => obs.draw());
+                if (bossShip) {
+                    bossShip.draw();
+                }
+                allies.forEach(ally => ally.draw());
+                if (gameState === 'PLAYING') {
+                    player.draw();
+                }
+                particles.forEach(p => p.draw());
+                floatingTexts.forEach(ft => ft.draw());
+            }
+
+            ctx.restore();
+        }
+
+        let lastTime = performance.now();
+        function gameLoop(now) {
+            const dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+
+            update(dt);
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+            if (e.key in keys) keys[e.key] = true;
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key in keys) keys[e.key] = false;
+        });
+
+        canvas.addEventListener('touchstart', (e) => {
+            if (gameState !== 'PLAYING') return;
+            const touch = e.touches[0];
+            isDragging = true;
+            dragStartX = touch.clientX;
+            dragStartY = touch.clientY;
+            playerStartX = player.x;
+            playerStartY = player.y;
+        }, { passive: true });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (!isDragging || gameState !== 'PLAYING') return;
+            const touch = e.touches[0];
+            const dx = touch.clientX - dragStartX;
+            const dy = touch.clientY - dragStartY;
+            player.x = playerStartX + dx;
+            player.y = playerStartY + dy;
+        }, { passive: true });
+
+        canvas.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        canvas.addEventListener('mousedown', (e) => {
+            if (gameState !== 'PLAYING') return;
+            isDragging = true;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            playerStartX = player.x;
+            playerStartY = player.y;
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging || gameState !== 'PLAYING') return;
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            player.x = playerStartX + dx;
+            player.y = playerStartY + dy;
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+
+        document.getElementById('hudHomeBtn').addEventListener('click', saveAndReturnToMenu);
+        document.getElementById('startBtn').addEventListener('click', () => startGame(false));
+        continueBtn.addEventListener('click', () => startGame(true));
+        document.getElementById('playAgainBtn').addEventListener('click', () => startGame(false));
+        document.getElementById('backToMenuBtn').addEventListener('click', returnToMenu);
+
+        document.getElementById('soundToggleBtn').addEventListener('click', () => {
+            sound.init();
+            const isMuted = sound.toggleMute();
+            document.getElementById('soundOnIcon').style.display = isMuted ? 'none' : 'block';
+            document.getElementById('soundOffIcon').style.display = isMuted ? 'block' : 'none';
+        });
+
+        window.addEventListener('beforeunload', () => {
+            if (gameState === 'PLAYING') {
+                saveCurrentProgress();
+            }
+        });
+
+        window.onload = function () {
+            lastTime = performance.now();
+            requestAnimationFrame(gameLoop);
+        };
+    </script>
+</body>
+</html>
+```
