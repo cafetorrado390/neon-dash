@@ -66,6 +66,32 @@
             gap: 4px;
         }
 
+        .hud-home-btn {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.78);
+            border: 1px solid rgba(0, 243, 255, 0.45);
+            color: #00f3ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            margin-bottom: 4px;
+            width: fit-content;
+            box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
+            transition: transform 0.15s ease, background 0.2s;
+        }
+
+        .hud-home-btn:active {
+            transform: scale(0.92);
+            background: rgba(0, 243, 255, 0.22);
+        }
+
         .score-box {
             font-family: 'Orbitron', sans-serif;
             font-size: 1.75rem;
@@ -241,46 +267,6 @@
         .hostile-banner.visible {
             opacity: 1;
             transform: translateX(-50%) scale(1);
-        }
-
-        /* Controles Virtuais Inferiores */
-        .touch-controls {
-            position: absolute;
-            bottom: 20px;
-            left: 0;
-            width: 100%;
-            padding: 0 24px;
-            display: flex;
-            justify-content: space-between;
-            pointer-events: none;
-            z-index: 10;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .touch-controls.active {
-            opacity: 1;
-        }
-
-        .touch-btn {
-            width: 68px;
-            height: 68px;
-            border-radius: 50%;
-            background: rgba(0, 243, 255, 0.08);
-            border: 2px solid rgba(0, 243, 255, 0.28);
-            color: rgba(0, 243, 255, 0.75);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            pointer-events: auto;
-            backdrop-filter: blur(4px);
-            transition: transform 0.1s, background 0.15s;
-        }
-
-        .touch-btn:active, .touch-btn.pressed {
-            background: rgba(0, 243, 255, 0.25);
-            border-color: #00f3ff;
-            transform: scale(0.92);
         }
 
         /* Telas Sobrepostas (Menu e Fim de Jogo) */
@@ -532,6 +518,10 @@
         <!-- HUD Durante o Jogo -->
         <div class="hud" id="hud">
             <div class="hud-stats">
+                <button class="hud-home-btn" id="hudHomeBtn" title="Salvar e Voltar ao Início">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                    INÍCIO
+                </button>
                 <div class="hud-highscore" style="color: #00ff88; font-family: 'Orbitron', sans-serif;">PILOTO: <span id="hudPilotName">PILOTO 01</span></div>
                 <div class="score-box" id="scoreDisplay">0</div>
                 <div class="hud-highscore">RECORDE: <span id="hudHighScore">0</span></div>
@@ -564,16 +554,6 @@
         <!-- Alerta de Modo Overdrive -->
         <div class="hostile-banner" id="hostileAlertBanner">⚠ ALERTA: OVERDRIVE INIMIGO ATIVADO!</div>
 
-        <!-- Controles Virtuais Inferiores -->
-        <div class="touch-controls" id="touchControls">
-            <button class="touch-btn" id="btnLeft" aria-label="Mover para esquerda">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            </button>
-            <button class="touch-btn" id="btnRight" aria-label="Mover para direita">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-            </button>
-        </div>
-
         <!-- Tela Inicial -->
         <div class="overlay-screen" id="startScreen">
             <div class="game-title" id="menuGameTitle">NEON DASH</div>
@@ -589,8 +569,12 @@
                     <span class="stat-value highlight" id="menuHighScore">0</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">MELHOR NÍVEL / ABATES</span>
-                    <span class="stat-value" id="menuCareerStats" style="color: #00ff88;">NV. 0 • 0</span>
+                    <span class="stat-label">NÍVEL ALCANÇADO</span>
+                    <span class="stat-value" id="menuBestLevel" style="color: #00ff88;">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">ABATES</span>
+                    <span class="stat-value" id="menuTotalKills" style="color: #00f3ff;">0</span>
                 </div>
                 <div class="stat-row" id="savedProgressRow" style="display: none;">
                     <span class="stat-label">PROGRESSO SALVO</span>
@@ -944,7 +928,6 @@
         let allySpawnTimer = 23.0;
 
         const hud = document.getElementById('hud');
-        const touchControls = document.getElementById('touchControls');
         const startScreen = document.getElementById('startScreen');
         const gameOverScreen = document.getElementById('gameOverScreen');
         const hudPilotName = document.getElementById('hudPilotName');
@@ -962,7 +945,8 @@
 
         const playerNameInput = document.getElementById('playerNameInput');
         const menuHighScore = document.getElementById('menuHighScore');
-        const menuCareerStats = document.getElementById('menuCareerStats');
+        const menuBestLevel = document.getElementById('menuBestLevel');
+        const menuTotalKills = document.getElementById('menuTotalKills');
         const savedProgressRow = document.getElementById('savedProgressRow');
         const savedProgressSummary = document.getElementById('savedProgressSummary');
         const continueBtn = document.getElementById('continueBtn');
@@ -1012,7 +996,8 @@
             hudPilotName.textContent = playerName;
             menuHighScore.textContent = highScore;
             hudHighScore.textContent = highScore;
-            menuCareerStats.textContent = `NV. ${bestLevel} • ${totalCareerKills} ABATES`;
+            menuBestLevel.textContent = bestLevel;
+            menuTotalKills.textContent = totalCareerKills;
 
             if (savedProgress && savedProgress.asteroidsDestroyed < TARGET_DESTROYED && savedProgress.lives > 0) {
                 savedProgressRow.style.display = 'flex';
@@ -1796,7 +1781,6 @@
             startScreen.classList.add('hidden');
             gameOverScreen.classList.add('hidden');
             hud.classList.add('active');
-            touchControls.classList.add('active');
         }
 
         function triggerEndGame(isVictory = false, reasonText = 'NAVE DESTRUÍDA') {
@@ -1822,7 +1806,6 @@
             endPilotDisplay.textContent = `PILOTO: ${playerName}`;
 
             hud.classList.remove('active');
-            touchControls.classList.remove('active');
             hostileAlertBanner.classList.remove('visible');
 
             const finalPts = Math.floor(score);
@@ -1865,10 +1848,30 @@
             gameState = 'MENU';
             gameOverScreen.classList.add('hidden');
             hud.classList.remove('active');
-            touchControls.classList.remove('active');
             hostileAlertBanner.classList.remove('visible');
             refreshMenuProgressUI();
             startScreen.classList.remove('hidden');
+        }
+
+        function saveAndReturnToMenu() {
+            if (gameState === 'PLAYING') {
+                if (currentLevel > bestLevel) {
+                    bestLevel = currentLevel;
+                }
+                if (asteroidsDestroyed > totalCareerKills) {
+                    totalCareerKills = asteroidsDestroyed;
+                }
+                if (Math.floor(score) > highScore) {
+                    highScore = Math.floor(score);
+                }
+                try {
+                    localStorage.setItem('neonDashHighScore', String(highScore));
+                    localStorage.setItem('neonDashBestLevel', String(bestLevel));
+                    localStorage.setItem('neonDashTotalKills', String(totalCareerKills));
+                } catch (e) {}
+                saveCurrentProgress();
+            }
+            returnToMenu();
         }
 
         function update(dt) {
@@ -2191,31 +2194,7 @@
             isDragging = false;
         });
 
-        const btnLeft = document.getElementById('btnLeft');
-        const btnRight = document.getElementById('btnRight');
-
-        function bindVirtualButton(btn, keyName) {
-            const press = (e) => {
-                e.preventDefault();
-                keys[keyName] = true;
-                btn.classList.add('pressed');
-            };
-            const release = (e) => {
-                e.preventDefault();
-                keys[keyName] = false;
-                btn.classList.remove('pressed');
-            };
-            btn.addEventListener('touchstart', press, { passive: false });
-            btn.addEventListener('touchend', release, { passive: false });
-            btn.addEventListener('touchcancel', release, { passive: false });
-            btn.addEventListener('mousedown', press);
-            btn.addEventListener('mouseup', release);
-            btn.addEventListener('mouseleave', release);
-        }
-
-        bindVirtualButton(btnLeft, 'ArrowLeft');
-        bindVirtualButton(btnRight, 'ArrowRight');
-
+        document.getElementById('hudHomeBtn').addEventListener('click', saveAndReturnToMenu);
         document.getElementById('startBtn').addEventListener('click', () => startGame(false));
         continueBtn.addEventListener('click', () => startGame(true));
         document.getElementById('playAgainBtn').addEventListener('click', () => startGame(false));
