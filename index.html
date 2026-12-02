@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Neon Dash: Desvio Espacial</title>
+    <title>Neon Dash: Desvio Espacial 16-Bit</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
         * {
             box-sizing: border-box;
@@ -15,14 +15,15 @@
             user-select: none;
             -webkit-user-select: none;
             -webkit-touch-callout: none;
+            image-rendering: pixelated;
         }
 
         html, body {
             width: 100%;
             height: 100%;
             overflow: hidden;
-            background-color: #050814;
-            font-family: 'Inter', sans-serif;
+            background-color: #070913;
+            font-family: 'Press Start 2P', monospace;
             color: #ffffff;
             touch-action: none;
         }
@@ -32,29 +33,46 @@
             width: 100vw;
             height: 100vh;
             overflow: hidden;
-            background: radial-gradient(circle at 50% 30%, #0f1736 0%, #050814 100%);
+            background: #070913;
+        }
+
+        /* Efeito sutil de linhas de TV Arcade (CRT Scanlines) */
+        #gameContainer::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: repeating-linear-gradient(
+                to bottom,
+                rgba(0, 0, 0, 0) 0px,
+                rgba(0, 0, 0, 0) 3px,
+                rgba(0, 0, 0, 0.22) 4px
+            );
+            pointer-events: none;
+            z-index: 50;
         }
 
         canvas {
             display: block;
             width: 100%;
             height: 100%;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
         }
 
-        /* HUD Superior */
+        /* HUD Superior Pixel Art */
         .hud {
             position: absolute;
             top: 0;
             left: 0;
             width: 100%;
-            padding: 14px 18px;
+            padding: 12px 14px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             pointer-events: none;
             z-index: 10;
             opacity: 0;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.2s steps(4);
         }
 
         .hud.active {
@@ -64,7 +82,7 @@
         .hud-stats {
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 6px;
         }
 
         .hud-home-btn {
@@ -72,75 +90,70 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(15, 23, 42, 0.78);
-            border: 1px solid rgba(0, 243, 255, 0.45);
+            background: #111827;
+            border: 3px solid #00f3ff;
+            box-shadow: 3px 3px 0px #000000;
             color: #00f3ff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 6px 12px;
-            border-radius: 999px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.58rem;
+            padding: 6px 10px;
+            border-radius: 0;
             cursor: pointer;
-            backdrop-filter: blur(6px);
             margin-bottom: 4px;
             width: fit-content;
-            box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
-            transition: transform 0.15s ease, background 0.2s;
         }
 
         .hud-home-btn:active {
-            transform: scale(0.92);
-            background: rgba(0, 243, 255, 0.22);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000000;
         }
 
         .score-box {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.75rem;
-            font-weight: 900;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 1.25rem;
             color: #00f3ff;
-            text-shadow: 0 0 12px rgba(0, 243, 255, 0.7);
-            line-height: 1.1;
+            text-shadow: 3px 3px 0px #000000;
+            line-height: 1.2;
         }
 
         .hud-highscore {
-            font-size: 0.75rem;
+            font-size: 0.56rem;
             color: #94a3b8;
-            font-weight: 600;
-            letter-spacing: 0.05em;
+            text-shadow: 2px 2px 0px #000000;
+            letter-spacing: 0.04em;
         }
 
         .hud-destroyed {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
-            font-weight: 700;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.58rem;
             color: #e2e8f0;
-            letter-spacing: 0.04em;
+            text-shadow: 2px 2px 0px #000000;
+            line-height: 1.3;
         }
 
         .hud-destroyed.hostile-mode {
             color: #ff2a6d;
-            text-shadow: 0 0 8px rgba(255, 42, 109, 0.8);
-            animation: pulseText 0.9s infinite alternate;
+            animation: pulseText 0.6s steps(2) infinite alternate;
         }
 
         @keyframes pulseText {
-            from { opacity: 0.75; }
-            to { opacity: 1; transform: scale(1.03); }
+            from { opacity: 0.65; }
+            to { opacity: 1; }
         }
 
         .combo-badge {
             display: inline-block;
-            background: linear-gradient(90deg, #ff007f, #ff8800);
+            background: #ff007f;
+            border: 2px solid #ffffff;
+            box-shadow: 3px 3px 0px #000000;
             color: #fff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border-radius: 999px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.56rem;
+            padding: 4px 8px;
+            border-radius: 0;
             margin-top: 2px;
-            box-shadow: 0 0 12px rgba(255, 0, 127, 0.6);
             transform: scale(0);
-            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.15s steps(3);
             width: fit-content;
         }
 
@@ -158,52 +171,49 @@
         .top-controls-row {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             pointer-events: auto;
         }
 
         .lives-container {
             display: flex;
-            gap: 6px;
-            background: rgba(15, 23, 42, 0.65);
-            padding: 6px 10px;
-            border-radius: 999px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(6px);
+            gap: 5px;
+            background: #111827;
+            padding: 6px 8px;
+            border-radius: 0;
+            border: 3px solid #334155;
+            box-shadow: 3px 3px 0px #000000;
         }
 
         .heart-icon {
-            width: 20px;
-            height: 20px;
+            width: 16px;
+            height: 16px;
             fill: #ff2a6d;
-            filter: drop-shadow(0 0 6px rgba(255, 42, 109, 0.8));
-            transition: all 0.25s ease;
+            transition: all 0.15s steps(2);
         }
 
         .heart-icon.lost {
             fill: #334155;
-            filter: none;
-            transform: scale(0.8);
             opacity: 0.45;
         }
 
         .sound-btn {
-            background: rgba(15, 23, 42, 0.75);
-            border: 1px solid rgba(0, 243, 255, 0.35);
+            background: #111827;
+            border: 3px solid #00f3ff;
+            box-shadow: 3px 3px 0px #000000;
             color: #00f3ff;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
+            width: 34px;
+            height: 34px;
+            border-radius: 0;
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            backdrop-filter: blur(6px);
-            transition: transform 0.15s ease, background 0.2s;
         }
 
         .sound-btn:active {
-            transform: scale(0.9);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000000;
         }
 
         /* Status de Arma e Escudo */
@@ -211,29 +221,28 @@
             display: flex;
             flex-direction: column;
             align-items: flex-end;
-            gap: 5px;
+            gap: 6px;
         }
 
         .weapon-status {
-            background: rgba(255, 170, 0, 0.16);
-            border: 1px solid rgba(255, 170, 0, 0.5);
-            border-radius: 999px;
-            padding: 4px 12px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
+            background: #1e1b10;
+            border: 2px solid #ffaa00;
+            box-shadow: 3px 3px 0px #000000;
+            border-radius: 0;
+            padding: 5px 8px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.52rem;
             color: #ffaa00;
-            text-shadow: 0 0 8px rgba(255, 170, 0, 0.6);
         }
 
         .shield-status {
-            background: rgba(0, 243, 255, 0.16);
-            border: 1px solid rgba(0, 243, 255, 0.5);
-            border-radius: 999px;
-            padding: 4px 12px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
+            background: #092029;
+            border: 2px solid #00f3ff;
+            box-shadow: 3px 3px 0px #000000;
+            border-radius: 0;
+            padding: 5px 8px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.52rem;
             color: #00f3ff;
             display: none;
         }
@@ -245,22 +254,20 @@
         /* Banner de Alerta Hostil */
         .hostile-banner {
             position: absolute;
-            top: 120px;
+            top: 132px;
             left: 50%;
             transform: translateX(-50%) scale(0.8);
-            background: rgba(255, 42, 109, 0.2);
-            border: 2px solid #ff2a6d;
+            background: #2b0916;
+            border: 3px solid #ff2a6d;
+            box-shadow: 4px 4px 0px #000000;
             color: #ff2a6d;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 900;
-            padding: 8px 18px;
-            border-radius: 999px;
-            text-shadow: 0 0 10px rgba(255, 42, 109, 0.9);
-            box-shadow: 0 0 24px rgba(255, 42, 109, 0.45);
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.62rem;
+            padding: 10px 14px;
+            border-radius: 0;
             pointer-events: none;
             opacity: 0;
-            transition: all 0.3s ease;
+            transition: all 0.2s steps(3);
             z-index: 15;
             white-space: nowrap;
         }
@@ -274,16 +281,15 @@
         .overlay-screen {
             position: absolute;
             inset: 0;
-            background: rgba(5, 8, 20, 0.88);
-            backdrop-filter: blur(10px);
+            background: rgba(7, 9, 19, 0.92);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 18px;
+            padding: 16px;
             text-align: center;
             z-index: 20;
-            transition: opacity 0.3s ease;
+            transition: opacity 0.2s steps(4);
         }
 
         .overlay-screen.hidden {
@@ -294,99 +300,90 @@
         .version-badge-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            background: rgba(0, 243, 255, 0.12);
-            border: 1px solid rgba(0, 243, 255, 0.4);
+            gap: 8px;
+            background: #111827;
+            border: 3px solid #00f3ff;
+            box-shadow: 3px 3px 0px #000000;
             color: #00f3ff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.68rem;
-            font-weight: 700;
-            padding: 5px 12px;
-            border-radius: 999px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.56rem;
+            padding: 7px 12px;
+            border-radius: 0;
             cursor: pointer;
-            margin-bottom: 10px;
-            letter-spacing: 0.06em;
-            box-shadow: 0 0 14px rgba(0, 243, 255, 0.2);
-            transition: transform 0.15s ease, background 0.2s;
+            margin-bottom: 14px;
         }
 
         .version-badge-btn:active {
-            transform: scale(0.94);
-            background: rgba(0, 243, 255, 0.24);
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000000;
         }
 
         .game-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: clamp(1.9rem, 7vw, 3.2rem);
-            font-weight: 900;
-            background: linear-gradient(135deg, #00f3ff 0%, #bd00ff 50%, #ff2a6d 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 4px;
-            letter-spacing: 0.04em;
-            filter: drop-shadow(0 0 18px rgba(0, 243, 255, 0.35));
+            font-family: 'Press Start 2P', monospace;
+            font-size: clamp(1.45rem, 6vw, 2.4rem);
+            color: #00f3ff;
+            text-shadow: 4px 4px 0px #ff2a6d, 7px 7px 0px #000000;
+            margin-bottom: 10px;
+            line-height: 1.25;
         }
 
         .game-subtitle {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: #94a3b8;
-            letter-spacing: 0.15em;
-            margin-bottom: 14px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.68rem;
+            color: #ffaa00;
+            text-shadow: 2px 2px 0px #000000;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
         }
 
         .card-panel {
-            background: rgba(15, 23, 42, 0.82);
-            border: 1px solid rgba(0, 243, 255, 0.28);
-            border-radius: 20px;
-            padding: 14px 18px;
+            background: #111827;
+            border: 4px solid #00f3ff;
+            box-shadow: 6px 6px 0px #000000;
+            border-radius: 0;
+            padding: 14px 16px;
             width: 100%;
             max-width: 360px;
-            margin-bottom: 14px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            margin-bottom: 16px;
         }
 
         .pilot-input-group {
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 6px;
-            margin-bottom: 8px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #1e293b;
         }
 
         .pilot-input {
             width: 100%;
             height: 42px;
-            background: rgba(5, 8, 20, 0.9);
-            border: 1.5px solid rgba(0, 243, 255, 0.45);
-            border-radius: 12px;
-            padding: 8px 14px;
-            color: #00f3ff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.95rem;
-            font-weight: 700;
-            letter-spacing: 0.06em;
+            background: #070913;
+            border: 3px solid #00f3ff;
+            box-shadow: inset 3px 3px 0px #000000;
+            border-radius: 0;
+            padding: 8px 10px;
+            color: #00ff88;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.78rem;
             text-transform: uppercase;
             outline: none;
             user-select: text;
             -webkit-user-select: text;
-            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .pilot-input:focus {
             border-color: #00ff88;
-            box-shadow: 0 0 14px rgba(0, 255, 136, 0.35);
         }
 
         .stat-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            padding: 8px 0;
+            border-bottom: 2px dashed #1e293b;
         }
 
         .stat-row:last-child {
@@ -394,17 +391,17 @@
         }
 
         .stat-label {
-            font-size: 0.78rem;
+            font-size: 0.58rem;
             color: #94a3b8;
-            font-weight: 600;
+            line-height: 1.4;
         }
 
         .stat-value {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.98rem;
-            font-weight: 700;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.72rem;
             color: #ffffff;
             min-height: 1.2em;
+            text-shadow: 2px 2px 0px #000000;
         }
 
         .stat-value.highlight {
@@ -415,43 +412,39 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
             width: 100%;
             max-width: 360px;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .primary-btn {
-            background: linear-gradient(135deg, #00f3ff 0%, #0077ff 100%);
-            color: #050814;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 900;
-            padding: 13px 30px;
+            background: #00f3ff;
+            color: #070913;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.82rem;
+            padding: 14px 20px;
             width: 100%;
-            border: none;
-            border-radius: 999px;
+            border: 4px solid #ffffff;
+            box-shadow: 5px 5px 0px #000000;
+            border-radius: 0;
             cursor: pointer;
-            box-shadow: 0 0 25px rgba(0, 243, 255, 0.55);
-            transition: transform 0.15s ease, box-shadow 0.2s ease;
-            letter-spacing: 0.08em;
+            line-height: 1.3;
         }
 
         .continue-btn {
-            background: linear-gradient(135deg, #00ff88 0%, #00b862 100%);
-            color: #050814;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.98rem;
-            font-weight: 900;
-            padding: 12px 26px;
+            background: #00ff88;
+            color: #070913;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.78rem;
+            padding: 13px 18px;
             width: 100%;
-            border: none;
-            border-radius: 999px;
+            border: 4px solid #ffffff;
+            box-shadow: 5px 5px 0px #000000;
+            border-radius: 0;
             cursor: pointer;
-            box-shadow: 0 0 22px rgba(0, 255, 136, 0.5);
-            transition: transform 0.15s ease, box-shadow 0.2s ease;
-            letter-spacing: 0.06em;
             display: none;
+            line-height: 1.3;
         }
 
         .continue-btn.visible {
@@ -459,43 +452,28 @@
         }
 
         .secondary-btn {
-            background: rgba(15, 23, 42, 0.85);
+            background: #111827;
             color: #00f3ff;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.98rem;
-            font-weight: 700;
-            padding: 13px 28px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.75rem;
+            padding: 13px 18px;
             width: 100%;
-            border: 1.5px solid rgba(0, 243, 255, 0.55);
-            border-radius: 999px;
+            border: 3px solid #00f3ff;
+            box-shadow: 5px 5px 0px #000000;
+            border-radius: 0;
             cursor: pointer;
-            box-shadow: 0 0 18px rgba(0, 243, 255, 0.2);
-            transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
-            letter-spacing: 0.06em;
+            line-height: 1.3;
         }
 
-        .secondary-btn:hover {
-            background: rgba(0, 243, 255, 0.15);
-            box-shadow: 0 0 24px rgba(0, 243, 255, 0.45);
-        }
-
-        .secondary-btn:active {
-            transform: scale(0.95);
-        }
-
-        .primary-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.8);
-        }
-
-        .continue-btn:active, .primary-btn:active {
-            transform: scale(0.95);
+        .continue-btn:active, .primary-btn:active, .secondary-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0px #000000;
         }
 
         .restore-panel {
-            margin-top: 8px;
+            margin-top: 10px;
             padding-top: 10px;
-            border-top: 1px dashed rgba(0, 243, 255, 0.28);
+            border-top: 3px dashed #334155;
             display: none;
             flex-direction: column;
             gap: 8px;
@@ -511,62 +489,57 @@
         }
 
         .restore-save-btn {
-            background: linear-gradient(135deg, #ffd700 0%, #ff8800 100%);
-            color: #050814;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 900;
-            padding: 0 14px;
-            border: none;
-            border-radius: 12px;
+            background: #ffd700;
+            color: #070913;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.62rem;
+            padding: 0 12px;
+            border: 3px solid #ffffff;
+            box-shadow: 3px 3px 0px #000000;
+            border-radius: 0;
             cursor: pointer;
             white-space: nowrap;
         }
 
-        .restore-save-btn:active {
-            transform: scale(0.95);
-        }
-
         .controls-hint {
-            font-size: 0.76rem;
+            font-size: 0.56rem;
             color: #cbd5e1;
-            line-height: 1.42;
+            line-height: 1.65;
             max-width: 360px;
-            background: rgba(255, 255, 255, 0.04);
-            padding: 8px 14px;
-            border-radius: 14px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #111827;
+            padding: 10px 12px;
+            border-radius: 0;
+            border: 3px solid #334155;
+            box-shadow: 4px 4px 0px #000000;
         }
 
         .record-holder-box {
-            margin-top: 9px;
+            margin-top: 10px;
             width: 100%;
             max-width: 360px;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(255, 215, 0, 0.45);
-            border-radius: 14px;
-            padding: 8px 14px;
-            box-shadow: 0 0 18px rgba(255, 215, 0, 0.16);
+            background: #1a1508;
+            border: 3px solid #ffd700;
+            box-shadow: 4px 4px 0px #000000;
+            border-radius: 0;
+            padding: 10px 12px;
         }
 
         .record-holder-header {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            font-weight: 700;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.55rem;
             color: #ffd700;
-            letter-spacing: 0.06em;
-            margin-bottom: 5px;
-            text-shadow: 0 0 8px rgba(255, 215, 0, 0.45);
+            margin-bottom: 8px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 0px #000000;
         }
 
         .record-holder-grid {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 8px;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.74rem;
-            font-weight: 700;
+            gap: 6px;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.52rem;
             color: #e2e8f0;
         }
 
@@ -574,16 +547,15 @@
         .changelog-modal {
             position: absolute;
             inset: 0;
-            background: rgba(5, 8, 20, 0.92);
-            backdrop-filter: blur(12px);
+            background: rgba(7, 9, 19, 0.94);
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 18px;
             z-index: 40;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.25s ease;
+            transition: opacity 0.2s steps(3);
         }
 
         .changelog-modal.visible {
@@ -592,42 +564,34 @@
         }
 
         .changelog-card {
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(8, 13, 28, 0.98) 100%);
-            border: 1.5px solid #00f3ff;
-            border-radius: 22px;
-            padding: 22px 20px;
+            background: #111827;
+            border: 4px solid #00f3ff;
+            box-shadow: 8px 8px 0px #000000;
+            border-radius: 0;
+            padding: 18px 16px;
             width: 100%;
             max-width: 360px;
-            box-shadow: 0 0 35px rgba(0, 243, 255, 0.35);
             text-align: left;
-            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        @keyframes popIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
         }
 
         .changelog-tag {
             display: inline-block;
-            background: linear-gradient(90deg, #00f3ff, #00ff88);
-            color: #050814;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.68rem;
-            font-weight: 900;
-            padding: 4px 10px;
-            border-radius: 999px;
-            margin-bottom: 8px;
-            letter-spacing: 0.08em;
+            background: #00ff88;
+            color: #070913;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.55rem;
+            padding: 5px 8px;
+            border: 2px solid #ffffff;
+            margin-bottom: 10px;
         }
 
         .changelog-title {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 900;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.85rem;
             color: #ffffff;
-            margin-bottom: 12px;
-            letter-spacing: 0.04em;
+            margin-bottom: 14px;
+            line-height: 1.4;
+            text-shadow: 2px 2px 0px #000000;
         }
 
         .changelog-list {
@@ -636,26 +600,25 @@
             flex-direction: column;
             gap: 10px;
             margin-bottom: 18px;
-            max-height: 48vh;
+            max-height: 46vh;
             overflow-y: auto;
         }
 
         .changelog-list li {
             display: flex;
             align-items: flex-start;
-            gap: 9px;
-            font-size: 0.84rem;
+            gap: 8px;
+            font-size: 0.56rem;
             color: #e2e8f0;
-            line-height: 1.4;
-            background: rgba(255, 255, 255, 0.04);
+            line-height: 1.6;
+            background: #070913;
             padding: 8px 10px;
-            border-radius: 10px;
-            border-left: 3px solid #00ff88;
+            border: 2px solid #1e293b;
+            border-left: 4px solid #00ff88;
         }
 
         .changelog-bullet {
             color: #00f3ff;
-            font-weight: 900;
             flex-shrink: 0;
         }
     </style>
@@ -770,9 +733,9 @@
 
         <!-- Tela de Game Over / Vitória -->
         <div class="overlay-screen hidden" id="gameOverScreen">
-            <div class="game-title" id="endScreenTitle" style="background: linear-gradient(135deg, #ff2a6d, #ff8800); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">FIM DE JOGO</div>
+            <div class="game-title" id="endScreenTitle" style="color: #ff2a6d; text-shadow: 4px 4px 0px #ffaa00, 7px 7px 0px #000000;">FIM DE JOGO</div>
             <div class="game-subtitle" id="endScreenReason" style="color: #94a3b8; margin-bottom: 6px;">NAVE DESTRUÍDA</div>
-            <div class="game-subtitle" id="endPilotDisplay" style="color: #00f3ff; font-size: 0.8rem; margin-bottom: 8px;"></div>
+            <div class="game-subtitle" id="endPilotDisplay" style="color: #00f3ff; font-size: 0.65rem; margin-bottom: 8px;"></div>
             <div class="game-subtitle" id="newRecordBadge" style="color: #ffd700; display: none;">★ NOVO RECORDE! ★</div>
 
             <div class="card-panel">
@@ -817,19 +780,8 @@
 
     <script>
         // =====================================================================
-        // CONFIGURAÇÃO DE VERSÃO E NOVIDADES (EDITE AQUI A CADA ATUALIZAÇÃO!)
+        // MOTOR DE ÁUDIO SINTETIZADO (8-BIT / ARCADE)
         // =====================================================================
-        const UPDATE_INFO = {
-            version: '1.2',
-            title: 'NOVIDADES DA ATUALIZAÇÃO',
-            notes: [
-                'Nova Nave-Mãe Chefão aos 100 abates com 1.000 de vida e disparos quádruplos!',
-                'Perfis individuais de piloto: digite seu nome para carregar seu recorde pessoal, nível e abates.',
-                'Placar de Recorde Atual destacado na tela inicial.',
-                'Botão INÍCIO durante a partida para salvar o progresso e voltar ao menu.'
-            ]
-        };
-
         class SoundEngine {
             constructor() {
                 this.ctx = null;
@@ -859,11 +811,11 @@
                     const now = this.ctx.currentTime;
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
-                    osc.type = 'sawtooth';
+                    osc.type = 'square';
                     const startFreq = 780 + level * 90;
                     osc.frequency.setValueAtTime(startFreq, now);
                     osc.frequency.exponentialRampToValueAtTime(180, now + 0.08);
-                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.setValueAtTime(0.04, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
                     osc.connect(gain);
                     gain.connect(this.ctx.destination);
@@ -881,7 +833,7 @@
                     osc.type = 'square';
                     osc.frequency.setValueAtTime(340, now);
                     osc.frequency.exponentialRampToValueAtTime(110, now + 0.14);
-                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.setValueAtTime(0.04, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
                     osc.connect(gain);
                     gain.connect(this.ctx.destination);
@@ -917,7 +869,7 @@
                     osc.type = 'sawtooth';
                     osc.frequency.setValueAtTime(160, now);
                     osc.frequency.exponentialRampToValueAtTime(28, now + 0.26);
-                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.setValueAtTime(0.15, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
                     osc.connect(gain);
                     gain.connect(this.ctx.destination);
@@ -933,9 +885,9 @@
                     [523.25, 659.25, 783.99].forEach((freq, i) => {
                         const osc = this.ctx.createOscillator();
                         const gain = this.ctx.createGain();
-                        osc.type = 'sine';
+                        osc.type = 'square';
                         osc.frequency.setValueAtTime(freq, now + i * 0.07);
-                        gain.gain.setValueAtTime(0.11, now + i * 0.07);
+                        gain.gain.setValueAtTime(0.08, now + i * 0.07);
                         gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.16);
                         osc.connect(gain);
                         gain.connect(this.ctx.destination);
@@ -951,10 +903,10 @@
                     const now = this.ctx.currentTime;
                     const osc = this.ctx.createOscillator();
                     const gain = this.ctx.createGain();
-                    osc.type = 'sine';
+                    osc.type = 'square';
                     osc.frequency.setValueAtTime(320, now);
                     osc.frequency.exponentialRampToValueAtTime(880, now + 0.25);
-                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.setValueAtTime(0.09, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
                     osc.connect(gain);
                     gain.connect(this.ctx.destination);
@@ -970,9 +922,9 @@
                     [440, 554.37, 659.25, 880].forEach((freq, i) => {
                         const osc = this.ctx.createOscillator();
                         const gain = this.ctx.createGain();
-                        osc.type = 'triangle';
+                        osc.type = 'square';
                         osc.frequency.setValueAtTime(freq, now + i * 0.06);
-                        gain.gain.setValueAtTime(0.12, now + i * 0.06);
+                        gain.gain.setValueAtTime(0.09, now + i * 0.06);
                         gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.18);
                         osc.connect(gain);
                         gain.connect(this.ctx.destination);
@@ -991,7 +943,7 @@
                     osc.type = 'sawtooth';
                     osc.frequency.setValueAtTime(190, now);
                     osc.frequency.linearRampToValueAtTime(55, now + 0.3);
-                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.setValueAtTime(0.18, now);
                     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
                     osc.connect(gain);
                     gain.connect(this.ctx.destination);
@@ -1007,10 +959,10 @@
                     for (let i = 0; i < 3; i++) {
                         const osc = this.ctx.createOscillator();
                         const gain = this.ctx.createGain();
-                        osc.type = 'sawtooth';
+                        osc.type = 'square';
                         osc.frequency.setValueAtTime(620, now + i * 0.22);
                         osc.frequency.linearRampToValueAtTime(420, now + i * 0.22 + 0.16);
-                        gain.gain.setValueAtTime(0.12, now + i * 0.22);
+                        gain.gain.setValueAtTime(0.1, now + i * 0.22);
                         gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.22 + 0.18);
                         osc.connect(gain);
                         gain.connect(this.ctx.destination);
@@ -1028,9 +980,9 @@
                     notes.forEach((freq, idx) => {
                         const osc = this.ctx.createOscillator();
                         const gain = this.ctx.createGain();
-                        osc.type = 'sawtooth';
+                        osc.type = 'square';
                         osc.frequency.setValueAtTime(freq, now + idx * 0.14);
-                        gain.gain.setValueAtTime(0.14, now + idx * 0.14);
+                        gain.gain.setValueAtTime(0.11, now + idx * 0.14);
                         gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.22);
                         osc.connect(gain);
                         gain.connect(this.ctx.destination);
@@ -1048,9 +1000,9 @@
                     notes.forEach((freq, idx) => {
                         const osc = this.ctx.createOscillator();
                         const gain = this.ctx.createGain();
-                        osc.type = 'triangle';
+                        osc.type = 'square';
                         osc.frequency.setValueAtTime(freq, now + idx * 0.11);
-                        gain.gain.setValueAtTime(0.16, now + idx * 0.11);
+                        gain.gain.setValueAtTime(0.12, now + idx * 0.11);
                         gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.24);
                         osc.connect(gain);
                         gain.connect(this.ctx.destination);
@@ -1058,6 +1010,135 @@
                         osc.stop(now + idx * 0.11 + 0.24);
                     });
                 } catch (e) {}
+            }
+        }
+
+        // =====================================================================
+        // CONFIGURAÇÃO DE VERSÃO E NOVIDADES (EDITE AQUI A CADA ATUALIZAÇÃO!)
+        // =====================================================================
+        const UPDATE_INFO = {
+            version: '2.0',
+            title: 'EDIÇÃO 2D PIXEL ART!',
+            notes: [
+                'Visual 100% transformado para 2D Pixel Art retrô estilo fliperama 16-bit!',
+                'Sprites pixelados exclusivos para a sua nave, aliados, inimigos e Nave-Mãe.',
+                'Efeitos arcade com explosões em blocos, estrelas 16-bit e tela CRT.',
+                'Todos os seus recordes, níveis e perfis de piloto foram preservados!'
+            ]
+        };
+
+        // =====================================================================
+        // RENDERIZADOR DE SPRITES PIXEL ART (MATRIZES 16-BIT)
+        // =====================================================================
+        const PIXEL_SPRITES = {
+            player: [
+                '......CC......',
+                '.....CAAC.....',
+                '.....CAAC.....',
+                '....CCWWCC....',
+                '....CBBBBCC...',
+                '...CCBBBBCC...',
+                '..CCBBBBBBCC..',
+                '.CC.CBBBBBC.CC',
+                'CC..CBBBBBC..CC',
+                'C.WWCBBBBBCWW.C',
+                'C.WWCBBBBBCWW.C',
+                'CCCCC.BBB.CCCCC',
+                'CC..C.BBB.C..CC',
+                '....CC...CC....'
+            ],
+            ally: [
+                '.....GG.....',
+                '....GLLG....',
+                '....GLLG....',
+                '...GGWWGG...',
+                '..GGDDDDGG..',
+                '.GG.GDDG.GG.',
+                'GG..GDDG..GG',
+                'G.WWGDDGWW.G',
+                'GGGG.DD.GGGG',
+                '....G..G....'
+            ],
+            enemyScout: [
+                '..RR....RR..',
+                '...RR..RR...',
+                '..RRRRRRRR..',
+                '.RRWWRRWWRR.',
+                'RRRRRRRRRRRR',
+                'RR.RRRRRR.RR',
+                'RR..RRRR..RR',
+                '....RRRR....',
+                '.....RR.....'
+            ],
+            enemyInterceptor: [
+                '.OO......OO.',
+                'OOO..OO..OOO',
+                'OOOOOOOOOOOO',
+                'OOWWOOOOOWWO',
+                '.OOOOOOOOOO.',
+                '..OOOOOOOO..',
+                '...OO..OO...',
+                '....OOOO....',
+                '.....OO.....'
+            ],
+            enemyCruiser: [
+                'PP...PPPP...PP',
+                'PPP.PPPPPP.PPP',
+                'PPPPPPPPPPPPPP',
+                'PPWWPPPPPPWWPP',
+                'PPPPPPPPPPPPPP',
+                '.PPPPPPPPPPPP.',
+                '..PPPPPPPPPP..',
+                '...PP.PP.PP...',
+                '......PP......'
+            ],
+            boss: [
+                '....RRRR....RRRR....',
+                '...RRRRRR..RRRRRR...',
+                '..RRRRRRRRRRRRRRRR..',
+                '.RRRRWWRRRRRRWWRRRR.',
+                'RRRRRRRRRRRRRRRRRRRR',
+                'RRYYRRRRRRRRRRRRYYRR',
+                'RRRRRRRRRRRRRRRRRRRR',
+                '.RRRRRRRRRRRRRRRRRR.',
+                '..RRRR..RRRR..RRRR..',
+                '...YY....YY....YY...'
+            ]
+        };
+
+        const PIXEL_PALETTE = {
+            C: '#00f3ff',
+            A: '#7df9ff',
+            W: '#ffffff',
+            B: '#0f2942',
+            G: '#00ff88',
+            L: '#80ffbb',
+            D: '#063b24',
+            R: '#ff2a6d',
+            O: '#ff8800',
+            P: '#bd00ff',
+            Y: '#ffaa00'
+        };
+
+        function drawPixelMatrix(ctx, matrix, pixelSize, overrideColor = null) {
+            const rows = matrix.length;
+            const cols = matrix[0].length;
+            const startX = -Math.floor((cols * pixelSize) / 2);
+            const startY = -Math.floor((rows * pixelSize) / 2);
+
+            for (let r = 0; r < rows; r++) {
+                const rowStr = matrix[r];
+                for (let c = 0; c < cols; c++) {
+                    const ch = rowStr[c];
+                    if (ch === '.') continue;
+                    ctx.fillStyle = overrideColor || PIXEL_PALETTE[ch] || '#ffffff';
+                    ctx.fillRect(
+                        Math.round(startX + c * pixelSize),
+                        Math.round(startY + r * pixelSize),
+                        pixelSize,
+                        pixelSize
+                    );
+                }
             }
         }
 
@@ -1073,6 +1154,7 @@
             height = window.innerHeight;
             canvas.width = width;
             canvas.height = height;
+            ctx.imageSmoothingEnabled = false;
         }
         window.addEventListener('resize', resizeCanvas);
         resizeCanvas();
@@ -1440,19 +1522,20 @@
             reset(randomY = false) {
                 this.x = Math.random() * width;
                 this.y = randomY ? Math.random() * height : -5;
-                this.size = Math.random() * 2 + 0.6;
-                this.speed = (Math.random() * 80 + 35) * (this.size * 0.7);
+                this.size = Math.random() > 0.65 ? 4 : 2;
+                this.speed = (Math.random() * 80 + 35) * (this.size * 0.45);
                 this.alpha = Math.random() * 0.7 + 0.25;
+                this.color = Math.random() > 0.85 ? '#00f3ff' : '#ffffff';
             }
             update(dt) {
                 this.y += this.speed * dt;
                 if (this.y > height) this.reset(false);
             }
             draw() {
-                ctx.fillStyle = `rgba(200, 230, 255, ${this.alpha})`;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
+                ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(Math.round(this.x), Math.round(this.y), this.size, this.size);
+                ctx.globalAlpha = 1;
             }
         }
 
@@ -1599,63 +1682,34 @@
                 }
 
                 ctx.save();
-                ctx.translate(this.x, this.y);
-                ctx.rotate(this.tilt);
+                ctx.translate(Math.round(this.x), Math.round(this.y));
 
-                const flameHeight = 14 + Math.random() * 10;
-                const flameGrad = ctx.createLinearGradient(0, 14, 0, 14 + flameHeight);
-                flameGrad.addColorStop(0, '#00f3ff');
-                flameGrad.addColorStop(0.5, '#0077ff');
-                flameGrad.addColorStop(1, 'transparent');
-                ctx.fillStyle = flameGrad;
-                ctx.beginPath();
-                ctx.moveTo(-8, 14);
-                ctx.lineTo(0, 14 + flameHeight);
-                ctx.lineTo(8, 14);
-                ctx.closePath();
-                ctx.fill();
+                // Propulsor pixelado animado
+                const flameFrame = Math.floor(performance.now() / 60) % 2;
+                ctx.fillStyle = '#00f3ff';
+                ctx.fillRect(-6, 20, 12, flameFrame === 0 ? 8 : 12);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(-3, 20, 6, flameFrame === 0 ? 4 : 7);
 
-                ctx.shadowColor = '#00f3ff';
-                ctx.shadowBlur = 14;
-                ctx.fillStyle = '#0f172a';
-                ctx.strokeStyle = '#00f3ff';
-                ctx.lineWidth = 2.4;
-
-                ctx.beginPath();
-                ctx.moveTo(0, -24);
-                ctx.lineTo(22, 16);
-                ctx.lineTo(8, 11);
-                ctx.lineTo(0, 17);
-                ctx.lineTo(-8, 11);
-                ctx.lineTo(-22, 16);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                // Nave Pixel Art 16-bit
+                drawPixelMatrix(ctx, PIXEL_SPRITES.player, 3);
 
                 if (this.weaponLevel >= 2) {
                     ctx.fillStyle = '#ffaa00';
-                    ctx.fillRect(-16, -2, 3, 12);
-                    ctx.fillRect(13, -2, 3, 12);
+                    ctx.fillRect(-18, -3, 3, 9);
+                    ctx.fillRect(15, -3, 3, 9);
                 }
                 if (this.weaponLevel >= 3) {
                     ctx.fillStyle = '#ff2a6d';
-                    ctx.fillRect(-23, 4, 3, 10);
-                    ctx.fillRect(20, 4, 3, 10);
+                    ctx.fillRect(-24, 3, 3, 9);
+                    ctx.fillRect(21, 3, 3, 9);
                 }
 
-                ctx.fillStyle = '#00f3ff';
-                ctx.beginPath();
-                ctx.ellipse(0, -3, 5, 10, 0, 0, Math.PI * 2);
-                ctx.fill();
-
                 if (this.hasShield) {
-                    ctx.strokeStyle = 'rgba(0, 243, 255, 0.85)';
-                    ctx.lineWidth = 2.5;
-                    ctx.fillStyle = 'rgba(0, 243, 255, 0.12)';
-                    ctx.beginPath();
-                    ctx.arc(0, 0, this.radius + 11, 0, Math.PI * 2);
-                    ctx.fill();
-                    ctx.stroke();
+                    const s = this.radius + 11;
+                    ctx.strokeStyle = '#00f3ff';
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(-s, -s, s * 2, s * 2);
                 }
 
                 ctx.restore();
@@ -1710,36 +1764,19 @@
 
             draw() {
                 ctx.save();
-                ctx.translate(this.x, this.y);
+                ctx.translate(Math.round(this.x), Math.round(this.y));
 
+                const flameFrame = Math.floor(performance.now() / 60) % 2;
                 ctx.fillStyle = '#00ff88';
-                ctx.beginPath();
-                ctx.moveTo(-6, 12);
-                ctx.lineTo(0, 24 + Math.random() * 8);
-                ctx.lineTo(6, 12);
-                ctx.closePath();
-                ctx.fill();
+                ctx.fillRect(-4, 14, 8, flameFrame === 0 ? 6 : 10);
 
-                ctx.shadowColor = '#00ff88';
-                ctx.shadowBlur = 12;
-                ctx.fillStyle = '#06281e';
-                ctx.strokeStyle = '#00ff88';
-                ctx.lineWidth = 2;
-
-                ctx.beginPath();
-                ctx.moveTo(0, -18);
-                ctx.lineTo(16, 12);
-                ctx.lineTo(0, 8);
-                ctx.lineTo(-16, 12);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                drawPixelMatrix(ctx, PIXEL_SPRITES.ally, 3);
 
                 const remainingRatio = Math.max(0, 1 - this.shotsFired / this.totalShots);
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.6)';
-                ctx.fillRect(-16, 18, 32, 4);
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(-16, 20, 32, 5);
                 ctx.fillStyle = '#00ff88';
-                ctx.fillRect(-16, 18, 32 * remainingRatio, 4);
+                ctx.fillRect(-15, 21, Math.round(30 * remainingRatio), 3);
 
                 ctx.restore();
             }
@@ -1761,14 +1798,12 @@
             }
 
             draw() {
-                ctx.save();
-                ctx.shadowColor = this.color;
-                ctx.shadowBlur = 10;
+                const px = Math.round(this.x);
+                const py = Math.round(this.y);
                 ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.roundRect(this.x - 2.2, this.y - 10, 4.4, 20, 2);
-                ctx.fill();
-                ctx.restore();
+                ctx.fillRect(px - 3, py - 9, 6, 18);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(px - 1, py - 7, 2, 12);
             }
         }
 
@@ -1787,19 +1822,12 @@
             }
 
             draw() {
-                ctx.save();
-                ctx.shadowColor = '#ff2a6d';
-                ctx.shadowBlur = 12;
+                const px = Math.round(this.x);
+                const py = Math.round(this.y);
                 ctx.fillStyle = '#ff2a6d';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fill();
-
+                ctx.fillRect(px - 5, py - 5, 10, 10);
                 ctx.fillStyle = '#ffffff';
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+                ctx.fillRect(px - 2, py - 2, 4, 4);
             }
         }
 
@@ -1876,40 +1904,32 @@
 
             draw() {
                 ctx.save();
-                ctx.translate(this.x, this.y);
+                ctx.translate(Math.round(this.x), Math.round(this.y));
 
-                const activeColor = this.hitFlash > 0 ? '#ffffff' : (isHostileActive ? '#ff2a6d' : this.color);
+                const spriteMap = this.name === 'Scout'
+                    ? PIXEL_SPRITES.enemyScout
+                    : this.name === 'Interceptor'
+                        ? PIXEL_SPRITES.enemyInterceptor
+                        : PIXEL_SPRITES.enemyCruiser;
 
-                ctx.fillStyle = activeColor;
-                ctx.beginPath();
-                ctx.moveTo(-6, -this.radius * 0.7);
-                ctx.lineTo(0, -this.radius - 8 - Math.random() * 6);
-                ctx.lineTo(6, -this.radius * 0.7);
-                ctx.closePath();
-                ctx.fill();
+                const pxSize = this.name === 'Cruiser' ? 4 : 3;
+                const flashColor = this.hitFlash > 0 ? '#ffffff' : (isHostileActive ? '#ff2a6d' : null);
 
-                ctx.shadowColor = activeColor;
-                ctx.shadowBlur = 12;
-                ctx.fillStyle = this.hitFlash > 0 ? '#ffffff' : '#141829';
-                ctx.strokeStyle = activeColor;
-                ctx.lineWidth = 2.4;
+                // Chama pixelada traseira
+                const flameFrame = Math.floor(performance.now() / 70) % 2;
+                ctx.fillStyle = isHostileActive ? '#ff2a6d' : this.color;
+                ctx.fillRect(-4, -this.radius - (flameFrame === 0 ? 6 : 10), 8, 6);
 
-                ctx.beginPath();
-                ctx.moveTo(0, this.radius);
-                ctx.lineTo(this.radius, -this.radius * 0.55);
-                ctx.lineTo(this.radius * 0.4, -this.radius * 0.85);
-                ctx.lineTo(-this.radius * 0.4, -this.radius * 0.85);
-                ctx.lineTo(-this.radius, -this.radius * 0.55);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
+                drawPixelMatrix(ctx, spriteMap, pxSize, flashColor);
 
-                ctx.shadowBlur = 0;
-                ctx.fillStyle = this.hitFlash > 0 ? '#050814' : '#ffffff';
-                ctx.font = 'bold 12px Orbitron, sans-serif';
+                // Contador de vida pixelado com contorno preto
+                ctx.font = '10px "Press Start 2P", monospace';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(this.hp, 0, -2);
+                ctx.fillStyle = '#000000';
+                ctx.fillText(this.hp, 2, 2);
+                ctx.fillStyle = this.hitFlash > 0 ? '#070913' : '#ffffff';
+                ctx.fillText(this.hp, 0, 0);
 
                 ctx.restore();
             }
@@ -1975,59 +1995,32 @@
 
             draw() {
                 ctx.save();
-                ctx.translate(this.x, this.y);
+                ctx.translate(Math.round(this.x), Math.round(this.y));
 
-                const activeColor = this.hitFlash > 0 ? '#ffffff' : this.color;
-
+                const flameFrame = Math.floor(performance.now() / 65) % 2;
                 ctx.fillStyle = '#ff8800';
                 [-26, 26].forEach(offsetX => {
-                    ctx.beginPath();
-                    ctx.moveTo(offsetX - 8, -this.radius * 0.65);
-                    ctx.lineTo(offsetX, -this.radius - 14 - Math.random() * 10);
-                    ctx.lineTo(offsetX + 8, -this.radius * 0.65);
-                    ctx.closePath();
-                    ctx.fill();
+                    ctx.fillRect(offsetX - 6, -this.radius - (flameFrame === 0 ? 10 : 16), 12, 10);
                 });
 
-                ctx.shadowColor = activeColor;
-                ctx.shadowBlur = 20;
-                ctx.fillStyle = this.hitFlash > 0 ? '#ffffff' : '#160c24';
-                ctx.strokeStyle = activeColor;
-                ctx.lineWidth = 3.2;
+                const flashColor = this.hitFlash > 0 ? '#ffffff' : null;
+                drawPixelMatrix(ctx, PIXEL_SPRITES.boss, 6, flashColor);
 
-                ctx.beginPath();
-                ctx.moveTo(0, this.radius * 0.95);
-                ctx.lineTo(this.radius * 0.45, this.radius * 0.55);
-                ctx.lineTo(this.radius * 1.15, this.radius * 0.15);
-                ctx.lineTo(this.radius * 0.95, -this.radius * 0.65);
-                ctx.lineTo(this.radius * 0.35, -this.radius * 0.85);
-                ctx.lineTo(-this.radius * 0.35, -this.radius * 0.85);
-                ctx.lineTo(-this.radius * 0.95, -this.radius * 0.65);
-                ctx.lineTo(-this.radius * 1.15, this.radius * 0.15);
-                ctx.lineTo(-this.radius * 0.45, this.radius * 0.55);
-                ctx.closePath();
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = '#ffaa00';
-                ctx.fillRect(-45, this.radius * 0.3, 6, 14);
-                ctx.fillRect(-20, this.radius * 0.48, 7, 16);
-                ctx.fillRect(13, this.radius * 0.48, 7, 16);
-                ctx.fillRect(39, this.radius * 0.3, 6, 14);
-
-                ctx.shadowBlur = 0;
-                const barW = 92;
-                const barH = 7;
+                // Barra de vida pixelada da Nave-Mãe
+                const barW = 104;
+                const barH = 10;
                 const hpRatio = Math.max(0, this.hp / this.maxHp);
-                ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
-                ctx.fillRect(-barW / 2, -this.radius - 22, barW, barH);
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(-barW / 2 - 2, -this.radius - 26, barW + 4, barH + 4);
                 ctx.fillStyle = hpRatio > 0.4 ? '#ff2a6d' : '#ffaa00';
-                ctx.fillRect(-barW / 2, -this.radius - 22, barW * hpRatio, barH);
+                ctx.fillRect(-barW / 2, -this.radius - 24, Math.round(barW * hpRatio), barH);
 
-                ctx.fillStyle = this.hitFlash > 0 ? '#050814' : '#ffffff';
-                ctx.font = 'bold 17px Orbitron, sans-serif';
+                ctx.font = '12px "Press Start 2P", monospace';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#000000';
+                ctx.fillText(this.hp, 2, -2);
+                ctx.fillStyle = this.hitFlash > 0 ? '#070913' : '#ffffff';
                 ctx.fillText(this.hp, 0, -4);
 
                 ctx.restore();
@@ -2052,7 +2045,7 @@
                     this.label = 'S';
                 } else {
                     this.color = '#ffaa00';
-                    this.label = '⚡';
+                    this.label = 'W';
                 }
             }
 
@@ -2063,27 +2056,23 @@
 
             draw() {
                 ctx.save();
-                ctx.translate(this.x, this.y);
-                const scale = 1 + Math.sin(this.pulse) * 0.08;
-                ctx.scale(scale, scale);
+                ctx.translate(Math.round(this.x), Math.round(this.y));
+                const s = 15;
 
-                ctx.shadowColor = this.color;
-                ctx.shadowBlur = 16;
-                ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
+                // Caixa de item pixelada estilo arcade
+                ctx.fillStyle = '#000000';
+                ctx.fillRect(-s + 3, -s + 3, s * 2, s * 2);
+                ctx.fillStyle = '#111827';
+                ctx.fillRect(-s, -s, s * 2, s * 2);
                 ctx.strokeStyle = this.color;
-                ctx.lineWidth = 2.5;
+                ctx.lineWidth = 3;
+                ctx.strokeRect(-s, -s, s * 2, s * 2);
 
-                ctx.beginPath();
-                ctx.arc(0, 0, this.radius, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.shadowBlur = 0;
                 ctx.fillStyle = this.color;
-                ctx.font = 'bold 16px Orbitron, sans-serif';
+                ctx.font = '12px "Press Start 2P", monospace';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText(this.label, 0, 1);
+                ctx.fillText(this.label, 1, 1);
 
                 ctx.restore();
             }
@@ -2100,7 +2089,7 @@
                 this.color = color;
                 this.alpha = 1;
                 this.decay = Math.random() * 1.8 + 1.2;
-                this.size = Math.random() * 3.5 + 1.5;
+                this.size = Math.random() > 0.5 ? 6 : 4;
             }
 
             update(dt) {
@@ -2111,13 +2100,10 @@
 
             draw() {
                 if (this.alpha <= 0) return;
-                ctx.save();
                 ctx.globalAlpha = Math.max(0, this.alpha);
                 ctx.fillStyle = this.color;
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
+                ctx.fillRect(Math.round(this.x), Math.round(this.y), this.size, this.size);
+                ctx.globalAlpha = 1;
             }
         }
 
@@ -2140,12 +2126,12 @@
                 if (this.alpha <= 0) return;
                 ctx.save();
                 ctx.globalAlpha = Math.max(0, this.alpha);
-                ctx.font = 'bold 13px Orbitron, sans-serif';
-                ctx.fillStyle = this.color;
+                ctx.font = '9px "Press Start 2P", monospace';
                 ctx.textAlign = 'center';
-                ctx.shadowColor = '#000';
-                ctx.shadowBlur = 4;
-                ctx.fillText(this.text, this.x, this.y);
+                ctx.fillStyle = '#000000';
+                ctx.fillText(this.text, Math.round(this.x) + 2, Math.round(this.y) + 2);
+                ctx.fillStyle = this.color;
+                ctx.fillText(this.text, Math.round(this.x), Math.round(this.y));
                 ctx.restore();
             }
         }
@@ -2284,16 +2270,14 @@
             if (isVictory) {
                 sound.playVictory();
                 endScreenTitle.textContent = 'MISSÃO CUMPRIDA!';
-                endScreenTitle.style.background = 'linear-gradient(135deg, #00f3ff, #00ff88)';
-                endScreenTitle.style.webkitBackgroundClip = 'text';
-                endScreenTitle.style.webkitTextFillColor = 'transparent';
+                endScreenTitle.style.color = '#00ff88';
+                endScreenTitle.style.textShadow = '4px 4px 0px #00f3ff, 7px 7px 0px #000000';
                 endScreenReason.style.color = '#00ff88';
             } else {
                 sound.playGameOver();
                 endScreenTitle.textContent = 'FIM DE JOGO';
-                endScreenTitle.style.background = 'linear-gradient(135deg, #ff2a6d, #ff8800)';
-                endScreenTitle.style.webkitBackgroundClip = 'text';
-                endScreenTitle.style.webkitTextFillColor = 'transparent';
+                endScreenTitle.style.color = '#ff2a6d';
+                endScreenTitle.style.textShadow = '4px 4px 0px #ffaa00, 7px 7px 0px #000000';
                 endScreenReason.style.color = '#ff2a6d';
             }
             endScreenReason.textContent = reasonText;
