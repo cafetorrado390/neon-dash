@@ -280,7 +280,7 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 18px;
             text-align: center;
             z-index: 20;
             transition: opacity 0.3s ease;
@@ -289,6 +289,30 @@
         .overlay-screen.hidden {
             opacity: 0;
             pointer-events: none;
+        }
+
+        .version-badge-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 243, 255, 0.12);
+            border: 1px solid rgba(0, 243, 255, 0.4);
+            color: #00f3ff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 999px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            letter-spacing: 0.06em;
+            box-shadow: 0 0 14px rgba(0, 243, 255, 0.2);
+            transition: transform 0.15s ease, background 0.2s;
+        }
+
+        .version-badge-btn:active {
+            transform: scale(0.94);
+            background: rgba(0, 243, 255, 0.24);
         }
 
         .game-title {
@@ -309,17 +333,17 @@
             font-weight: 700;
             color: #94a3b8;
             letter-spacing: 0.15em;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         .card-panel {
             background: rgba(15, 23, 42, 0.82);
             border: 1px solid rgba(0, 243, 255, 0.28);
             border-radius: 20px;
-            padding: 16px 20px;
+            padding: 14px 18px;
             width: 100%;
             max-width: 360px;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
         }
 
@@ -328,18 +352,18 @@
             flex-direction: column;
             align-items: flex-start;
             gap: 6px;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .pilot-input {
             width: 100%;
-            height: 44px;
+            height: 42px;
             background: rgba(5, 8, 20, 0.9);
             border: 1.5px solid rgba(0, 243, 255, 0.45);
             border-radius: 12px;
-            padding: 10px 14px;
+            padding: 8px 14px;
             color: #00f3ff;
             font-family: 'Orbitron', sans-serif;
             font-size: 0.95rem;
@@ -361,7 +385,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 7px 0;
+            padding: 6px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         }
 
@@ -394,16 +418,16 @@
             gap: 10px;
             width: 100%;
             max-width: 360px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .primary-btn {
             background: linear-gradient(135deg, #00f3ff 0%, #0077ff 100%);
             color: #050814;
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.08rem;
+            font-size: 1.05rem;
             font-weight: 900;
-            padding: 14px 32px;
+            padding: 13px 30px;
             width: 100%;
             border: none;
             border-radius: 999px;
@@ -417,9 +441,9 @@
             background: linear-gradient(135deg, #00ff88 0%, #00b862 100%);
             color: #050814;
             font-family: 'Orbitron', sans-serif;
-            font-size: 1rem;
+            font-size: 0.98rem;
             font-weight: 900;
-            padding: 13px 28px;
+            padding: 12px 26px;
             width: 100%;
             border: none;
             border-radius: 999px;
@@ -504,24 +528,24 @@
         }
 
         .controls-hint {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: #cbd5e1;
-            line-height: 1.45;
+            line-height: 1.42;
             max-width: 360px;
             background: rgba(255, 255, 255, 0.04);
-            padding: 9px 14px;
+            padding: 8px 14px;
             border-radius: 14px;
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .record-holder-box {
-            margin-top: 10px;
+            margin-top: 9px;
             width: 100%;
             max-width: 360px;
             background: rgba(15, 23, 42, 0.85);
             border: 1px solid rgba(255, 215, 0, 0.45);
             border-radius: 14px;
-            padding: 9px 14px;
+            padding: 8px 14px;
             box-shadow: 0 0 18px rgba(255, 215, 0, 0.16);
         }
 
@@ -531,7 +555,7 @@
             font-weight: 700;
             color: #ffd700;
             letter-spacing: 0.06em;
-            margin-bottom: 6px;
+            margin-bottom: 5px;
             text-shadow: 0 0 8px rgba(255, 215, 0, 0.45);
         }
 
@@ -544,6 +568,95 @@
             font-size: 0.74rem;
             font-weight: 700;
             color: #e2e8f0;
+        }
+
+        /* Modal de Novidades da Atualização (Patch Notes) */
+        .changelog-modal {
+            position: absolute;
+            inset: 0;
+            background: rgba(5, 8, 20, 0.92);
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 40;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .changelog-modal.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .changelog-card {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(8, 13, 28, 0.98) 100%);
+            border: 1.5px solid #00f3ff;
+            border-radius: 22px;
+            padding: 22px 20px;
+            width: 100%;
+            max-width: 360px;
+            box-shadow: 0 0 35px rgba(0, 243, 255, 0.35);
+            text-align: left;
+            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .changelog-tag {
+            display: inline-block;
+            background: linear-gradient(90deg, #00f3ff, #00ff88);
+            color: #050814;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.68rem;
+            font-weight: 900;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+            letter-spacing: 0.08em;
+        }
+
+        .changelog-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: 0.04em;
+        }
+
+        .changelog-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+            max-height: 48vh;
+            overflow-y: auto;
+        }
+
+        .changelog-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 0.84rem;
+            color: #e2e8f0;
+            line-height: 1.4;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 8px 10px;
+            border-radius: 10px;
+            border-left: 3px solid #00ff88;
+        }
+
+        .changelog-bullet {
+            color: #00f3ff;
+            font-weight: 900;
+            flex-shrink: 0;
         }
     </style>
 </head>
@@ -592,6 +705,11 @@
 
         <!-- Tela Inicial -->
         <div class="overlay-screen" id="startScreen">
+            <button type="button" class="version-badge-btn" id="openChangelogBtn">
+                <span>★ NOVIDADES</span>
+                <span id="menuVersionLabel">v1.2</span>
+            </button>
+
             <div class="game-title" id="menuGameTitle">NEON DASH</div>
             <div class="game-subtitle">DESVIO ESPACIAL</div>
 
@@ -685,9 +803,33 @@
                 <button class="secondary-btn" id="backToMenuBtn">PÁGINA INICIAL</button>
             </div>
         </div>
+
+        <!-- Pop-up de Novidades da Atualização -->
+        <div class="changelog-modal" id="changelogModal">
+            <div class="changelog-card">
+                <div class="changelog-tag" id="changelogVersionTag">ATUALIZAÇÃO v1.2</div>
+                <div class="changelog-title" id="changelogTitleEl">NOVIDADES DA VERSÃO</div>
+                <ul class="changelog-list" id="changelogListEl"></ul>
+                <button type="button" class="primary-btn" id="closeChangelogBtn">ENTENDI, VAMOS JOGAR!</button>
+            </div>
+        </div>
     </div>
 
     <script>
+        // =====================================================================
+        // CONFIGURAÇÃO DE VERSÃO E NOVIDADES (EDITE AQUI A CADA ATUALIZAÇÃO!)
+        // =====================================================================
+        const UPDATE_INFO = {
+            version: '1.2',
+            title: 'NOVIDADES DA ATUALIZAÇÃO',
+            notes: [
+                'Nova Nave-Mãe Chefão aos 100 abates com 1.000 de vida e disparos quádruplos!',
+                'Perfis individuais de piloto: digite seu nome para carregar seu recorde pessoal, nível e abates.',
+                'Placar de Recorde Atual destacado na tela inicial.',
+                'Botão INÍCIO durante a partida para salvar o progresso e voltar ao menu.'
+            ]
+        };
+
         class SoundEngine {
             constructor() {
                 this.ctx = null;
@@ -971,6 +1113,16 @@
                     delete pilotRecords['PILOTO 01'];
                 }
             }
+
+            Object.entries(pilotRecords).forEach(([pName, stats]) => {
+                if (stats && stats.highScore > highScore) {
+                    highScore = stats.highScore;
+                    recordHolderName = pName === 'ANÔNIMO' ? '' : pName;
+                    recordLevel = stats.bestLevel || 0;
+                    recordKills = stats.bestKills || 0;
+                }
+            });
+
             if (playerName && !pilotRecords[playerName] && (highScore > 0 || bestLevel > 0 || totalCareerKills > 0)) {
                 pilotRecords[playerName] = {
                     highScore,
@@ -1039,6 +1191,14 @@
         const restoreScoreInput = document.getElementById('restoreScoreInput');
         const confirmRestoreBtn = document.getElementById('confirmRestoreBtn');
 
+        const changelogModal = document.getElementById('changelogModal');
+        const openChangelogBtn = document.getElementById('openChangelogBtn');
+        const closeChangelogBtn = document.getElementById('closeChangelogBtn');
+        const menuVersionLabel = document.getElementById('menuVersionLabel');
+        const changelogVersionTag = document.getElementById('changelogVersionTag');
+        const changelogTitleEl = document.getElementById('changelogTitleEl');
+        const changelogListEl = document.getElementById('changelogListEl');
+
         const endScreenTitle = document.getElementById('endScreenTitle');
         const endScreenReason = document.getElementById('endScreenReason');
         const endPilotDisplay = document.getElementById('endPilotDisplay');
@@ -1048,6 +1208,41 @@
         const asteroidsDestroyedEl = document.getElementById('asteroidsDestroyedEl');
         const asteroidsMissedEl = document.getElementById('asteroidsMissedEl');
         const newRecordBadge = document.getElementById('newRecordBadge');
+
+        function renderChangelogModal() {
+            menuVersionLabel.textContent = `v${UPDATE_INFO.version}`;
+            changelogVersionTag.textContent = `ATUALIZAÇÃO v${UPDATE_INFO.version}`;
+            changelogTitleEl.textContent = UPDATE_INFO.title;
+            changelogListEl.innerHTML = '';
+            UPDATE_INFO.notes.forEach(note => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="changelog-bullet">▸</span><span>${note}</span>`;
+                changelogListEl.appendChild(li);
+            });
+        }
+
+        function openChangelog() {
+            renderChangelogModal();
+            changelogModal.classList.add('visible');
+        }
+
+        function closeChangelog() {
+            changelogModal.classList.remove('visible');
+            try {
+                localStorage.setItem('neonDashLastSeenVersion', UPDATE_INFO.version);
+            } catch (e) {}
+        }
+
+        openChangelogBtn.addEventListener('click', openChangelog);
+        closeChangelogBtn.addEventListener('click', closeChangelog);
+
+        renderChangelogModal();
+        try {
+            const lastSeenVersion = localStorage.getItem('neonDashLastSeenVersion');
+            if (lastSeenVersion !== UPDATE_INFO.version) {
+                openChangelog();
+            }
+        } catch (e) {}
 
         function saveCurrentProgress() {
             if (gameState !== 'PLAYING') return;
@@ -1106,9 +1301,9 @@
             if (pts >= highScore) {
                 if (pts > highScore) beatGlobalRecord = true;
                 highScore = pts;
-                recordHolderName = playerName;
-                recordLevel = runLevel;
-                recordKills = runKills;
+                if (playerName) recordHolderName = playerName;
+                if (runLevel > recordLevel || beatGlobalRecord) recordLevel = runLevel;
+                if (runKills > recordKills || beatGlobalRecord) recordKills = runKills;
             }
 
             if (runLevel > bestLevel) bestLevel = runLevel;
@@ -1165,6 +1360,12 @@
             playerName = playerNameInput.value.trim().toUpperCase();
             hudPilotName.textContent = playerName;
             hudPilotRow.style.display = playerName ? 'block' : 'none';
+            if (playerName && highScore > 0 && !recordHolderName) {
+                recordHolderName = playerName;
+                try {
+                    localStorage.setItem('neonDashRecordHolder', recordHolderName);
+                } catch (e) {}
+            }
             try {
                 localStorage.setItem('neonDashUsername', playerName);
             } catch (e) {}
@@ -1191,7 +1392,7 @@
         let titleTapCount = 0;
         let titleTapTimer = null;
         menuGameTitle.addEventListener('click', () => {
-            if (hasUsedOneTimeRestore) return;
+            if (hasUsedOneTimeRestore && highScore > 0) return;
             titleTapCount++;
             clearTimeout(titleTapTimer);
             titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 2000);
@@ -1204,7 +1405,7 @@
         });
 
         confirmRestoreBtn.addEventListener('click', () => {
-            if (hasUsedOneTimeRestore) return;
+            if (hasUsedOneTimeRestore && highScore > 0) return;
             const parsedVal = parseInt(restoreScoreInput.value, 10);
             if (!isNaN(parsedVal) && parsedVal > 0) {
                 updateRecordsWithRun(parsedVal, recordLevel, recordKills);
@@ -1214,7 +1415,6 @@
                 } catch (e) {}
 
                 restorePanel.classList.remove('open');
-                restorePanel.remove();
                 refreshMenuProgressUI(true);
                 sound.playWeaponUpgrade();
             }
@@ -2337,194 +2537,4 @@
 
                 let destroyedByBullet = false;
                 for (let j = bullets.length - 1; j >= 0; j--) {
-                    const b = bullets[j];
-                    const dist = Math.hypot(b.x - obs.x, b.y - obs.y);
-                    if (dist < obs.radius + b.radius) {
-                        bullets.splice(j, 1);
-                        createExplosion(b.x, b.y, b.color, 4);
-
-                        if (obs.hit(1)) {
-                            destroyedByBullet = true;
-                            asteroidsDestroyed++;
-                            hudDestroyedCount.textContent = asteroidsDestroyed;
-
-                            const newLevel = Math.floor(asteroidsDestroyed / 13);
-                            if (newLevel > currentLevel) {
-                                currentLevel = newLevel;
-                                hudLevelCount.textContent = currentLevel;
-                                sound.playWeaponUpgrade();
-                                addFloatingText(player.x, player.y - 44, `NÍVEL ${currentLevel}! TIROS +RÁPIDOS`, '#00ff88');
-                            }
-
-                            if (asteroidsDestroyed === 103 && !isHostileActive) {
-                                isHostileActive = true;
-                                hostileAlertTimer = 3.5;
-                                hudDestroyedContainer.classList.add('hostile-mode');
-                                hostileAlertBanner.classList.add('visible');
-                                screenShake = 18;
-                                sound.playHostileAlert();
-                            }
-
-                            const gained = obs.points * combo;
-                            score += gained;
-                            combo = Math.min(8, combo + 1);
-                            comboTimer = 3.2;
-                            updateComboHUD();
-                            saveCurrentProgress();
-
-                            sound.playExplosion();
-                            createExplosion(obs.x, obs.y, obs.color, 18);
-                            addFloatingText(obs.x, obs.y, `+${gained}`, '#ffd700');
-
-                            if (asteroidsDestroyed >= TARGET_DESTROYED) {
-                                obstacles.splice(i, 1);
-                                score += 5000;
-                                scoreDisplay.textContent = Math.floor(score);
-                                triggerEndGame(true, '300 INIMIGOS DESTRUÍDOS!');
-                                return;
-                            }
-                        } else {
-                            sound.playAsteroidHit();
-                        }
-                        break;
-                    }
-                }
-
-                if (destroyedByBullet) {
-                    obstacles.splice(i, 1);
-                    continue;
-                }
-
-                const playerDist = Math.hypot(obs.x - player.x, obs.y - player.y);
-                if (playerDist < obs.radius + player.radius * 0.8) {
-                    obstacles.splice(i, 1);
-                    createExplosion(obs.x, obs.y, obs.color, 20);
-                    const dead = player.takeDamage();
-                    if (dead) {
-                        triggerEndGame(false, 'NAVE DESTRUÍDA');
-                        return;
-                    }
-                }
-            }
-
-            for (let i = powerUps.length - 1; i >= 0; i--) {
-                const pu = powerUps[i];
-                pu.update(dt);
-
-                if (pu.y - pu.radius > height) {
-                    powerUps.splice(i, 1);
-                    continue;
-                }
-
-                const dist = Math.hypot(pu.x - player.x, pu.y - player.y);
-                if (dist < pu.radius + player.radius + 6) {
-                    powerUps.splice(i, 1);
-                    createExplosion(pu.x, pu.y, pu.color, 14);
-                    if (pu.type === 'health') {
-                        player.heal();
-                    } else if (pu.type === 'shield') {
-                        player.activateShield();
-                        addFloatingText(player.x, player.y - 35, 'ESCUDO ATIVO!', '#00f3ff');
-                    } else if (pu.type === 'weapon') {
-                        player.upgradeWeapon();
-                        const shotCount = player.weaponLevel === 2 ? 3 : 5;
-                        addFloatingText(player.x, player.y - 35, `DISPARO ${shotCount}x PERMANENTE!`, '#ffaa00');
-                    }
-                }
-            }
-
-            for (let i = particles.length - 1; i >= 0; i--) {
-                particles[i].update(dt);
-                if (particles[i].alpha <= 0) particles.splice(i, 1);
-            }
-
-            for (let i = floatingTexts.length - 1; i >= 0; i--) {
-                floatingTexts[i].update(dt);
-                if (floatingTexts[i].alpha <= 0) floatingTexts.splice(i, 1);
-            }
-        }
-
-        function draw() {
-            ctx.clearRect(0, 0, width, height);
-
-            ctx.save();
-            if (screenShake > 0) {
-                const sx = (Math.random() - 0.5) * screenShake;
-                const sy = (Math.random() - 0.5) * screenShake;
-                ctx.translate(sx, sy);
-            }
-
-            stars.forEach(s => s.draw());
-
-            if (gameState === 'PLAYING' || gameState === 'GAMEOVER') {
-                powerUps.forEach(pu => pu.draw());
-                bullets.forEach(b => b.draw());
-                enemyBullets.forEach(eb => eb.draw());
-                obstacles.forEach(obs => obs.draw());
-                if (bossShip) {
-                    bossShip.draw();
-                }
-                allies.forEach(ally => ally.draw());
-                if (gameState === 'PLAYING') {
-                    player.draw();
-                }
-                particles.forEach(p => p.draw());
-                floatingTexts.forEach(ft => ft.draw());
-            }
-
-            ctx.restore();
-        }
-
-        let lastTime = performance.now();
-        function gameLoop(now) {
-            const dt = Math.min(0.05, (now - lastTime) / 1000);
-            lastTime = now;
-
-            update(dt);
-            draw();
-            requestAnimationFrame(gameLoop);
-        }
-
-        window.addEventListener('keydown', (e) => {
-            if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
-            if (e.key in keys) keys[e.key] = true;
-        });
-
-        window.addEventListener('keyup', (e) => {
-            if (e.key in keys) keys[e.key] = false;
-        });
-
-        canvas.addEventListener('touchstart', (e) => {
-            if (gameState !== 'PLAYING') return;
-            const touch = e.touches[0];
-            isDragging = true;
-            dragStartX = touch.clientX;
-            dragStartY = touch.clientY;
-            playerStartX = player.x;
-            playerStartY = player.y;
-        }, { passive: true });
-
-        canvas.addEventListener('touchmove', (e) => {
-            if (!isDragging || gameState !== 'PLAYING') return;
-            const touch = e.touches[0];
-            const dx = touch.clientX - dragStartX;
-            const dy = touch.clientY - dragStartY;
-            player.x = playerStartX + dx;
-            player.y = playerStartY + dy;
-        }, { passive: true });
-
-        canvas.addEventListener('touchend', () => {
-            isDragging = false;
-        });
-
-        canvas.addEventListener('mousedown', (e) => {
-            if (gameState !== 'PLAYING') return;
-            isDragging = true;
-            dragStartX = e.clientX;
-            dragStartY = e.clientY;
-            playerStartX = player.x;
-            playerStartY = player.y;
-        });
-
-        window.addEventListener('mousemove', (e) => {
-            if (!isDr
+                    const b = bulle
