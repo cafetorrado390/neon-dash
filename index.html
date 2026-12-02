@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -343,6 +343,7 @@
             font-size: 0.95rem;
             font-weight: 700;
             letter-spacing: 0.06em;
+            text-transform: uppercase;
             outline: none;
             user-select: text;
             -webkit-user-select: text;
@@ -594,7 +595,7 @@
             <div class="card-panel">
                 <div class="pilot-input-group">
                     <label for="playerNameInput" class="stat-label">NOME DO PILOTO</label>
-                    <input type="text" id="playerNameInput" class="pilot-input" maxlength="16" placeholder="DIGITE SEU NOME..." value="PILOTO 01">
+                    <input type="text" id="playerNameInput" class="pilot-input" maxlength="16" placeholder="PILOTO 01" value="PILOTO 01">
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">RECORDE PESSOAL</span>
@@ -989,6 +990,9 @@
         let powerUpSpawnTimer = 4.5;
         let weaponUpgradeTimer = 17.0;
         let allySpawnTimer = 23.0;
+        let bossShip = null;
+        let bossSpawned = false;
+        let bossDefeated = false;
 
         const hud = document.getElementById('hud');
         const startScreen = document.getElementById('startScreen');
@@ -1066,7 +1070,6 @@
             const pts = Math.floor(runScore);
             let beatGlobalRecord = false;
 
-            // Atualiza o recorde pessoal do piloto atual
             const currentPilotStats = getPilotStats(playerName);
             if (pts > currentPilotStats.highScore) {
                 currentPilotStats.highScore = pts;
@@ -1079,7 +1082,6 @@
             }
             pilotRecords[playerName] = currentPilotStats;
 
-            // Substitui o recorde geral (piloto, recorde, nível e abates) se superado
             if (pts > highScore) {
                 highScore = pts;
                 recordHolderName = playerName;
@@ -1104,8 +1106,10 @@
             return beatGlobalRecord;
         }
 
-        function refreshMenuProgressUI() {
-            playerNameInput.value = playerName;
+        function refreshMenuProgressUI(syncInput = true) {
+            if (syncInput && document.activeElement !== playerNameInput) {
+                playerNameInput.value = playerName;
+            }
             hudPilotName.textContent = playerName;
 
             const pStats = getPilotStats(playerName);
@@ -1130,16 +1134,25 @@
         }
 
         playerNameInput.addEventListener('input', () => {
-            const cleaned = playerNameInput.value.trim().toUpperCase();
-            playerName = cleaned || 'PILOTO 01';
+            const raw = playerNameInput.value.trim().toUpperCase();
+            playerName = raw || 'PILOTO 01';
             hudPilotName.textContent = playerName;
             try {
                 localStorage.setItem('neonDashUsername', playerName);
             } catch (e) {}
-            refreshMenuProgressUI();
+            refreshMenuProgressUI(false);
         });
 
-        // Desbloqueio secreto com 5 toques rápidos no título (apenas 1 vez na vida)
+        playerNameInput.addEventListener('blur', () => {
+            const raw = playerNameInput.value.trim().toUpperCase();
+            playerName = raw || 'PILOTO 01';
+            playerNameInput.value = playerName;
+            try {
+                localStorage.setItem('neonDashUsername', playerName);
+            } catch (e) {}
+            refreshMenuProgressUI(true);
+        });
+
         let titleTapCount = 0;
         let titleTapTimer = null;
         menuGameTitle.addEventListener('click', () => {
@@ -1167,12 +1180,12 @@
 
                 restorePanel.classList.remove('open');
                 restorePanel.remove();
-                refreshMenuProgressUI();
+                refreshMenuProgressUI(true);
                 sound.playWeaponUpgrade();
             }
         });
 
-        refreshMenuProgressUI();
+        refreshMenuProgressUI(true);
 
         const keys = { ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false, a: false, d: false, w: false, s: false };
         let isDragging = false;
@@ -1663,6 +1676,125 @@
             }
         }
 
+        class BossShip {
+            constructor() {
+                this.radius = 54;
+                this.maxHp = 1000;
+                this.hp = 1000;
+                this.x = width / 2;
+                this.y = -70;
+                this.targetY = 148;
+                this.vx = 0;
+                this.maxSpeed = 240 + Math.min(110, currentLevel * 6);
+                this.shootCooldown = 1.5;
+                this.shootTimer = 1.5;
+                this.hitFlash = 0;
+                this.color = '#ff2a6d';
+                this.points = 2500;
+            }
+
+            update(dt, player) {
+                if (this.y < this.targetY) {
+                    this.y = Math.min(this.targetY, this.y + 140 * dt);
+                } else {
+                    const dx = player.x - this.x;
+                    const desiredVx = Math.max(-this.maxSpeed, Math.min(this.maxSpeed, dx * 3.2));
+                    this.vx += (desiredVx - this.vx) * Math.min(1, dt * 5);
+                    this.x += this.vx * dt;
+
+                    const margin = this.radius + 14;
+                    if (this.x <= margin) {
+                        this.x = margin;
+                        this.vx = Math.max(0, this.vx);
+                    } else if (this.x >= width - margin) {
+                        this.x = width - margin;
+                        this.vx = Math.min(0, this.vx);
+                    }
+                }
+
+                this.shootTimer -= dt;
+                if (this.shootTimer <= 0 && this.y >= this.targetY - 5) {
+                    this.shootTimer = this.shootCooldown;
+                    const bulletSpeed = 310 + currentLevel * 8;
+                    enemyBullets.push(new EnemyBullet(this.x - 42, this.y + this.radius * 0.45, -35, bulletSpeed));
+                    enemyBullets.push(new EnemyBullet(this.x - 16, this.y + this.radius * 0.65, 0, bulletSpeed));
+                    enemyBullets.push(new EnemyBullet(this.x + 16, this.y + this.radius * 0.65, 0, bulletSpeed));
+                    enemyBullets.push(new EnemyBullet(this.x + 42, this.y + this.radius * 0.45, 35, bulletSpeed));
+                    sound.playEnemyLaser();
+                }
+
+                if (this.hitFlash > 0) {
+                    this.hitFlash -= dt;
+                }
+            }
+
+            hit(damage) {
+                this.hp -= damage;
+                this.hitFlash = 0.08;
+                return this.hp <= 0;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+
+                const activeColor = this.hitFlash > 0 ? '#ffffff' : this.color;
+
+                ctx.fillStyle = '#ff8800';
+                [-26, 26].forEach(offsetX => {
+                    ctx.beginPath();
+                    ctx.moveTo(offsetX - 8, -this.radius * 0.65);
+                    ctx.lineTo(offsetX, -this.radius - 14 - Math.random() * 10);
+                    ctx.lineTo(offsetX + 8, -this.radius * 0.65);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+
+                ctx.shadowColor = activeColor;
+                ctx.shadowBlur = 20;
+                ctx.fillStyle = this.hitFlash > 0 ? '#ffffff' : '#160c24';
+                ctx.strokeStyle = activeColor;
+                ctx.lineWidth = 3.2;
+
+                ctx.beginPath();
+                ctx.moveTo(0, this.radius * 0.95);
+                ctx.lineTo(this.radius * 0.45, this.radius * 0.55);
+                ctx.lineTo(this.radius * 1.15, this.radius * 0.15);
+                ctx.lineTo(this.radius * 0.95, -this.radius * 0.65);
+                ctx.lineTo(this.radius * 0.35, -this.radius * 0.85);
+                ctx.lineTo(-this.radius * 0.35, -this.radius * 0.85);
+                ctx.lineTo(-this.radius * 0.95, -this.radius * 0.65);
+                ctx.lineTo(-this.radius * 1.15, this.radius * 0.15);
+                ctx.lineTo(-this.radius * 0.45, this.radius * 0.55);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#ffaa00';
+                ctx.fillRect(-45, this.radius * 0.3, 6, 14);
+                ctx.fillRect(-20, this.radius * 0.48, 7, 16);
+                ctx.fillRect(13, this.radius * 0.48, 7, 16);
+                ctx.fillRect(39, this.radius * 0.3, 6, 14);
+
+                ctx.shadowBlur = 0;
+                const barW = 92;
+                const barH = 7;
+                const hpRatio = Math.max(0, this.hp / this.maxHp);
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.75)';
+                ctx.fillRect(-barW / 2, -this.radius - 22, barW, barH);
+                ctx.fillStyle = hpRatio > 0.4 ? '#ff2a6d' : '#ffaa00';
+                ctx.fillRect(-barW / 2, -this.radius - 22, barW * hpRatio, barH);
+
+                ctx.fillStyle = this.hitFlash > 0 ? '#050814' : '#ffffff';
+                ctx.font = 'bold 17px Orbitron, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(this.hp, 0, -4);
+
+                ctx.restore();
+            }
+        }
+
         class PowerUp {
             constructor(forcedType = null) {
                 const pool = ['health', 'shield'];
@@ -1831,8 +1963,9 @@
 
         function startGame(resumeFromSave = false) {
             sound.init();
-            const cleaned = playerNameInput.value.trim().toUpperCase();
-            playerName = cleaned || 'PILOTO 01';
+            const raw = playerNameInput.value.trim().toUpperCase();
+            playerName = raw || 'PILOTO 01';
+            playerNameInput.value = playerName;
             hudPilotName.textContent = playerName;
             try {
                 localStorage.setItem('neonDashUsername', playerName);
@@ -1841,6 +1974,9 @@
             gameState = 'PLAYING';
             player = new Player();
             allies = [];
+            bossShip = null;
+            bossSpawned = false;
+            bossDefeated = false;
             bullets = [];
             enemyBullets = [];
             obstacles = [];
@@ -1854,6 +1990,7 @@
                 asteroidsDestroyed = savedProgress.asteroidsDestroyed || 0;
                 asteroidsMissed = savedProgress.asteroidsMissed || 0;
                 isHostileActive = Boolean(savedProgress.isHostileActive);
+                bossDefeated = asteroidsDestroyed > 100;
                 elapsedTime = savedProgress.elapsedTime || 0;
                 player.lives = Math.max(1, savedProgress.lives || 3);
                 player.hasShield = Boolean(savedProgress.hasShield);
@@ -1935,7 +2072,7 @@
             const beatRecord = updateRecordsWithRun(finalPts, currentLevel, asteroidsDestroyed);
             newRecordBadge.style.display = beatRecord ? 'block' : 'none';
 
-            refreshMenuProgressUI();
+            refreshMenuProgressUI(true);
             gameOverHighScore.textContent = highScore;
 
             gameOverScreen.classList.remove('hidden');
@@ -1950,7 +2087,7 @@
             gameOverScreen.classList.add('hidden');
             hud.classList.remove('active');
             hostileAlertBanner.classList.remove('visible');
-            refreshMenuProgressUI();
+            refreshMenuProgressUI(true);
             startScreen.classList.remove('hidden');
         }
 
@@ -1998,11 +2135,27 @@
 
             player.update(dt);
 
-            enemySpawnTimer -= dt;
-            if (enemySpawnTimer <= 0) {
-                obstacles.push(new EnemyShip());
-                const spawnRate = Math.max(0.45, 1.35 - elapsedTime * 0.005 - currentLevel * 0.04);
-                enemySpawnTimer = spawnRate;
+            if (asteroidsDestroyed >= 100 && !bossDefeated) {
+                if (obstacles.length > 0) {
+                    obstacles.forEach(obs => createExplosion(obs.x, obs.y, obs.color, 10));
+                    obstacles = [];
+                }
+                if (!bossShip && !bossSpawned) {
+                    bossShip = new BossShip();
+                    bossSpawned = true;
+                    hostileAlertBanner.textContent = '⚠ ALERTA: NAVE-MÃE INIMIGA DETECTADA!';
+                    hostileAlertBanner.classList.add('visible');
+                    hostileAlertTimer = 3.5;
+                    screenShake = 18;
+                    sound.playHostileAlert();
+                }
+            } else {
+                enemySpawnTimer -= dt;
+                if (enemySpawnTimer <= 0) {
+                    obstacles.push(new EnemyShip());
+                    const spawnRate = Math.max(0.45, 1.35 - elapsedTime * 0.005 - currentLevel * 0.04);
+                    enemySpawnTimer = spawnRate;
+                }
             }
 
             powerUpSpawnTimer -= dt;
@@ -2058,6 +2211,70 @@
                     if (dead) {
                         triggerEndGame(false, 'NAVE DESTRUÍDA');
                         return;
+                    }
+                }
+            }
+
+            if (bossShip) {
+                bossShip.update(dt, player);
+
+                for (let j = bullets.length - 1; j >= 0; j--) {
+                    const b = bullets[j];
+                    const dist = Math.hypot(b.x - bossShip.x, b.y - bossShip.y);
+                    if (dist < bossShip.radius + b.radius) {
+                        bullets.splice(j, 1);
+                        createExplosion(b.x, b.y, b.color, 5);
+
+                        if (bossShip.hit(1)) {
+                            const defeatedX = bossShip.x;
+                            const defeatedY = bossShip.y;
+                            const gained = bossShip.points * combo;
+                            bossShip = null;
+                            bossDefeated = true;
+                            enemySpawnTimer = 0.6;
+
+                            asteroidsDestroyed++;
+                            hudDestroyedCount.textContent = asteroidsDestroyed;
+
+                            const newLevel = Math.floor(asteroidsDestroyed / 13);
+                            if (newLevel > currentLevel) {
+                                currentLevel = newLevel;
+                                hudLevelCount.textContent = currentLevel;
+                            }
+
+                            score += gained;
+                            combo = Math.min(8, combo + 1);
+                            comboTimer = 3.2;
+                            updateComboHUD();
+                            saveCurrentProgress();
+
+                            screenShake = 22;
+                            sound.playExplosion();
+                            createExplosion(defeatedX, defeatedY, '#ff2a6d', 45);
+                            createExplosion(defeatedX, defeatedY, '#ffaa00', 30);
+                            addFloatingText(defeatedX, defeatedY, `NAVE-MÃE DESTRUÍDA! +${gained}`, '#ffd700');
+
+                            if (asteroidsDestroyed >= TARGET_DESTROYED) {
+                                score += 5000;
+                                scoreDisplay.textContent = Math.floor(score);
+                                triggerEndGame(true, '300 INIMIGOS DESTRUÍDOS!');
+                                return;
+                            }
+                            break;
+                        } else {
+                            sound.playAsteroidHit();
+                        }
+                    }
+                }
+
+                if (bossShip) {
+                    const playerBossDist = Math.hypot(bossShip.x - player.x, bossShip.y - player.y);
+                    if (playerBossDist < bossShip.radius + player.radius * 0.8) {
+                        const dead = player.takeDamage();
+                        if (dead) {
+                            triggerEndGame(false, 'NAVE DESTRUÍDA');
+                            return;
+                        }
                     }
                 }
             }
@@ -2208,6 +2425,9 @@
                 bullets.forEach(b => b.draw());
                 enemyBullets.forEach(eb => eb.draw());
                 obstacles.forEach(obs => obs.draw());
+                if (bossShip) {
+                    bossShip.draw();
+                }
                 allies.forEach(ally => ally.draw());
                 if (gameState === 'PLAYING') {
                     player.draw();
