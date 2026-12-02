@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -334,6 +335,7 @@
 
         .pilot-input {
             width: 100%;
+            height: 44px;
             background: rgba(5, 8, 20, 0.9);
             border: 1.5px solid rgba(0, 243, 255, 0.45);
             border-radius: 12px;
@@ -378,6 +380,7 @@
             font-size: 0.98rem;
             font-weight: 700;
             color: #ffffff;
+            min-height: 1.2em;
         }
 
         .stat-value.highlight {
@@ -555,7 +558,7 @@
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
                     INÍCIO
                 </button>
-                <div class="hud-highscore" style="color: #00ff88; font-family: 'Orbitron', sans-serif;">PILOTO: <span id="hudPilotName"></span></div>
+                <div class="hud-highscore" id="hudPilotRow" style="color: #00ff88; font-family: 'Orbitron', sans-serif;">PILOTO: <span id="hudPilotName"></span></div>
                 <div class="score-box" id="scoreDisplay">0</div>
                 <div class="hud-highscore">RECORDE: <span id="hudHighScore">0</span></div>
                 <div class="hud-destroyed" id="hudLevelContainer" style="color: #00ff88; text-shadow: 0 0 6px rgba(0, 255, 136, 0.5);">NÍVEL: <span id="hudLevelCount">0</span></div>
@@ -595,19 +598,19 @@
             <div class="card-panel">
                 <div class="pilot-input-group">
                     <label for="playerNameInput" class="stat-label">NOME DO PILOTO</label>
-                    <input type="text" id="playerNameInput" class="pilot-input" maxlength="16" placeholder="PILOTO 01" value="PILOTO 01">
+                    <input type="text" id="playerNameInput" class="pilot-input" maxlength="16" placeholder="" value="">
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">RECORDE PESSOAL</span>
-                    <span class="stat-value highlight" id="menuHighScore">0</span>
+                    <span class="stat-value highlight" id="menuHighScore"></span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">NÍVEL ALCANÇADO</span>
-                    <span class="stat-value" id="menuBestLevel" style="color: #00ff88;">0</span>
+                    <span class="stat-value" id="menuBestLevel" style="color: #00ff88;"></span>
                 </div>
                 <div class="stat-row">
                     <span class="stat-label">ABATES</span>
-                    <span class="stat-value" id="menuTotalKills" style="color: #00f3ff;">0</span>
+                    <span class="stat-value" id="menuTotalKills" style="color: #00f3ff;"></span>
                 </div>
                 <div class="stat-row" id="savedProgressRow" style="display: none;">
                     <span class="stat-label">PROGRESSO SALVO</span>
@@ -637,7 +640,7 @@
 
             <div class="record-holder-box">
                 <div class="record-holder-header">
-                    ★ RECORDE ATUAL • PILOTO: <span id="recordHolderNameEl" style="color: #00f3ff;">PILOTO 01</span>
+                    ★ RECORDE ATUAL • PILOTO: <span id="recordHolderNameEl" style="color: #00f3ff;"></span>
                 </div>
                 <div class="record-holder-grid">
                     <span>RECORDE: <strong id="bottomMenuHighScore" style="color: #ffd700;">0</strong></span>
@@ -651,7 +654,7 @@
         <div class="overlay-screen hidden" id="gameOverScreen">
             <div class="game-title" id="endScreenTitle" style="background: linear-gradient(135deg, #ff2a6d, #ff8800); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">FIM DE JOGO</div>
             <div class="game-subtitle" id="endScreenReason" style="color: #94a3b8; margin-bottom: 6px;">NAVE DESTRUÍDA</div>
-            <div class="game-subtitle" id="endPilotDisplay" style="color: #00f3ff; font-size: 0.8rem; margin-bottom: 8px;">PILOTO: PILOTO 01</div>
+            <div class="game-subtitle" id="endPilotDisplay" style="color: #00f3ff; font-size: 0.8rem; margin-bottom: 8px;"></div>
             <div class="game-subtitle" id="newRecordBadge" style="color: #ffd700; display: none;">★ NOVO RECORDE! ★</div>
 
             <div class="card-panel">
@@ -933,10 +936,10 @@
         resizeCanvas();
 
         let gameState = 'MENU';
-        let playerName = 'PILOTO 01';
+        let playerName = '';
         let score = 0;
         let highScore = 0;
-        let recordHolderName = 'PILOTO 01';
+        let recordHolderName = '';
         let recordLevel = 0;
         let recordKills = 0;
         let pilotRecords = {};
@@ -946,9 +949,11 @@
         let hasUsedOneTimeRestore = false;
 
         try {
-            playerName = localStorage.getItem('neonDashUsername') || 'PILOTO 01';
+            const storedUser = (localStorage.getItem('neonDashUsername') || '').trim().toUpperCase();
+            playerName = storedUser === 'PILOTO 01' ? '' : storedUser;
             highScore = parseInt(localStorage.getItem('neonDashHighScore') || '0', 10);
-            recordHolderName = localStorage.getItem('neonDashRecordHolder') || playerName;
+            const storedHolder = (localStorage.getItem('neonDashRecordHolder') || '').trim().toUpperCase();
+            recordHolderName = storedHolder === 'PILOTO 01' ? '' : storedHolder;
             recordLevel = parseInt(localStorage.getItem('neonDashRecordLevel') || localStorage.getItem('neonDashBestLevel') || '0', 10);
             recordKills = parseInt(localStorage.getItem('neonDashRecordKills') || localStorage.getItem('neonDashTotalKills') || '0', 10);
             bestLevel = parseInt(localStorage.getItem('neonDashBestLevel') || '0', 10);
@@ -958,8 +963,15 @@
             const rawPilots = localStorage.getItem('neonDashPilotRecords');
             if (rawPilots) {
                 pilotRecords = JSON.parse(rawPilots);
+                if (pilotRecords['PILOTO 01']) {
+                    const legacy = pilotRecords['PILOTO 01'];
+                    if (legacy.highScore > highScore) highScore = legacy.highScore;
+                    if (legacy.bestLevel > bestLevel) bestLevel = legacy.bestLevel;
+                    if (legacy.bestKills > totalCareerKills) totalCareerKills = legacy.bestKills;
+                    delete pilotRecords['PILOTO 01'];
+                }
             }
-            if (!pilotRecords[playerName] && (highScore > 0 || bestLevel > 0 || totalCareerKills > 0)) {
+            if (playerName && !pilotRecords[playerName] && (highScore > 0 || bestLevel > 0 || totalCareerKills > 0)) {
                 pilotRecords[playerName] = {
                     highScore,
                     bestLevel,
@@ -997,6 +1009,7 @@
         const hud = document.getElementById('hud');
         const startScreen = document.getElementById('startScreen');
         const gameOverScreen = document.getElementById('gameOverScreen');
+        const hudPilotRow = document.getElementById('hudPilotRow');
         const hudPilotName = document.getElementById('hudPilotName');
         const scoreDisplay = document.getElementById('scoreDisplay');
         const hudHighScore = document.getElementById('hudHighScore');
@@ -1063,14 +1076,22 @@
         }
 
         function getPilotStats(name) {
-            return pilotRecords[name] || { highScore: 0, bestLevel: 0, bestKills: 0 };
+            if (!name) return null;
+            if (pilotRecords[name]) {
+                return pilotRecords[name];
+            }
+            if (Object.keys(pilotRecords).length === 0 && (highScore > 0 || bestLevel > 0 || totalCareerKills > 0)) {
+                return { highScore, bestLevel, bestKills: totalCareerKills };
+            }
+            return { highScore: 0, bestLevel: 0, bestKills: 0 };
         }
 
         function updateRecordsWithRun(runScore, runLevel, runKills) {
             const pts = Math.floor(runScore);
             let beatGlobalRecord = false;
+            const activeKey = playerName || 'ANÔNIMO';
 
-            const currentPilotStats = getPilotStats(playerName);
+            const currentPilotStats = pilotRecords[activeKey] || { highScore: 0, bestLevel: 0, bestKills: 0 };
             if (pts > currentPilotStats.highScore) {
                 currentPilotStats.highScore = pts;
             }
@@ -1080,14 +1101,14 @@
             if (runKills > currentPilotStats.bestKills) {
                 currentPilotStats.bestKills = runKills;
             }
-            pilotRecords[playerName] = currentPilotStats;
+            pilotRecords[activeKey] = currentPilotStats;
 
-            if (pts > highScore) {
+            if (pts >= highScore) {
+                if (pts > highScore) beatGlobalRecord = true;
                 highScore = pts;
                 recordHolderName = playerName;
                 recordLevel = runLevel;
                 recordKills = runKills;
-                beatGlobalRecord = true;
             }
 
             if (runLevel > bestLevel) bestLevel = runLevel;
@@ -1111,11 +1132,18 @@
                 playerNameInput.value = playerName;
             }
             hudPilotName.textContent = playerName;
+            hudPilotRow.style.display = playerName ? 'block' : 'none';
 
             const pStats = getPilotStats(playerName);
-            menuHighScore.textContent = pStats.highScore;
-            menuBestLevel.textContent = pStats.bestLevel;
-            menuTotalKills.textContent = pStats.bestKills;
+            if (pStats) {
+                menuHighScore.textContent = pStats.highScore;
+                menuBestLevel.textContent = pStats.bestLevel;
+                menuTotalKills.textContent = pStats.bestKills;
+            } else {
+                menuHighScore.textContent = '';
+                menuBestLevel.textContent = '';
+                menuTotalKills.textContent = '';
+            }
 
             if (recordHolderNameEl) recordHolderNameEl.textContent = recordHolderName;
             if (bottomMenuHighScore) bottomMenuHighScore.textContent = highScore;
@@ -1134,9 +1162,9 @@
         }
 
         playerNameInput.addEventListener('input', () => {
-            const raw = playerNameInput.value.trim().toUpperCase();
-            playerName = raw || 'PILOTO 01';
+            playerName = playerNameInput.value.trim().toUpperCase();
             hudPilotName.textContent = playerName;
+            hudPilotRow.style.display = playerName ? 'block' : 'none';
             try {
                 localStorage.setItem('neonDashUsername', playerName);
             } catch (e) {}
@@ -1144,9 +1172,16 @@
         });
 
         playerNameInput.addEventListener('blur', () => {
-            const raw = playerNameInput.value.trim().toUpperCase();
-            playerName = raw || 'PILOTO 01';
+            playerName = playerNameInput.value.trim().toUpperCase();
             playerNameInput.value = playerName;
+            if (playerName && !pilotRecords[playerName] && Object.keys(pilotRecords).length === 0 && (highScore > 0 || bestLevel > 0 || totalCareerKills > 0)) {
+                pilotRecords[playerName] = { highScore, bestLevel, bestKills: totalCareerKills };
+                recordHolderName = playerName;
+                try {
+                    localStorage.setItem('neonDashPilotRecords', JSON.stringify(pilotRecords));
+                    localStorage.setItem('neonDashRecordHolder', recordHolderName);
+                } catch (e) {}
+            }
             try {
                 localStorage.setItem('neonDashUsername', playerName);
             } catch (e) {}
@@ -1963,10 +1998,10 @@
 
         function startGame(resumeFromSave = false) {
             sound.init();
-            const raw = playerNameInput.value.trim().toUpperCase();
-            playerName = raw || 'PILOTO 01';
+            playerName = playerNameInput.value.trim().toUpperCase();
             playerNameInput.value = playerName;
             hudPilotName.textContent = playerName;
+            hudPilotRow.style.display = playerName ? 'block' : 'none';
             try {
                 localStorage.setItem('neonDashUsername', playerName);
             } catch (e) {}
@@ -2028,7 +2063,7 @@
             updateComboHUD();
             updateWeaponHUD();
 
-            if (resumeFromSave && savedProgress) {
+            if (resumeFromSave && savedProgress && playerName) {
                 addFloatingText(player.x, player.y - 45, `BEM-VINDO DE VOLTA, ${playerName}!`, '#00ff88');
             }
 
@@ -2058,7 +2093,8 @@
                 endScreenReason.style.color = '#ff2a6d';
             }
             endScreenReason.textContent = reasonText;
-            endPilotDisplay.textContent = `PILOTO: ${playerName}`;
+            endPilotDisplay.textContent = playerName ? `PILOTO: ${playerName}` : '';
+            endPilotDisplay.style.display = playerName ? 'block' : 'none';
 
             hud.classList.remove('active');
             hostileAlertBanner.classList.remove('visible');
@@ -2491,40 +2527,4 @@
         });
 
         window.addEventListener('mousemove', (e) => {
-            if (!isDragging || gameState !== 'PLAYING') return;
-            const dx = e.clientX - dragStartX;
-            const dy = e.clientY - dragStartY;
-            player.x = playerStartX + dx;
-            player.y = playerStartY + dy;
-        });
-
-        window.addEventListener('mouseup', () => {
-            isDragging = false;
-        });
-
-        document.getElementById('hudHomeBtn').addEventListener('click', saveAndReturnToMenu);
-        document.getElementById('startBtn').addEventListener('click', () => startGame(false));
-        continueBtn.addEventListener('click', () => startGame(true));
-        document.getElementById('playAgainBtn').addEventListener('click', () => startGame(false));
-        document.getElementById('backToMenuBtn').addEventListener('click', returnToMenu);
-
-        document.getElementById('soundToggleBtn').addEventListener('click', () => {
-            sound.init();
-            const isMuted = sound.toggleMute();
-            document.getElementById('soundOnIcon').style.display = isMuted ? 'none' : 'block';
-            document.getElementById('soundOffIcon').style.display = isMuted ? 'block' : 'none';
-        });
-
-        window.addEventListener('beforeunload', () => {
-            if (gameState === 'PLAYING') {
-                saveCurrentProgress();
-            }
-        });
-
-        window.onload = function () {
-            lastTime = performance.now();
-            requestAnimationFrame(gameLoop);
-        };
-    </script>
-</body>
-</html>
+            if (!isDr
