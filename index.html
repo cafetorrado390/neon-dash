@@ -724,7 +724,7 @@
 
                 <!-- Painel Oculto de Restauração Única (Desbloqueado com 5 toques no título) -->
                 <div class="restore-panel" id="restorePanel">
-                    <span class="stat-label" style="color: #ffd700; text-align: left;">EDITAR PROGRESSO / SAVE ANTIGO</span>
+                    <span class="stat-label" style="color: #ffd700; text-align: left;">RESTAURAÇÃO ÚNICA DE SAVE</span>
                     <div class="restore-field">
                         <label for="restoreScoreInput">RECORDE (PONTOS)</label>
                         <input type="number" id="restoreScoreInput" class="pilot-input" min="0" placeholder="EX: 33829">
@@ -739,7 +739,7 @@
                             <input type="number" id="restoreKillsInput" class="pilot-input" min="0" max="300" placeholder="EX: 36">
                         </div>
                     </div>
-                    <button type="button" class="restore-save-btn" id="confirmRestoreBtn">SALVAR DADOS</button>
+                    <button type="button" class="restore-save-btn" id="confirmRestoreBtn">SALVAR DEFINITIVAMENTE</button>
                 </div>
             </div>
 
@@ -1217,7 +1217,7 @@
             recordKills = parseInt(localStorage.getItem('neonDashRecordKills') || localStorage.getItem('neonDashTotalKills') || '0', 10);
             bestLevel = parseInt(localStorage.getItem('neonDashBestLevel') || '0', 10);
             totalCareerKills = parseInt(localStorage.getItem('neonDashTotalKills') || '0', 10);
-            hasUsedOneTimeRestore = localStorage.getItem('neonDashOneTimeRestoreUsed') === 'true';
+            hasUsedOneTimeRestore = localStorage.getItem('neonDashOneTimeRestoreLocked') === 'true';
 
             const rawPilots = localStorage.getItem('neonDashPilotRecords');
             if (rawPilots) {
@@ -1515,6 +1515,8 @@
         let titleTapCount = 0;
         let titleTapTimer = null;
         menuGameTitle.addEventListener('click', () => {
+            if (hasUsedOneTimeRestore) return;
+
             titleTapCount++;
             clearTimeout(titleTapTimer);
             titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 2000);
@@ -1531,6 +1533,8 @@
         });
 
         confirmRestoreBtn.addEventListener('click', () => {
+            if (hasUsedOneTimeRestore) return;
+
             const parsedScore = parseInt(restoreScoreInput.value, 10);
             const parsedLevel = parseInt(restoreLevelInput.value, 10);
             const parsedKills = parseInt(restoreKillsInput.value, 10);
@@ -1540,6 +1544,7 @@
             const hasValidKills = !isNaN(parsedKills) && parsedKills >= 0;
 
             if (hasValidScore || hasValidLevel || hasValidKills) {
+                playerName = playerNameInput.value.trim().toUpperCase();
                 const activeKey = playerName || 'ANÔNIMO';
                 const existing = pilotRecords[activeKey] || { highScore: 0, bestLevel: 0, bestKills: 0 };
 
@@ -1565,6 +1570,7 @@
 
                 hasUsedOneTimeRestore = true;
                 try {
+                    localStorage.setItem('neonDashUsername', playerName);
                     localStorage.setItem('neonDashHighScore', String(highScore));
                     localStorage.setItem('neonDashRecordHolder', recordHolderName);
                     localStorage.setItem('neonDashRecordLevel', String(recordLevel));
@@ -1572,10 +1578,11 @@
                     localStorage.setItem('neonDashBestLevel', String(bestLevel));
                     localStorage.setItem('neonDashTotalKills', String(totalCareerKills));
                     localStorage.setItem('neonDashPilotRecords', JSON.stringify(pilotRecords));
-                    localStorage.setItem('neonDashOneTimeRestoreUsed', 'true');
+                    localStorage.setItem('neonDashOneTimeRestoreLocked', 'true');
                 } catch (e) {}
 
                 restorePanel.classList.remove('open');
+                restorePanel.remove();
                 refreshMenuProgressUI(true);
                 sound.playWeaponUpgrade();
             }
