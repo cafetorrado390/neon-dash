@@ -487,12 +487,37 @@
             gap: 8px;
         }
 
+        .restore-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .restore-field {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .restore-field label {
+            font-size: 0.48rem;
+            color: #94a3b8;
+        }
+
+        .restore-field .pilot-input {
+            height: 36px;
+            font-size: 0.68rem;
+            padding: 6px 8px;
+        }
+
         .restore-save-btn {
             background: #ffd700;
             color: #070913;
             font-family: 'Press Start 2P', monospace;
             font-size: 0.62rem;
-            padding: 0 12px;
+            padding: 10px 12px;
+            width: 100%;
             border: 3px solid #ffffff;
             box-shadow: 3px 3px 0px #000000;
             border-radius: 0;
@@ -699,11 +724,22 @@
 
                 <!-- Painel Oculto de Restauração Única (Desbloqueado com 5 toques no título) -->
                 <div class="restore-panel" id="restorePanel">
-                    <span class="stat-label" style="color: #ffd700; text-align: left;">MIGRAÇÃO ÚNICA DE SAVE ANTIGO</span>
-                    <div class="restore-row">
-                        <input type="number" id="restoreScoreInput" class="pilot-input" min="1" placeholder="DIGITE SEU RECORDE...">
-                        <button type="button" class="restore-save-btn" id="confirmRestoreBtn">SALVAR</button>
+                    <span class="stat-label" style="color: #ffd700; text-align: left;">EDITAR PROGRESSO / SAVE ANTIGO</span>
+                    <div class="restore-field">
+                        <label for="restoreScoreInput">RECORDE (PONTOS)</label>
+                        <input type="number" id="restoreScoreInput" class="pilot-input" min="0" placeholder="EX: 33829">
                     </div>
+                    <div class="restore-grid">
+                        <div class="restore-field">
+                            <label for="restoreLevelInput">NÍVEL</label>
+                            <input type="number" id="restoreLevelInput" class="pilot-input" min="0" placeholder="EX: 2">
+                        </div>
+                        <div class="restore-field">
+                            <label for="restoreKillsInput">ABATES</label>
+                            <input type="number" id="restoreKillsInput" class="pilot-input" min="0" max="300" placeholder="EX: 36">
+                        </div>
+                    </div>
+                    <button type="button" class="restore-save-btn" id="confirmRestoreBtn">SALVAR DADOS</button>
                 </div>
             </div>
 
@@ -1270,6 +1306,8 @@
         const menuGameTitle = document.getElementById('menuGameTitle');
         const restorePanel = document.getElementById('restorePanel');
         const restoreScoreInput = document.getElementById('restoreScoreInput');
+        const restoreLevelInput = document.getElementById('restoreLevelInput');
+        const restoreKillsInput = document.getElementById('restoreKillsInput');
         const confirmRestoreBtn = document.getElementById('confirmRestoreBtn');
 
         const changelogModal = document.getElementById('changelogModal');
@@ -1477,25 +1515,63 @@
         let titleTapCount = 0;
         let titleTapTimer = null;
         menuGameTitle.addEventListener('click', () => {
-            if (hasUsedOneTimeRestore && highScore > 0) return;
             titleTapCount++;
             clearTimeout(titleTapTimer);
             titleTapTimer = setTimeout(() => { titleTapCount = 0; }, 2000);
 
             if (titleTapCount >= 5) {
                 titleTapCount = 0;
+                const currentStats = getPilotStats(playerName) || { highScore, bestLevel: recordLevel, bestKills: recordKills };
+                restoreScoreInput.value = currentStats.highScore || highScore || '';
+                restoreLevelInput.value = currentStats.bestLevel ?? recordLevel ?? '';
+                restoreKillsInput.value = currentStats.bestKills ?? recordKills ?? '';
                 restorePanel.classList.add('open');
                 restoreScoreInput.focus();
             }
         });
 
         confirmRestoreBtn.addEventListener('click', () => {
-            if (hasUsedOneTimeRestore && highScore > 0) return;
-            const parsedVal = parseInt(restoreScoreInput.value, 10);
-            if (!isNaN(parsedVal) && parsedVal > 0) {
-                updateRecordsWithRun(parsedVal, recordLevel, recordKills);
+            const parsedScore = parseInt(restoreScoreInput.value, 10);
+            const parsedLevel = parseInt(restoreLevelInput.value, 10);
+            const parsedKills = parseInt(restoreKillsInput.value, 10);
+
+            const hasValidScore = !isNaN(parsedScore) && parsedScore >= 0;
+            const hasValidLevel = !isNaN(parsedLevel) && parsedLevel >= 0;
+            const hasValidKills = !isNaN(parsedKills) && parsedKills >= 0;
+
+            if (hasValidScore || hasValidLevel || hasValidKills) {
+                const activeKey = playerName || 'ANÔNIMO';
+                const existing = pilotRecords[activeKey] || { highScore: 0, bestLevel: 0, bestKills: 0 };
+
+                const newScore = hasValidScore ? parsedScore : existing.highScore;
+                const newLevel = hasValidLevel ? parsedLevel : existing.bestLevel;
+                const newKills = hasValidKills ? parsedKills : existing.bestKills;
+
+                pilotRecords[activeKey] = {
+                    highScore: newScore,
+                    bestLevel: newLevel,
+                    bestKills: newKills
+                };
+
+                if (newScore >= highScore) {
+                    highScore = newScore;
+                    if (playerName) recordHolderName = playerName;
+                    recordLevel = newLevel;
+                    recordKills = newKills;
+                }
+
+                if (newLevel > bestLevel) bestLevel = newLevel;
+                if (newKills > totalCareerKills) totalCareerKills = newKills;
+
                 hasUsedOneTimeRestore = true;
                 try {
+                    localStorage.setItem('neonDashHighScore', String(highScore));
+                    localStorage.setItem('neonDashRecordHolder', recordHolderName);
+                    localStorage.setItem('neonDashRecordLevel', String(recordLevel));
+                    localStorage.setItem('neonDashRecordKills', String(recordKills));
+                    localStorage.setItem('neonDashBestLevel', String(bestLevel));
+                    localStorage.setItem('neonDashTotalKills', String(totalCareerKills));
+                    localStorage.setItem('neonDashPilotRecords', JSON.stringify(pilotRecords));
                     localStorage.setItem('neonDashOneTimeRestoreUsed', 'true');
                 } catch (e) {}
 
