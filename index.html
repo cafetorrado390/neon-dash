@@ -639,7 +639,7 @@
 
         <!-- Tela Inicial -->
         <div class="overlay-screen" id="startScreen">
-            <button type="button" class="version-badge-btn" id="openChangelogBtn">
+            <button type="button" class="version-badge-btn" id="openChangelogBtn" style="display: none;">
                 <span>★ NOVIDADES</span>
                 <span id="menuVersionLabel">v2.1</span>
             </button>
@@ -729,8 +729,8 @@
             </div>
         </div>
 
-        <!-- Pop-up de Novidades da Atualização -->
-        <div class="changelog-modal" id="changelogModal">
+        <!-- Pop-up de Novidades da Atualização (Oculto no momento) -->
+        <div class="changelog-modal" id="changelogModal" style="display: none;">
             <div class="changelog-card">
                 <div class="changelog-tag" id="changelogVersionTag">ATUALIZAÇÃO v2.1</div>
                 <div class="changelog-title" id="changelogTitleEl">NOVIDADES DA VERSÃO</div>
@@ -976,17 +976,17 @@
         }
 
         // =====================================================================
-        // CONFIGURAÇÃO DE VERSÃO E NOVIDADES
+        // CONFIGURAÇÃO DE VERSÃO E NOVIDADES (DESATIVADO TEMPORARIAMENTE)
         // =====================================================================
+        const SHOW_CHANGELOG_FEATURE = false;
         const UPDATE_INFO = {
-            version: '2.1.1',
+            version: '2.1',
             title: 'NEON IMPACT GALAXY!',
             notes: [
                 'Novo título oficial: NEON IMPACT GALAXY: Aventura Espacial em 16-Bit!',
                 'Sistema de recordes competitivo e protegido contra alterações manuais.',
                 'Sprites pixelados 16-bit retrô, batalha contra a Nave-Mãe e suporte aliado.',
-                'Todos os seus recordes, níveis e perfis de piloto foram preservados!',
-                'Agora, é possível chegar a seis vidas(corações) coletando vidas no jogo',
+                'Todos os seus recordes, níveis e perfis de piloto foram preservados!'
             ]
         };
 
@@ -1261,12 +1261,15 @@
         }
 
         function openChangelog() {
+            if (!SHOW_CHANGELOG_FEATURE) return;
             renderChangelogModal();
+            changelogModal.style.display = 'flex';
             changelogModal.classList.add('visible');
         }
 
         function closeChangelog() {
             changelogModal.classList.remove('visible');
+            changelogModal.style.display = 'none';
             try {
                 localStorage.setItem('neonDashLastSeenVersion', UPDATE_INFO.version);
             } catch (e) {}
@@ -1276,15 +1279,18 @@
         closeChangelogBtn.addEventListener('click', closeChangelog);
 
         renderChangelogModal();
-        let shouldShowChangelog = true;
-        try {
-            const lastSeenVersion = localStorage.getItem('neonDashLastSeenVersion');
-            if (lastSeenVersion === UPDATE_INFO.version) {
-                shouldShowChangelog = false;
+        if (SHOW_CHANGELOG_FEATURE) {
+            openChangelogBtn.style.display = 'inline-flex';
+            let shouldShowChangelog = true;
+            try {
+                const lastSeenVersion = localStorage.getItem('neonDashLastSeenVersion');
+                if (lastSeenVersion === UPDATE_INFO.version) {
+                    shouldShowChangelog = false;
+                }
+            } catch (e) {}
+            if (shouldShowChangelog) {
+                openChangelog();
             }
-        } catch (e) {}
-        if (shouldShowChangelog) {
-            openChangelog();
         }
 
         function saveCurrentProgress() {
@@ -1472,7 +1478,7 @@
                 this.radius = 20;
                 this.speed = 420;
                 this.lives = 3;
-                this.maxLives = 6;
+                this.maxLives = 4;
                 this.hasShield = false;
                 this.weaponLevel = 1;
                 this.shootTimer = 0;
