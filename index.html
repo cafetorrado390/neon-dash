@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">a
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Neon Impact Galaxy: 16-Bit Space Shooter</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
@@ -56,38 +56,6 @@
             height: 100%;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
-        }
-
-        /* Botão de Idioma (PT / EN) */
-        .lang-toggle-btn {
-            background: #111827;
-            border: 3px solid #ffaa00;
-            box-shadow: 3px 3px 0px #000000;
-            color: #ffaa00;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 0.54rem;
-            padding: 7px 9px;
-            border-radius: 0;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            height: 34px;
-        }
-
-        .lang-toggle-btn:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px #000000;
-        }
-
-        .menu-top-bar {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            z-index: 25;
         }
 
         /* HUD Superior Pixel Art */
@@ -293,14 +261,16 @@
             box-shadow: 4px 4px 0px #000000;
             color: #ff2a6d;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.58rem;
-            padding: 10px 14px;
+            font-size: 0.54rem;
+            padding: 10px 12px;
             border-radius: 0;
             pointer-events: none;
             opacity: 0;
             transition: all 0.2s steps(3);
             z-index: 15;
-            white-space: nowrap;
+            max-width: calc(100% - 24px);
+            text-align: center;
+            line-height: 1.4;
         }
 
         .hostile-banner.visible {
@@ -347,7 +317,7 @@
         }
 
         .tutorial-text {
-            font-size: 0.58rem;
+            font-size: 0.56rem;
             color: #ffffff;
             line-height: 1.55;
             text-shadow: 2px 2px 0px #000000;
@@ -356,7 +326,7 @@
         .tutorial-sub {
             font-size: 0.48rem;
             color: #ffaa00;
-            line-height: 1.4;
+            line-height: 1.45;
         }
 
         .tutorial-dirs {
@@ -448,10 +418,10 @@
 
         .game-subtitle {
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.56rem;
+            font-size: 0.54rem;
             color: #ffaa00;
             text-shadow: 2px 2px 0px #000000;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             line-height: 1.45;
             margin-bottom: 16px;
             max-width: 360px;
@@ -505,6 +475,7 @@
             align-items: center;
             padding: 8px 0;
             border-bottom: 2px dashed #1e293b;
+            gap: 8px;
         }
 
         .stat-row:last-child {
@@ -512,17 +483,19 @@
         }
 
         .stat-label {
-            font-size: 0.56rem;
+            font-size: 0.54rem;
             color: #94a3b8;
             line-height: 1.4;
+            text-align: left;
         }
 
         .stat-value {
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             color: #ffffff;
             min-height: 1.2em;
             text-shadow: 2px 2px 0px #000000;
+            text-align: right;
         }
 
         .stat-value.highlight {
@@ -543,7 +516,7 @@
             background: #00f3ff;
             color: #070913;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             padding: 14px 20px;
             width: 100%;
             border: 4px solid #ffffff;
@@ -557,7 +530,7 @@
             background: #00ff88;
             color: #070913;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             padding: 13px 18px;
             width: 100%;
             border: 4px solid #ffffff;
@@ -576,7 +549,7 @@
             background: #111827;
             color: #00f3ff;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             padding: 13px 18px;
             width: 100%;
             border: 3px solid #00f3ff;
@@ -592,7 +565,7 @@
         }
 
         .controls-hint {
-            font-size: 0.54rem;
+            font-size: 0.52rem;
             color: #cbd5e1;
             line-height: 1.65;
             max-width: 360px;
@@ -616,7 +589,7 @@
 
         .record-holder-header {
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.52rem;
+            font-size: 0.5rem;
             color: #ffd700;
             margin-bottom: 8px;
             line-height: 1.4;
@@ -629,7 +602,7 @@
             align-items: center;
             gap: 6px;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.5rem;
+            font-size: 0.48rem;
             color: #e2e8f0;
         }
 
@@ -720,237 +693,165 @@
         <!-- HUD Durante o Jogo -->
         <div class="hud" id="hud">
             <div class="hud-stats">
-                <button class="hud-home-btn" id="hudHomeBtn" title="Salvar e Voltar ao Início">
+                <button class="hud-home-btn" id="hudHomeBtn" title="Save & Home">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                    <span id="hudHomeLabel">INÍCIO</span>
+                    <span id="hudHomeLabel">HOME</span>
                 </button>
-                <div class="hud-highscore" id="hudPilotRow" style="color: #00ff88;"><span id="hudPilotLabel">PILOTO:</span> <span id="hudPilotName"></span></div>
+                <div class="hud-highscore" id="hudPilotRow" style="color: #00ff88;"><span id="hudPilotLabel">PILOT:</span> <span id="hudPilotName"></span></div>
                 <div class="score-box" id="scoreDisplay">0</div>
-                <div class="hud-highscore"><span id="hudRecordLabel">RECORDE:</span> <span id="hudHighScore">0</span></div>
-                <div class="hud-destroyed" id="hudLevelContainer" style="color: #00ff88;"><span id="hudLevelLabel">NÍVEL:</span> <span id="hudLevelCount">0</span></div>
-                <div class="hud-destroyed" id="hudDestroyedContainer"><span id="hudKillsLabel">ABATES:</span> <span id="hudDestroyedCount">0</span> / 300</div>
-                <div class="hud-destroyed" id="hudMissedContainer" style="color: #ff8800;"><span id="hudMissedLabel">ESCAPARAM:</span> <span id="hudMissedCount">0</span> / 100</div>
+                <div class="hud-highscore"><span id="hudRecordLabel">BEST:</span> <span id="hudHighScore">0</span></div>
+                <div class="hud-destroyed" id="hudLevelContainer" style="color: #00ff88;"><span id="hudLevelLabel">LEVEL:</span> <span id="hudLevelCount">0</span></div>
+                <div class="hud-destroyed" id="hudDestroyedContainer"><span id="hudKillsLabel">KILLS:</span> <span id="hudDestroyedCount">0</span> / 300</div>
+                <div class="hud-destroyed" id="hudMissedContainer" style="color: #ff8800;"><span id="hudMissedLabel">ESCAPED:</span> <span id="hudMissedCount">0</span> / 100</div>
                 <div class="combo-badge" id="comboDisplay">COMBO x2</div>
             </div>
 
             <div class="hud-right">
                 <div class="top-controls-row">
-                    <button type="button" class="lang-toggle-btn" id="hudLangBtn" title="Switch Language">PT</button>
                     <div class="lives-container" id="livesContainer">
                         <svg class="heart-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                         <svg class="heart-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                         <svg class="heart-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     </div>
-                    <button class="sound-btn" id="soundToggleBtn" title="Ativar/Desativar Som">
+                    <button class="sound-btn" id="soundToggleBtn" title="Toggle Sound">
                         <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
                         <svg id="soundOffIcon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
                     </button>
                 </div>
 
                 <div class="status-pills">
-                    <div class="weapon-status" id="weaponStatus">ARMA NV. 1 (1x)</div>
-                    <div class="shield-status" id="shieldStatus">ESCUDO ATIVO</div>
+                    <div class="weapon-status" id="weaponStatus">WEAPON LV.1 (1x)</div>
+                    <div class="shield-status" id="shieldStatus">SHIELD ACTIVE</div>
                 </div>
             </div>
         </div>
 
         <!-- Tutorial Interativo Rápido (Walkthrough) -->
         <div class="tutorial-banner" id="tutorialBanner">
-            <div class="tutorial-step-tag" id="tutorialStepTag">TUTORIAL • JOGO PAUSADO</div>
-            <div class="tutorial-text" id="tutorialText">MOVA SUA NAVE NAS 4 DIREÇÕES PARA COMEÇAR!</div>
+            <div class="tutorial-step-tag" id="tutorialStepTag">TUTORIAL • GAME PAUSED</div>
+            <div class="tutorial-text" id="tutorialText">MOVE YOUR SHIP IN ALL 4 DIRECTIONS TO START!</div>
             <div class="tutorial-dirs" id="tutorialDirsRow">
-                <span class="dir-pill" id="dirUpPill">↑ CIMA</span>
-                <span class="dir-pill" id="dirDownPill">↓ BAIXO</span>
-                <span class="dir-pill" id="dirLeftPill">← ESQ</span>
-                <span class="dir-pill" id="dirRightPill">→ DIR</span>
+                <span class="dir-pill" id="dirUpPill">↑ UP</span>
+                <span class="dir-pill" id="dirDownPill">↓ DOWN</span>
+                <span class="dir-pill" id="dirLeftPill">← LEFT</span>
+                <span class="dir-pill" id="dirRightPill">→ RIGHT</span>
             </div>
-            <div class="tutorial-sub" id="tutorialSub">ARRASTE O DEDO NA TELA OU USE AS SETAS</div>
-            <button type="button" class="tutorial-skip-btn" id="tutorialSkipBtn">PULAR [X]</button>
+            <div class="tutorial-sub" id="tutorialSub">DRAG YOUR FINGER ON SCREEN OR USE ARROWS</div>
+            <button type="button" class="tutorial-skip-btn" id="tutorialSkipBtn">SKIP [X]</button>
         </div>
 
         <!-- Alerta de Modo Overdrive -->
-        <div class="hostile-banner" id="hostileAlertBanner">⚠ ALERTA: OVERDRIVE INIMIGO ATIVADO!</div>
+        <div class="hostile-banner" id="hostileAlertBanner">⚠ WARNING: ENEMY OVERDRIVE ACTIVE!</div>
 
         <!-- Tela Inicial -->
         <div class="overlay-screen" id="startScreen">
-            <div class="menu-top-bar">
-                <button type="button" class="lang-toggle-btn" id="menuLangBtn" title="Switch Language">🌐 PT / EN</button>
-            </div>
-
             <button type="button" class="version-badge-btn" id="openChangelogBtn" style="display: none;">
-                <span id="menuNewBadgeText">★ NOVIDADES</span>
-                <span id="menuVersionLabel">v2.3</span>
+                <span id="menuNewBadgeText">★ WHAT'S NEW</span>
+                <span id="menuVersionLabel">v2.4</span>
             </button>
 
             <div class="game-title" id="menuGameTitle">NEON IMPACT GALAXY</div>
-            <div class="game-subtitle" id="menuSubtitle">AVENTURA ESPACIAL EM 16-BIT</div>
+            <div class="game-subtitle" id="menuSubtitle">16-BIT RETRO SPACE SHOOTER</div>
 
             <div class="card-panel">
                 <div class="pilot-input-group">
-                    <label for="playerNameInput" class="stat-label" id="pilotLabel">NOME DO PILOTO</label>
+                    <label for="playerNameInput" class="stat-label" id="pilotLabel">PILOT CALLSIGN</label>
                     <input type="text" id="playerNameInput" class="pilot-input" maxlength="16" placeholder="" value="">
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label" id="menuHighScoreLabel">RECORDE PESSOAL</span>
+                    <span class="stat-label" id="menuHighScoreLabel">PERSONAL BEST</span>
                     <span class="stat-value highlight" id="menuHighScore"></span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label" id="menuBestLevelLabel">NÍVEL ALCANÇADO</span>
+                    <span class="stat-label" id="menuBestLevelLabel">HIGHEST LEVEL</span>
                     <span class="stat-value" id="menuBestLevel" style="color: #00ff88;"></span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label" id="menuTotalKillsLabel">ABATES</span>
+                    <span class="stat-label" id="menuTotalKillsLabel">TOTAL KILLS</span>
                     <span class="stat-value" id="menuTotalKills" style="color: #00f3ff;"></span>
                 </div>
                 <div class="stat-row" id="savedProgressRow" style="display: none;">
-                    <span class="stat-label" id="savedProgressLabel">PROGRESSO SALVO</span>
-                    <span class="stat-value" id="savedProgressSummary" style="color: #ffaa00; font-size: 0.72rem;">NV. 0 • 0/300</span>
+                    <span class="stat-label" id="savedProgressLabel">SAVED MISSION</span>
+                    <span class="stat-value" id="savedProgressSummary" style="color: #ffaa00; font-size: 0.72rem;">LVL 0 • 0/300</span>
                 </div>
             </div>
 
             <div class="menu-buttons-group">
-                <button class="continue-btn" id="continueBtn">CONTINUAR MISSÃO</button>
-                <button class="primary-btn" id="startBtn">NOVA MISSÃO</button>
+                <button class="continue-btn" id="continueBtn">CONTINUE MISSION</button>
+                <button class="primary-btn" id="startBtn">NEW MISSION</button>
             </div>
 
             <div class="controls-hint" id="controlsHintBox">
-                <strong>Missão:</strong> Destrua <strong>300</strong> naves inimigas para vencer!<br>
-                <strong>Atenção:</strong> Se <strong>100</strong> passarem pela defesa, você perde.<br>
-                Seu progresso é salvo automaticamente durante a partida!
+                <strong>Mission:</strong> Destroy <strong>300</strong> enemy ships to win!<br>
+                <strong>Warning:</strong> If <strong>100</strong> slip past your defense, you lose.<br>
+                Your progress is saved automatically during battle!
             </div>
 
             <div class="record-holder-box">
                 <div class="record-holder-header">
-                    <span id="recordHolderHeaderLabel">★ RECORDE ATUAL • PILOTO:</span> <span id="recordHolderNameEl" style="color: #00f3ff;"></span>
+                    <span id="recordHolderHeaderLabel">★ TOP RECORD • PILOT:</span> <span id="recordHolderNameEl" style="color: #00f3ff;"></span>
                 </div>
                 <div class="record-holder-grid">
-                    <span><span id="bottomRecordLabel">RECORDE:</span> <strong id="bottomMenuHighScore" style="color: #ffd700;">0</strong></span>
-                    <span><span id="bottomLevelLabel">NÍVEL:</span> <strong id="recordHolderLevelEl" style="color: #00ff88;">0</strong></span>
-                    <span><span id="bottomKillsLabel">ABATES:</span> <strong id="recordHolderKillsEl" style="color: #00f3ff;">0</strong></span>
+                    <span><span id="bottomRecordLabel">BEST:</span> <strong id="bottomMenuHighScore" style="color: #ffd700;">0</strong></span>
+                    <span><span id="bottomLevelLabel">LVL:</span> <strong id="recordHolderLevelEl" style="color: #00ff88;">0</strong></span>
+                    <span><span id="bottomKillsLabel">KILLS:</span> <strong id="recordHolderKillsEl" style="color: #00f3ff;">0</strong></span>
                 </div>
             </div>
         </div>
 
         <!-- Tela de Game Over / Vitória -->
         <div class="overlay-screen hidden" id="gameOverScreen">
-            <div class="game-title" id="endScreenTitle" style="color: #ff2a6d; text-shadow: 4px 4px 0px #ffaa00, 7px 7px 0px #000000;">FIM DE JOGO</div>
-            <div class="game-subtitle" id="endScreenReason" style="color: #94a3b8; margin-bottom: 6px;">NAVE DESTRUÍDA</div>
+            <div class="game-title" id="endScreenTitle" style="color: #ff2a6d; text-shadow: 4px 4px 0px #ffaa00, 7px 7px 0px #000000;">GAME OVER</div>
+            <div class="game-subtitle" id="endScreenReason" style="color: #94a3b8; margin-bottom: 6px;">SHIP DESTROYED</div>
             <div class="game-subtitle" id="endPilotDisplay" style="color: #00f3ff; font-size: 0.65rem; margin-bottom: 8px;"></div>
-            <div class="game-subtitle" id="newRecordBadge" style="color: #ffd700; display: none;">★ NOVO RECORDE! ★</div>
+            <div class="game-subtitle" id="newRecordBadge" style="color: #ffd700; display: none;">★ NEW HIGH SCORE! ★</div>
 
             <div class="card-panel">
                 <div class="stat-row">
-                    <span class="stat-label" id="endScoreLabel">PONTUAÇÃO</span>
+                    <span class="stat-label" id="endScoreLabel">FINAL SCORE</span>
                     <span class="stat-value" id="finalScore">0</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label" id="endRecordLabel">RECORDE</span>
+                    <span class="stat-label" id="endRecordLabel">HIGH SCORE</span>
                     <span class="stat-value highlight" id="gameOverHighScore">0</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label" id="endLevelLabel">NÍVEL ALCANÇADO</span>
+                    <span class="stat-label" id="endLevelLabel">LEVEL REACHED</span>
                     <span class="stat-value" id="finalLevelEl" style="color: #00ff88;">0</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label" id="endKillsLabel">NAVES ABATIDAS</span>
+                    <span class="stat-label" id="endKillsLabel">SHIPS DESTROYED</span>
                     <span class="stat-value" id="asteroidsDestroyedEl">0 / 300</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label" id="endMissedLabel">NAVES QUE PASSARAM</span>
+                    <span class="stat-label" id="endMissedLabel">SHIPS ESCAPED</span>
                     <span class="stat-value" id="asteroidsMissedEl" style="color: #ff8800;">0 / 100</span>
                 </div>
             </div>
 
             <div class="menu-buttons-group">
-                <button class="primary-btn" id="playAgainBtn">JOGAR NOVAMENTE</button>
-                <button class="secondary-btn" id="backToMenuBtn">PÁGINA INICIAL</button>
+                <button class="primary-btn" id="playAgainBtn">PLAY AGAIN</button>
+                <button class="secondary-btn" id="backToMenuBtn">MAIN MENU</button>
             </div>
         </div>
 
         <!-- Pop-up de Novidades da Atualização (Oculto no momento) -->
         <div class="changelog-modal" id="changelogModal" style="display: none;">
             <div class="changelog-card">
-                <div class="changelog-tag" id="changelogVersionTag">ATUALIZAÇÃO v2.3</div>
-                <div class="changelog-title" id="changelogTitleEl">NOVIDADES DA VERSÃO</div>
+                <div class="changelog-tag" id="changelogVersionTag">UPDATE v2.4</div>
+                <div class="changelog-title" id="changelogTitleEl">WHAT'S NEW</div>
                 <ul class="changelog-list" id="changelogListEl"></ul>
-                <button type="button" class="primary-btn" id="closeChangelogBtn">ENTENDI, VAMOS JOGAR!</button>
+                <button type="button" class="primary-btn" id="closeChangelogBtn">GOT IT, LET'S PLAY!</button>
             </div>
         </div>
     </div>
 
     <script>
         // =====================================================================
-        // SISTEMA DE INTERNACIONALIZAÇÃO (PT-BR / EN)
+        // DETECÇÃO AUTOMÁTICA DO IDIOMA NATIVO DO SISTEMA (12 IDIOMAS GLOBAIS)
         // =====================================================================
         const I18N = {
-            pt: {
-                langBtnMenu: '🌐 PT / EN',
-                langBtnHud: 'PT',
-                subtitle: 'AVENTURA ESPACIAL EM 16-BIT',
-                pilotLabel: 'NOME DO PILOTO',
-                pilotPlaceholder: 'DIGITE SEU NOME',
-                menuHighScoreLabel: 'RECORDE PESSOAL',
-                menuBestLevelLabel: 'NÍVEL ALCANÇADO',
-                menuTotalKillsLabel: 'ABATES',
-                savedProgressLabel: 'PROGRESSO SALVO',
-                savedLvlPrefix: 'NV.',
-                continueBtn: 'CONTINUAR MISSÃO',
-                startBtn: 'NOVA MISSÃO',
-                controlsHintHtml: '<strong>Missão:</strong> Destrua <strong>300</strong> naves inimigas para vencer!<br><strong>Atenção:</strong> Se <strong>100</strong> passarem pela defesa, você perde.<br>Seu progresso é salvo automaticamente durante a partida!',
-                recordHolderHeader: '★ RECORDE ATUAL • PILOTO:',
-                bottomRecordLabel: 'RECORDE:',
-                bottomLevelLabel: 'NÍVEL:',
-                bottomKillsLabel: 'ABATES:',
-                hudHome: 'INÍCIO',
-                hudPilot: 'PILOTO:',
-                hudRecord: 'RECORDE:',
-                hudLevel: 'NÍVEL:',
-                hudKills: 'ABATES:',
-                hudMissed: 'ESCAPARAM:',
-                weaponStatus: (lvl, shots) => `ARMA NV. ${lvl} (${shots}x)`,
-                shieldStatus: 'ESCUDO ATIVO',
-                overdriveBanner: '⚠ ALERTA: OVERDRIVE INIMIGO ATIVADO!',
-                bossBanner: '⚠ ALERTA: NAVE-MÃE INIMIGA DETECTADA!',
-                tutStep1Tag: 'TUTORIAL • JOGO PAUSADO',
-                tutStep1Text: 'MOVA A NAVE NAS 4 DIREÇÕES PARA INICIAR!',
-                tutStep1Sub: 'ARRASTE O DEDO NA TELA OU USE AS SETAS',
-                tutDirUp: '↑ CIMA',
-                tutDirDown: '↓ BAIXO',
-                tutDirLeft: '← ESQ',
-                tutDirRight: '→ DIR',
-                tutReadyFloat: 'CONTROLES OK! VALENDO!',
-                tutStep2Tag: 'TUTORIAL • PASSO 2/2',
-                tutStep2Text: 'DISPARO AUTOMÁTICO! ABATA 300 NAVES PARA VENCER!',
-                tutStep2Sub: 'NÃO DEIXE 100 INIMIGOS PASSAREM PELA DEFESA',
-                tutSkip: 'PULAR [X]',
-                gameOverTitle: 'FIM DE JOGO',
-                victoryTitle: 'MISSÃO CUMPRIDA!',
-                reasonShipDestroyed: 'NAVE DESTRUÍDA',
-                reasonDefenseBreached: '100 INIMIGOS ROMPERAM A DEFESA!',
-                reasonVictory: '300 INIMIGOS DESTRUÍDOS!',
-                newRecordBadge: '★ NOVO RECORDE! ★',
-                endScoreLabel: 'PONTUAÇÃO',
-                endRecordLabel: 'RECORDE',
-                endLevelLabel: 'NÍVEL ALCANÇADO',
-                endKillsLabel: 'NAVES ABATIDAS',
-                endMissedLabel: 'NAVES QUE PASSARAM',
-                playAgainBtn: 'JOGAR NOVAMENTE',
-                backToMenuBtn: 'PÁGINA INICIAL',
-                floatHeal: '+1 VIDA',
-                floatHealPts: '+250 PTS',
-                floatShieldAbsorbed: 'ESCUDO ABSORVEU!',
-                floatUpgradeLost: 'UPGRADE PERDIDO!',
-                floatWelcomeBack: (name) => `BEM-VINDO DE VOLTA, ${name}!`,
-                floatWeaponIncoming: 'MELHORIA DE DISPARO A CAMINHO!',
-                floatAllyActive: 'SUPORTE ALIADO ATIVADO!',
-                floatBossDefeated: (pts) => `NAVE-MÃE DESTRUÍDA! +${pts}`,
-                floatLevelUp: (lvl) => `NÍVEL ${lvl}! TIROS +RÁPIDOS`,
-                floatShieldActive: 'ESCUDO ATIVO!',
-                floatWeaponPermanent: (shots) => `DISPARO ${shots}x PERMANENTE!`
-            },
             en: {
-                langBtnMenu: '🌐 EN / PT',
-                langBtnHud: 'EN',
                 subtitle: '16-BIT RETRO SPACE SHOOTER',
                 pilotLabel: 'PILOT CALLSIGN',
                 pilotPlaceholder: 'ENTER YOUR NAME',
@@ -984,9 +885,6 @@
                 tutDirLeft: '← LEFT',
                 tutDirRight: '→ RIGHT',
                 tutReadyFloat: 'CONTROLS READY! GO!',
-                tutStep2Tag: 'TUTORIAL • STEP 2/2',
-                tutStep2Text: 'AUTO-FIRE ACTIVE! DESTROY 300 SHIPS TO WIN!',
-                tutStep2Sub: 'DO NOT LET 100 ENEMIES BREACH YOUR DEFENSE',
                 tutSkip: 'SKIP [X]',
                 gameOverTitle: 'GAME OVER',
                 victoryTitle: 'MISSION ACCOMPLISHED!',
@@ -1012,19 +910,685 @@
                 floatLevelUp: (lvl) => `LEVEL ${lvl}! FASTER FIRE RATE`,
                 floatShieldActive: 'SHIELD ACTIVE!',
                 floatWeaponPermanent: (shots) => `PERMANENT ${shots}x FIRE!`
+            },
+            pt: {
+                subtitle: 'AVENTURA ESPACIAL EM 16-BIT',
+                pilotLabel: 'NOME DO PILOTO',
+                pilotPlaceholder: 'DIGITE SEU NOME',
+                menuHighScoreLabel: 'RECORDE PESSOAL',
+                menuBestLevelLabel: 'NÍVEL ALCANÇADO',
+                menuTotalKillsLabel: 'ABATES',
+                savedProgressLabel: 'PROGRESSO SALVO',
+                savedLvlPrefix: 'NV.',
+                continueBtn: 'CONTINUAR MISSÃO',
+                startBtn: 'NOVA MISSÃO',
+                controlsHintHtml: '<strong>Missão:</strong> Destrua <strong>300</strong> naves inimigas para vencer!<br><strong>Atenção:</strong> Se <strong>100</strong> passarem pela defesa, você perde.<br>Seu progresso é salvo automaticamente durante a partida!',
+                recordHolderHeader: '★ RECORDE ATUAL • PILOTO:',
+                bottomRecordLabel: 'RECORDE:',
+                bottomLevelLabel: 'NÍVEL:',
+                bottomKillsLabel: 'ABATES:',
+                hudHome: 'INÍCIO',
+                hudPilot: 'PILOTO:',
+                hudRecord: 'RECORDE:',
+                hudLevel: 'NÍVEL:',
+                hudKills: 'ABATES:',
+                hudMissed: 'ESCAPARAM:',
+                weaponStatus: (lvl, shots) => `ARMA NV. ${lvl} (${shots}x)`,
+                shieldStatus: 'ESCUDO ATIVO',
+                overdriveBanner: '⚠ ALERTA: OVERDRIVE INIMIGO ATIVADO!',
+                bossBanner: '⚠ ALERTA: NAVE-MÃE INIMIGA DETECTADA!',
+                tutStep1Tag: 'TUTORIAL • JOGO PAUSADO',
+                tutStep1Text: 'MOVA A NAVE NAS 4 DIREÇÕES PARA INICIAR!',
+                tutStep1Sub: 'ARRASTE O DEDO NA TELA OU USE AS SETAS',
+                tutDirUp: '↑ CIMA',
+                tutDirDown: '↓ BAIXO',
+                tutDirLeft: '← ESQ',
+                tutDirRight: '→ DIR',
+                tutReadyFloat: 'CONTROLES OK! VALENDO!',
+                tutSkip: 'PULAR [X]',
+                gameOverTitle: 'FIM DE JOGO',
+                victoryTitle: 'MISSÃO CUMPRIDA!',
+                reasonShipDestroyed: 'NAVE DESTRUÍDA',
+                reasonDefenseBreached: '100 INIMIGOS ROMPERAM A DEFESA!',
+                reasonVictory: '300 INIMIGOS DESTRUÍDOS!',
+                newRecordBadge: '★ NOVO RECORDE! ★',
+                endScoreLabel: 'PONTUAÇÃO',
+                endRecordLabel: 'RECORDE',
+                endLevelLabel: 'NÍVEL ALCANÇADO',
+                endKillsLabel: 'NAVES ABATIDAS',
+                endMissedLabel: 'NAVES QUE PASSARAM',
+                playAgainBtn: 'JOGAR NOVAMENTE',
+                backToMenuBtn: 'PÁGINA INICIAL',
+                floatHeal: '+1 VIDA',
+                floatHealPts: '+250 PTS',
+                floatShieldAbsorbed: 'ESCUDO ABSORVEU!',
+                floatUpgradeLost: 'UPGRADE PERDIDO!',
+                floatWelcomeBack: (name) => `BEM-VINDO DE VOLTA, ${name}!`,
+                floatWeaponIncoming: 'MELHORIA DE DISPARO A CAMINHO!',
+                floatAllyActive: 'SUPORTE ALIADO ATIVADO!',
+                floatBossDefeated: (pts) => `NAVE-MÃE DESTRUÍDA! +${pts}`,
+                floatLevelUp: (lvl) => `NÍVEL ${lvl}! TIROS +RÁPIDOS`,
+                floatShieldActive: 'ESCUDO ATIVO!',
+                floatWeaponPermanent: (shots) => `DISPARO ${shots}x PERMANENTE!`
+            },
+            es: {
+                subtitle: 'AVENTURA ESPACIAL EN 16-BITS',
+                pilotLabel: 'NOMBRE DEL PILOTO',
+                pilotPlaceholder: 'ESCRIBE TU NOMBRE',
+                menuHighScoreLabel: 'RÉCORD PERSONAL',
+                menuBestLevelLabel: 'NIVEL MÁXIMO',
+                menuTotalKillsLabel: 'BAJAS TOTALES',
+                savedProgressLabel: 'MISIÓN GUARDADA',
+                savedLvlPrefix: 'NV.',
+                continueBtn: 'CONTINUAR MISIÓN',
+                startBtn: 'NUEVA MISIÓN',
+                controlsHintHtml: '<strong>Misión:</strong> ¡Destruye <strong>300</strong> naves enemigas para ganar!<br><strong>Atención:</strong> Si <strong>100</strong> cruzan tu defensa, pierdes.<br>¡Tu progreso se guarda automáticamente durante la batalla!',
+                recordHolderHeader: '★ RÉCORD ACTUAL • PILOTO:',
+                bottomRecordLabel: 'RÉCORD:',
+                bottomLevelLabel: 'NV:',
+                bottomKillsLabel: 'BAJAS:',
+                hudHome: 'INICIO',
+                hudPilot: 'PILOTO:',
+                hudRecord: 'RÉCORD:',
+                hudLevel: 'NIVEL:',
+                hudKills: 'BAJAS:',
+                hudMissed: 'ESCAPARON:',
+                weaponStatus: (lvl, shots) => `ARMA NV.${lvl} (${shots}x)`,
+                shieldStatus: 'ESCUDO ACTIVO',
+                overdriveBanner: '⚠ ALERTA: ¡SOBRECARGA ENEMIGA ACTIVA!',
+                bossBanner: '⚠ ALERTA: ¡NAVE NODRIZA DETECTADA!',
+                tutStep1Tag: 'TUTORIAL • JUEGO PAUSADO',
+                tutStep1Text: '¡MUEVE TU NAVE EN LAS 4 DIRECCIONES PARA EMPEZAR!',
+                tutStep1Sub: 'DESLIZA EL DEDO EN PANTALLA O USA FLECHAS',
+                tutDirUp: '↑ ARRIBA',
+                tutDirDown: '↓ ABAJO',
+                tutDirLeft: '← IZQ',
+                tutDirRight: '→ DER',
+                tutReadyFloat: '¡CONTROLES LISTOS! ¡VAMOS!',
+                tutSkip: 'SALTAR [X]',
+                gameOverTitle: 'FIN DEL JUEGO',
+                victoryTitle: '¡MISIÓN CUMPLIDA!',
+                reasonShipDestroyed: 'NAVE DESTRUIDA',
+                reasonDefenseBreached: '¡100 ENEMIGOS ROMPIERON LA DEFENSA!',
+                reasonVictory: '¡300 ENEMIGOS DESTRUIDOS!',
+                newRecordBadge: '★ ¡NUEVO RÉCORD! ★',
+                endScoreLabel: 'PUNTUACIÓN',
+                endRecordLabel: 'RÉCORD',
+                endLevelLabel: 'NIVEL ALCANZADO',
+                endKillsLabel: 'NAVES DESTRUIDAS',
+                endMissedLabel: 'NAVES ESCAPADAS',
+                playAgainBtn: 'JUGAR DE NUEVO',
+                backToMenuBtn: 'MENÚ PRINCIPAL',
+                floatHeal: '+1 VIDA',
+                floatHealPts: '+250 PTS',
+                floatShieldAbsorbed: '¡ESCUDO ABSORBIÓ GOLPE!',
+                floatUpgradeLost: '¡MEJORA PERDIDA!',
+                floatWelcomeBack: (name) => `¡BIENVENIDO DE NUEVO, ${name}!`,
+                floatWeaponIncoming: '¡MEJORA DE ARMA EN CAMINO!',
+                floatAllyActive: '¡APOYO ALIADO DESPLEGADO!',
+                floatBossDefeated: (pts) => `¡NAVE NODRIZA DESTRUIDA! +${pts}`,
+                floatLevelUp: (lvl) => `¡NIVEL ${lvl}! DISPARO +RÁPIDO`,
+                floatShieldActive: '¡ESCUDO ACTIVO!',
+                floatWeaponPermanent: (shots) => `¡DISPARO ${shots}x PERMANENTE!`
+            },
+            fr: {
+                subtitle: 'SHOOTER SPATIAL RÉTRO 16-BIT',
+                pilotLabel: 'NOM DU PILOTE',
+                pilotPlaceholder: 'ENTREZ VOTRE NOM',
+                menuHighScoreLabel: 'RECORD PERSONNEL',
+                menuBestLevelLabel: 'NIVEAU MAX',
+                menuTotalKillsLabel: 'ÉLIMINATIONS',
+                savedProgressLabel: 'MISSION SAUVÉE',
+                savedLvlPrefix: 'NIV.',
+                continueBtn: 'CONTINUER MISSION',
+                startBtn: 'NOUVELLE MISSION',
+                controlsHintHtml: '<strong>Mission :</strong> Détruisez <strong>300</strong> vaisseaux ennemis pour gagner !<br><strong>Attention :</strong> Si <strong>100</strong> passent la défense, vous perdez.<br>Votre progression est sauvegardée automatiquement !',
+                recordHolderHeader: '★ MEILLEUR RECORD • PILOTE:',
+                bottomRecordLabel: 'RECORD:',
+                bottomLevelLabel: 'NIV:',
+                bottomKillsLabel: 'KILLS:',
+                hudHome: 'ACCUEIL',
+                hudPilot: 'PILOTE:',
+                hudRecord: 'RECORD:',
+                hudLevel: 'NIVEAU:',
+                hudKills: 'KILLS:',
+                hudMissed: 'ÉCHAPPÉS:',
+                weaponStatus: (lvl, shots) => `ARME NIV.${lvl} (${shots}x)`,
+                shieldStatus: 'BOUCLIER ACTIF',
+                overdriveBanner: '⚠ ALERTE : SURCHARGE ENNEMIE ACTIVE !',
+                bossBanner: '⚠ ALERTE : VAISSEAU-MÈRE DÉTECTÉ !',
+                tutStep1Tag: 'TUTORIEL • JEU EN PAUSE',
+                tutStep1Text: 'DÉPLACEZ LE VAISSEAU DANS LES 4 DIRECTIONS !',
+                tutStep1Sub: 'GLISSEZ LE DOIGT OU UTILISEZ LES FLÈCHES',
+                tutDirUp: '↑ HAUT',
+                tutDirDown: '↓ BAS',
+                tutDirLeft: '← GAUCHE',
+                tutDirRight: '→ DROITE',
+                tutReadyFloat: 'CONTRÔLES PRÊTS ! C\'EST PARTI !',
+                tutSkip: 'PASSER [X]',
+                gameOverTitle: 'GAME OVER',
+                victoryTitle: 'MISSION ACCOMPLIE !',
+                reasonShipDestroyed: 'VAISSEAU DÉTRUIT',
+                reasonDefenseBreached: '100 ENNEMIS ONT PASSÉ LA DÉFENSE !',
+                reasonVictory: '300 ENNEMIS DÉTRUITS !',
+                newRecordBadge: '★ NOUVEAU RECORD ! ★',
+                endScoreLabel: 'SCORE FINAL',
+                endRecordLabel: 'MEILLEUR SCORE',
+                endLevelLabel: 'NIVEAU ATTEINT',
+                endKillsLabel: 'VAISSEAUX DÉTRUITS',
+                endMissedLabel: 'VAISSEAUX ÉCHAPPÉS',
+                playAgainBtn: 'REJOUER',
+                backToMenuBtn: 'MENU PRINCIPAL',
+                floatHeal: '+1 VIE',
+                floatHealPts: '+250 PTS',
+                floatShieldAbsorbed: 'BOUCLIER A ABSORBÉ !',
+                floatUpgradeLost: 'AMÉLIORATION PERDUE !',
+                floatWelcomeBack: (name) => `BON RETOUR, ${name} !`,
+                floatWeaponIncoming: 'AMÉLIORATION D\'ARME EN APPROCHE !',
+                floatAllyActive: 'RENFORT ALLIÉ DÉPLOYÉ !',
+                floatBossDefeated: (pts) => `VAISSEAU-MÈRE DÉTRUIT ! +${pts}`,
+                floatLevelUp: (lvl) => `NIVEAU ${lvl} ! TIR PLUS RAPIDE`,
+                floatShieldActive: 'BOUCLIER ACTIF !',
+                floatWeaponPermanent: (shots) => `TIR ${shots}x PERMANENT !`
+            },
+            de: {
+                subtitle: '16-BIT RETRO WELTRAUM-SHOOTER',
+                pilotLabel: 'PILOTENNAME',
+                pilotPlaceholder: 'NAMEN EINGEBEN',
+                menuHighScoreLabel: 'PERSÖNLICHER REKORD',
+                menuBestLevelLabel: 'HÖCHSTES LEVEL',
+                menuTotalKillsLabel: 'ABSCHÜSSE',
+                savedProgressLabel: 'GESPEICHERT',
+                savedLvlPrefix: 'LVL',
+                continueBtn: 'MISSION FORTSETZEN',
+                startBtn: 'NEUE MISSION',
+                controlsHintHtml: '<strong>Mission:</strong> Zerstöre <strong>300</strong> feindliche Schiffe!<br><strong>Warnung:</strong> Wenn <strong>100</strong> durchbrechen, verlierst du.<br>Dein Fortschritt wird automatisch gespeichert!',
+                recordHolderHeader: '★ TOP-REKORD • PILOT:',
+                bottomRecordLabel: 'REKORD:',
+                bottomLevelLabel: 'LVL:',
+                bottomKillsLabel: 'KILLS:',
+                hudHome: 'MENÜ',
+                hudPilot: 'PILOT:',
+                hudRecord: 'REKORD:',
+                hudLevel: 'LEVEL:',
+                hudKills: 'KILLS:',
+                hudMissed: 'ENTKOMMEN:',
+                weaponStatus: (lvl, shots) => `WAFFE LV.${lvl} (${shots}x)`,
+                shieldStatus: 'SCHILD AKTIV',
+                overdriveBanner: '⚠ WARNUNG: FEIND-OVERDRIVE AKTIV!',
+                bossBanner: '⚠ ALARM: MUTTERSCHIFF ENTDECKT!',
+                tutStep1Tag: 'TUTORIAL • PAUSIERT',
+                tutStep1Text: 'BEWEGE DEIN SCHIFF IN ALLE 4 RICHTUNGEN!',
+                tutStep1Sub: 'FINGER ZIEHEN ODER PFEILTASTEN NUTZEN',
+                tutDirUp: '↑ HOCH',
+                tutDirDown: '↓ RUNTER',
+                tutDirLeft: '← LINKS',
+                tutDirRight: '→ RECHTS',
+                tutReadyFloat: 'STEUERUNG BEREIT! LOS!',
+                tutSkip: 'ÜBERSPRINGEN [X]',
+                gameOverTitle: 'GAME OVER',
+                victoryTitle: 'MISSION ERFÜLLT!',
+                reasonShipDestroyed: 'SCHIFF ZERSTÖRT',
+                reasonDefenseBreached: '100 FEINDE DURCHGEBROCHEN!',
+                reasonVictory: '300 FEINDE ZERSTÖRT!',
+                newRecordBadge: '★ NEUER REKORD! ★',
+                endScoreLabel: 'ENDPUNKTZAHL',
+                endRecordLabel: 'HIGHSCORE',
+                endLevelLabel: 'ERREICHTES LEVEL',
+                endKillsLabel: 'ZERSTÖRTE SCHIFFE',
+                endMissedLabel: 'ENTKOMMENE SCHIFFE',
+                playAgainBtn: 'NOCHMAL SPIELEN',
+                backToMenuBtn: 'HAUPTMENÜ',
+                floatHeal: '+1 LEBEN',
+                floatHealPts: '+250 PKT',
+                floatShieldAbsorbed: 'SCHILD HAT TREFFER ABGEWEHRT!',
+                floatUpgradeLost: 'UPGRADE VERLOREN!',
+                floatWelcomeBack: (name) => `WILLKOMMEN ZURÜCK, ${name}!`,
+                floatWeaponIncoming: 'WAFFEN-UPGRADE IM ANFLUG!',
+                floatAllyActive: 'VERBÜNDETER EINGETROFFEN!',
+                floatBossDefeated: (pts) => `MUTTERSCHIFF ZERSTÖRT! +${pts}`,
+                floatLevelUp: (lvl) => `LEVEL ${lvl}! SCHNELLERE SCHÜSSE`,
+                floatShieldActive: 'SCHILD AKTIV!',
+                floatWeaponPermanent: (shots) => `PERMANENTES ${shots}x FEUER!`
+            },
+            it: {
+                subtitle: 'SPARATUTTO SPAZIALE 16-BIT',
+                pilotLabel: 'NOME PILOTA',
+                pilotPlaceholder: 'INSERISCI NOME',
+                menuHighScoreLabel: 'RECORD PERSONALE',
+                menuBestLevelLabel: 'LIVELLO MASSIMO',
+                menuTotalKillsLabel: 'ABBATTIMENTI',
+                savedProgressLabel: 'MISSIONE SALVATA',
+                savedLvlPrefix: 'LIV.',
+                continueBtn: 'CONTINUA MISSIONE',
+                startBtn: 'NUOVA MISSIONE',
+                controlsHintHtml: '<strong>Missione:</strong> Distruggi <strong>300</strong> navi nemiche per vincere!<br><strong>Attenzione:</strong> Se <strong>100</strong> superano la difesa, perdi.<br>I tuoi progressi vengono salvati automaticamente!',
+                recordHolderHeader: '★ RECORD ASSOLUTO • PILOTA:',
+                bottomRecordLabel: 'RECORD:',
+                bottomLevelLabel: 'LIV:',
+                bottomKillsLabel: 'KILL:',
+                hudHome: 'HOME',
+                hudPilot: 'PILOTA:',
+                hudRecord: 'RECORD:',
+                hudLevel: 'LIVELLO:',
+                hudKills: 'KILL:',
+                hudMissed: 'FUGGITI:',
+                weaponStatus: (lvl, shots) => `ARMA LIV.${lvl} (${shots}x)`,
+                shieldStatus: 'SCUDO ATTIVO',
+                overdriveBanner: '⚠ ALLERTA: OVERDRIVE NEMICO ATTIVO!',
+                bossBanner: '⚠ ALLERTA: NAVE MADRE RILEVATA!',
+                tutStep1Tag: 'TUTORIAL • GIOCO IN PAUSA',
+                tutStep1Text: 'MUOVI LA NAVE IN TUTTE E 4 LE DIREZIONI!',
+                tutStep1Sub: 'TRASCINA IL DITO O USA LE FRECCE',
+                tutDirUp: '↑ SU',
+                tutDirDown: '↓ GIÙ',
+                tutDirLeft: '← SINISTRA',
+                tutDirRight: '→ DESTRA',
+                tutReadyFloat: 'COMANDI PRONTI! VIA!',
+                tutSkip: 'SALTA [X]',
+                gameOverTitle: 'GAME OVER',
+                victoryTitle: 'MISSIONE COMPIUTA!',
+                reasonShipDestroyed: 'NAVE DISTRUTTA',
+                reasonDefenseBreached: '100 NEMICI HANNO SUPERATO LA DIFESA!',
+                reasonVictory: '300 NEMICI DISTRUTTI!',
+                newRecordBadge: '★ NUOVO RECORD! ★',
+                endScoreLabel: 'PUNTEGGIO FINALE',
+                endRecordLabel: 'RECORD',
+                endLevelLabel: 'LIVELLO RAGGIUNTO',
+                endKillsLabel: 'NAVI DISTRUTTE',
+                endMissedLabel: 'NAVI FUGGITE',
+                playAgainBtn: 'GIOCA ANCORA',
+                backToMenuBtn: 'MENU PRINCIPALE',
+                floatHeal: '+1 VITA',
+                floatHealPts: '+250 PUNTI',
+                floatShieldAbsorbed: 'SCUDO HA ASSORBITO IL COLPO!',
+                floatUpgradeLost: 'POTENZIAMENTO PERSO!',
+                floatWelcomeBack: (name) => `BENTORNATO, ${name}!`,
+                floatWeaponIncoming: 'POTENZIAMENTO ARMA IN ARRIVO!',
+                floatAllyActive: 'SUPPORTO ALLEATO ATTIVO!',
+                floatBossDefeated: (pts) => `NAVE MADRE DISTRUTTA! +${pts}`,
+                floatLevelUp: (lvl) => `LIVELLO ${lvl}! FUOCO PIÙ RAPIDO`,
+                floatShieldActive: 'SCUDO ATTIVO!',
+                floatWeaponPermanent: (shots) => `FUOCO ${shots}x PERMANENTE!`
+            },
+            ru: {
+                subtitle: '16-БИТНЫЙ КОСМИЧЕСКИЙ ШУТЕР',
+                pilotLabel: 'ПОЗЫВНОЙ ПИЛОТА',
+                pilotPlaceholder: 'ВВЕДИТЕ ИМЯ',
+                menuHighScoreLabel: 'ЛИЧНЫЙ РЕКОРД',
+                menuBestLevelLabel: 'МАКС. УРОВЕНЬ',
+                menuTotalKillsLabel: 'УНИЧТОЖЕНО',
+                savedProgressLabel: 'СОХРАНЕНО',
+                savedLvlPrefix: 'УР.',
+                continueBtn: 'ПРОДОЛЖИТЬ МИССИЮ',
+                startBtn: 'НОВАЯ МИССИЯ',
+                controlsHintHtml: '<strong>Миссия:</strong> Уничтожьте <strong>300</strong> врагов для победы!<br><strong>Внимание:</strong> Если <strong>100</strong> прорвутся, вы проиграете.<br>Прогресс сохраняется автоматически!',
+                recordHolderHeader: '★ РЕКОРД • ПИЛОТ:',
+                bottomRecordLabel: 'РЕКОРД:',
+                bottomLevelLabel: 'УР:',
+                bottomKillsLabel: 'СБИТО:',
+                hudHome: 'МЕНЮ',
+                hudPilot: 'ПИЛОТ:',
+                hudRecord: 'РЕКОРД:',
+                hudLevel: 'УРОВЕНЬ:',
+                hudKills: 'СБИТО:',
+                hudMissed: 'ПРОШЛО:',
+                weaponStatus: (lvl, shots) => `ОРУЖИЕ УР.${lvl} (${shots}x)`,
+                shieldStatus: 'ЩИТ АКТИВЕН',
+                overdriveBanner: '⚠ ТРЕВОГА: ФОРСАЖ ВРАГОВ АКТИВЕН!',
+                bossBanner: '⚠ ТРЕВОГА: ОБНАРУЖЕН ФЛАГМАН!',
+                tutStep1Tag: 'ОБУЧЕНИЕ • ПАУЗА',
+                tutStep1Text: 'ДВИГАЙТЕ КОРАБЛЬ ВО ВСЕ 4 СТОРОНЫ!',
+                tutStep1Sub: 'ПРОВЕДИТЕ ПАЛЬЦЕМ ИЛИ ЖМИТЕ СТРЕЛКИ',
+                tutDirUp: '↑ ВВЕРХ',
+                tutDirDown: '↓ ВНИЗ',
+                tutDirLeft: '← ВЛЕВО',
+                tutDirRight: '→ ВПРАВО',
+                tutReadyFloat: 'УПРАВЛЕНИЕ ГОТОВО! В БОЙ!',
+                tutSkip: 'ПРОПУСТИТЬ [X]',
+                gameOverTitle: 'ИГРА ОКОНЧЕНА',
+                victoryTitle: 'МИССИЯ ВЫПОЛНЕНА!',
+                reasonShipDestroyed: 'КОРАБЛЬ УНИЧТОЖЕН',
+                reasonDefenseBreached: '100 ВРАГОВ ПРОРВАЛИ ОБОРОНУ!',
+                reasonVictory: '300 ВРАГОВ УНИЧТОЖЕНО!',
+                newRecordBadge: '★ НОВЫЙ РЕКОРД! ★',
+                endScoreLabel: 'СЧЁТ',
+                endRecordLabel: 'РЕКОРД',
+                endLevelLabel: 'УРОВЕНЬ',
+                endKillsLabel: 'СБИТО КОРАБЛЕЙ',
+                endMissedLabel: 'ПРОПУЩЕНО',
+                playAgainBtn: 'ИГРАТЬ СНОВА',
+                backToMenuBtn: 'ГЛАВНОЕ МЕНЮ',
+                floatHeal: '+1 ЖИЗНЬ',
+                floatHealPts: '+250 ОЧКОВ',
+                floatShieldAbsorbed: 'ЩИТ ПОГЛОТИЛ УДАР!',
+                floatUpgradeLost: 'УЛУЧШЕНИЕ ПОТЕРЯНО!',
+                floatWelcomeBack: (name) => `С ВОЗВРАЩЕНИЕМ, ${name}!`,
+                floatWeaponIncoming: 'УЛУЧШЕНИЕ ОРУЖИЯ БЛИЗКО!',
+                floatAllyActive: 'СОЮЗНИК ПРИБЫЛ НА ПОМОЩЬ!',
+                floatBossDefeated: (pts) => `ФЛАГМАН УНИЧТОЖЕН! +${pts}`,
+                floatLevelUp: (lvl) => `УРОВЕНЬ ${lvl}! БЫСТРЕЕ ОГОНЬ`,
+                floatShieldActive: 'ЩИТ АКТИВЕН!',
+                floatWeaponPermanent: (shots) => `ОГОНЬ ${shots}x НАВСЕГДА!`
+            },
+            ja: {
+                subtitle: '16ビット レトロ スペースシューター',
+                pilotLabel: 'パイロット名',
+                pilotPlaceholder: '名前を入力',
+                menuHighScoreLabel: '自己ベスト',
+                menuBestLevelLabel: '最高レベル',
+                menuTotalKillsLabel: '撃墜数',
+                savedProgressLabel: 'セーブデータ',
+                savedLvlPrefix: 'LV.',
+                continueBtn: 'ミッション再開',
+                startBtn: '新規ミッション',
+                controlsHintHtml: '<strong>任務:</strong> 敵機を<strong>300</strong>機撃墜して勝利せよ！<br><strong>警告:</strong> <strong>100</strong>機突破されると敗北となります。<br>進行状況は自動でセーブされます！',
+                recordHolderHeader: '★ 最高記録 • パイロット:',
+                bottomRecordLabel: '記録:',
+                bottomLevelLabel: 'LV:',
+                bottomKillsLabel: '撃墜:',
+                hudHome: 'ホーム',
+                hudPilot: 'パイロット:',
+                hudRecord: '最高:',
+                hudLevel: 'レベル:',
+                hudKills: '撃墜:',
+                hudMissed: '突破:',
+                weaponStatus: (lvl, shots) => `武器 LV.${lvl} (${shots}x)`,
+                shieldStatus: 'シールド展開中',
+                overdriveBanner: '⚠ 警告: 敵オーバードライブ発動！',
+                bossBanner: '⚠ 警報: 敵大型母艦が接近中！',
+                tutStep1Tag: 'チュートリアル • 一時停止中',
+                tutStep1Text: '4方向すべてに自機を動かして開始！',
+                tutStep1Sub: '画面をドラッグまたは矢印キーで移動',
+                tutDirUp: '↑ 上',
+                tutDirDown: '↓ 下',
+                tutDirLeft: '← 左',
+                tutDirRight: '→ 右',
+                tutReadyFloat: '操作完了！出撃！',
+                tutSkip: 'スキップ [X]',
+                gameOverTitle: 'ゲームオーバー',
+                victoryTitle: 'ミッション完了！',
+                reasonShipDestroyed: '自機撃墜',
+                reasonDefenseBreached: '敵100機に防衛線を突破された！',
+                reasonVictory: '敵300機を撃墜した！',
+                newRecordBadge: '★ ハイスコア更新！ ★',
+                endScoreLabel: '最終スコア',
+                endRecordLabel: 'ハイスコア',
+                endLevelLabel: '到達レベル',
+                endKillsLabel: '撃墜数',
+                endMissedLabel: '突破された数',
+                playAgainBtn: 'もう一度プレイ',
+                backToMenuBtn: 'メインメニュー',
+                floatHeal: '+1 ライフ',
+                floatHealPts: '+250 PTS',
+                floatShieldAbsorbed: 'シールドで防御！',
+                floatUpgradeLost: '武器パワーダウン！',
+                floatWelcomeBack: (name) => `おかえりなさい、${name}！`,
+                floatWeaponIncoming: '武器強化アイテム接近！',
+                floatAllyActive: '味方支援機が到着！',
+                floatBossDefeated: (pts) => `敵母艦撃破！ +${pts}`,
+                floatLevelUp: (lvl) => `レベル ${lvl}！連射速度アップ`,
+                floatShieldActive: 'シールド展開！',
+                floatWeaponPermanent: (shots) => `${shots}方向ショット獲得！`
+            },
+            ko: {
+                subtitle: '16비트 레트로 우주 슈팅 게임',
+                pilotLabel: '파일럿 이름',
+                pilotPlaceholder: '이름 입력',
+                menuHighScoreLabel: '개인 최고 기록',
+                menuBestLevelLabel: '최고 레벨',
+                menuTotalKillsLabel: '격추 수',
+                savedProgressLabel: '저장된 임무',
+                savedLvlPrefix: 'LV.',
+                continueBtn: '임무 계속하기',
+                startBtn: '새 임무 시작',
+                controlsHintHtml: '<strong>임무:</strong> 적 함선 <strong>300</strong>대를 격추하여 승리하세요!<br><strong>경고:</strong> <strong>100</strong>대가 방어선을 돌파하면 패배합니다.<br>진행 상황은 자동으로 저장됩니다!',
+                recordHolderHeader: '★ 최고 기록 • 파일럿:',
+                bottomRecordLabel: '기록:',
+                bottomLevelLabel: 'LV:',
+                bottomKillsLabel: '격추:',
+                hudHome: '홈',
+                hudPilot: '파일럿:',
+                hudRecord: '최고:',
+                hudLevel: '레벨:',
+                hudKills: '격추:',
+                hudMissed: '돌파:',
+                weaponStatus: (lvl, shots) => `무기 LV.${lvl} (${shots}x)`,
+                shieldStatus: '보호막 활성',
+                overdriveBanner: '⚠ 경고: 적 오버드라이브 발동!',
+                bossBanner: '⚠ 경보: 적 대형 모함 출현!',
+                tutStep1Tag: '튜토리얼 • 일시정지',
+                tutStep1Text: '시작하려면 기체를 4방향으로 움직이세요!',
+                tutStep1Sub: '화면을 드래그하거나 방향키를 사용하세요',
+                tutDirUp: '↑ 위',
+                tutDirDown: '↓ 아래',
+                tutDirLeft: '← 왼쪽',
+                tutDirRight: '→ 오른쪽',
+                tutReadyFloat: '조작 준비 완료! 출발!',
+                tutSkip: '건너뛰기 [X]',
+                gameOverTitle: '게임 오버',
+                victoryTitle: '임무 완수!',
+                reasonShipDestroyed: '기체 파괴됨',
+                reasonDefenseBreached: '적 100대가 방어선을 돌파했습니다!',
+                reasonVictory: '적 300대 격추 완료!',
+                newRecordBadge: '★ 신기록 달성! ★',
+                endScoreLabel: '최종 점수',
+                endRecordLabel: '최고 점수',
+                endLevelLabel: '도달 레벨',
+                endKillsLabel: '격추한 적',
+                endMissedLabel: '놓친 적',
+                playAgainBtn: '다시 플레이',
+                backToMenuBtn: '메인 메뉴',
+                floatHeal: '+1 생명',
+                floatHealPts: '+250 PTS',
+                floatShieldAbsorbed: '보호막이 공격을 막았습니다!',
+                floatUpgradeLost: '무기 업그레이드 손실!',
+                floatWelcomeBack: (name) => `다시 오신 것을 환영합니다, ${name}!`,
+                floatWeaponIncoming: '무기 업그레이드 접근 중!',
+                floatAllyActive: '아군 지원기 출격!',
+                floatBossDefeated: (pts) => `적 모함 격파! +${pts}`,
+                floatLevelUp: (lvl) => `레벨 ${lvl}! 연사 속도 증가`,
+                floatShieldActive: '보호막 활성화!',
+                floatWeaponPermanent: (shots) => `영구 ${shots}연발 무기 획득!`
+            },
+            zh: {
+                subtitle: '16位复古太空射击游戏',
+                pilotLabel: '飞行员代号',
+                pilotPlaceholder: '输入你的名字',
+                menuHighScoreLabel: '个人最高分',
+                menuBestLevelLabel: '最高等级',
+                menuTotalKillsLabel: '击毁总数',
+                savedProgressLabel: '已存进度',
+                savedLvlPrefix: '等级',
+                continueBtn: '继续任务',
+                startBtn: '新任务',
+                controlsHintHtml: '<strong>任务：</strong> 击毁 <strong>300</strong> 艘敌舰即可获胜！<br><strong>警告：</strong> 若 <strong>100</strong> 艘敌舰突破防线则失败。<br>战斗期间进度会自动保存！',
+                recordHolderHeader: '★ 最高纪录 • 飞行员:',
+                bottomRecordLabel: '最高:',
+                bottomLevelLabel: '等级:',
+                bottomKillsLabel: '击毁:',
+                hudHome: '主页',
+                hudPilot: '飞行员:',
+                hudRecord: '最高:',
+                hudLevel: '等级:',
+                hudKills: '击毁:',
+                hudMissed: '逃脱:',
+                weaponStatus: (lvl, shots) => `武器 LV.${lvl} (${shots}x)`,
+                shieldStatus: '护盾已激活',
+                overdriveBanner: '⚠ 警告：敌军超载模式已激活！',
+                bossBanner: '⚠ 警报：发现敌方母舰！',
+                tutStep1Tag: '教程 • 游戏已暂停',
+                tutStep1Text: '向四个方向移动飞船即可开始！',
+                tutStep1Sub: '在屏幕上拖动手指或使用方向键',
+                tutDirUp: '↑ 上',
+                tutDirDown: '↓ 下',
+                tutDirLeft: '← 左',
+                tutDirRight: '→ 右',
+                tutReadyFloat: '操作就绪！出发！',
+                tutSkip: '跳过 [X]',
+                gameOverTitle: '游戏结束',
+                victoryTitle: '任务完成！',
+                reasonShipDestroyed: '飞船被摧毁',
+                reasonDefenseBreached: '100 艘敌舰突破了防线！',
+                reasonVictory: '已摧毁 300 艘敌舰！',
+                newRecordBadge: '★ 新纪录！ ★',
+                endScoreLabel: '最终得分',
+                endRecordLabel: '最高分',
+                endLevelLabel: '达到等级',
+                endKillsLabel: '击毁敌舰',
+                endMissedLabel: '逃脱敌舰',
+                playAgainBtn: '再玩一次',
+                backToMenuBtn: '主菜单',
+                floatHeal: '+1 生命',
+                floatHealPts: '+250 分',
+                floatShieldAbsorbed: '护盾抵挡了攻击！',
+                floatUpgradeLost: '武器升级丢失！',
+                floatWelcomeBack: (name) => `欢迎回来，${name}！`,
+                floatWeaponIncoming: '武器升级道具即将到来！',
+                floatAllyActive: '盟军僚机已部署！',
+                floatBossDefeated: (pts) => `母舰已摧毁！ +${pts}`,
+                floatLevelUp: (lvl) => `等级 ${lvl}！射速提升`,
+                floatShieldActive: '护盾激活！',
+                floatWeaponPermanent: (shots) => `获得永久 ${shots}连发！`
+            },
+            hi: {
+                subtitle: '16-बिट रेट्रो स्पेस शूटर',
+                pilotLabel: 'पायलट का नाम',
+                pilotPlaceholder: 'अपना नाम लिखें',
+                menuHighScoreLabel: 'सर्वश्रेष्ठ स्कोर',
+                menuBestLevelLabel: 'उच्चतम स्तर',
+                menuTotalKillsLabel: 'कुल शिकार',
+                savedProgressLabel: 'सहेजा गया मिशन',
+                savedLvlPrefix: 'स्तर',
+                continueBtn: 'मिशन जारी रखें',
+                startBtn: 'नया मिशन',
+                controlsHintHtml: '<strong>मिशन:</strong> जीतने के लिए <strong>300</strong> दुश्मन जहाजों को नष्ट करें!<br><strong>चेतावनी:</strong> यदि <strong>100</strong> जहाज निकल गए, तो आप हार जाएंगे।<br>आपकी प्रगति अपने आप सहेजी जाती है!',
+                recordHolderHeader: '★ शीर्ष रिकॉर्ड • पायलट:',
+                bottomRecordLabel: 'स्कोर:',
+                bottomLevelLabel: 'स्तर:',
+                bottomKillsLabel: 'शिकार:',
+                hudHome: 'होम',
+                hudPilot: 'पायलट:',
+                hudRecord: 'सर्वश्रेष्ठ:',
+                hudLevel: 'स्तर:',
+                hudKills: 'शिकार:',
+                hudMissed: 'बच निकले:',
+                weaponStatus: (lvl, shots) => `हथियार LV.${lvl} (${shots}x)`,
+                shieldStatus: 'ढाल सक्रिय',
+                overdriveBanner: '⚠ चेतावनी: दुश्मन ओवरड्राइव सक्रिय!',
+                bossBanner: '⚠ अलर्ट: दुश्मन मदरशिप आ रही है!',
+                tutStep1Tag: 'ट्यूटोरियल • खेल रुका हुआ है',
+                tutStep1Text: 'शुरू करने के लिए जहाज को चारों दिशाओं में ले जाएं!',
+                tutStep1Sub: 'स्क्रीन पर उंगली खींचें या तीर कुंजियों का उपयोग करें',
+                tutDirUp: '↑ ऊपर',
+                tutDirDown: '↓ नीचे',
+                tutDirLeft: '← बाएं',
+                tutDirRight: '→ दाएं',
+                tutReadyFloat: 'नियंत्रण तैयार! शुरू करें!',
+                tutSkip: 'छोड़ें [X]',
+                gameOverTitle: 'गेम ओवर',
+                victoryTitle: 'मिशन पूरा हुआ!',
+                reasonShipDestroyed: 'जहाज नष्ट हो गया',
+                reasonDefenseBreached: '100 दुश्मनों ने रक्षा तोड़ दी!',
+                reasonVictory: '300 दुश्मन नष्ट किए गए!',
+                newRecordBadge: '★ नया उच्च स्कोर! ★',
+                endScoreLabel: 'अंतिम स्कोर',
+                endRecordLabel: 'उच्च स्कोर',
+                endLevelLabel: 'स्तर पहुंचा',
+                endKillsLabel: 'नष्ट किए गए जहाज',
+                endMissedLabel: 'बच निकले जहाज',
+                playAgainBtn: 'फिर से खेलें',
+                backToMenuBtn: 'मुख्य मेनू',
+                floatHeal: '+1 जीवन',
+                floatHealPts: '+250 अंक',
+                floatShieldAbsorbed: 'ढाल ने हमला रोका!',
+                floatUpgradeLost: 'अपग्रेड खो गया!',
+                floatWelcomeBack: (name) => `वापसी पर स्वागत है, ${name}!`,
+                floatWeaponIncoming: 'हथियार अपग्रेड आ रहा है!',
+                floatAllyActive: 'सहयोगी जहाज तैनात!',
+                floatBossDefeated: (pts) => `मदरशिप नष्ट! +${pts}`,
+                floatLevelUp: (lvl) => `स्तर ${lvl}! तेज फायरिंग`,
+                floatShieldActive: 'ढाल सक्रिय!',
+                floatWeaponPermanent: (shots) => `स्थायी ${shots}x फायर!`
+            },
+            ar: {
+                subtitle: 'لعبة إطلاق نار فضائية 16-بت',
+                pilotLabel: 'اسم الطيار',
+                pilotPlaceholder: 'أدخل اسمك',
+                menuHighScoreLabel: 'أفضل نتيجة',
+                menuBestLevelLabel: 'أعلى مستوى',
+                menuTotalKillsLabel: 'إجمالي التدمير',
+                savedProgressLabel: 'مهمة محفوظة',
+                savedLvlPrefix: 'مستوى',
+                continueBtn: 'متابعة المهمة',
+                startBtn: 'مهمة جديدة',
+                controlsHintHtml: '<strong>المهمة:</strong> دمر <strong>300</strong> سفينة معادية للفوز!<br><strong>تحذير:</strong> إذا تجاوزت <strong>100</strong> سفينة دفاعك، ستخسر.<br>يتم حفظ تقدمك تلقائياً أثناء اللعب!',
+                recordHolderHeader: '★ الرقم القياسي • الطيار:',
+                bottomRecordLabel: 'الأفضل:',
+                bottomLevelLabel: 'مستوى:',
+                bottomKillsLabel: 'تدمير:',
+                hudHome: 'الرئيسية',
+                hudPilot: 'الطيار:',
+                hudRecord: 'الأفضل:',
+                hudLevel: 'المستوى:',
+                hudKills: 'التدمير:',
+                hudMissed: 'هربت:',
+                weaponStatus: (lvl, shots) => `سلاح LV.${lvl} (${shots}x)`,
+                shieldStatus: 'الدرع نشط',
+                overdriveBanner: '⚠ تحذير: تسارع العدو نشط!',
+                bossBanner: '⚠ تنبيه: تم رصد السفينة الأم للعدو!',
+                tutStep1Tag: 'تدريب • اللعبة متوقفة',
+                tutStep1Text: 'حرك سفينتك في الاتجاهات الأربعة للبدء!',
+                tutStep1Sub: 'اسحب إصبعك على الشاشة أو استخدم الأسهم',
+                tutDirUp: '↑ أعلى',
+                tutDirDown: '↓ أسفل',
+                tutDirLeft: '← يسار',
+                tutDirRight: '→ يمين',
+                tutReadyFloat: 'التحكم جاهز! انطلق!',
+                tutSkip: 'تخطي [X]',
+                gameOverTitle: 'انتهت اللعبة',
+                victoryTitle: 'تمت المهمة بنجاح!',
+                reasonShipDestroyed: 'تم تدمير السفينة',
+                reasonDefenseBreached: '100 عدو اخترقوا الدفاع!',
+                reasonVictory: 'تم تدمير 300 عدو!',
+                newRecordBadge: '★ رقم قياسي جديد! ★',
+                endScoreLabel: 'النتيجة النهائية',
+                endRecordLabel: 'أعلى نتيجة',
+                endLevelLabel: 'المستوى',
+                endKillsLabel: 'السفن المدمرة',
+                endMissedLabel: 'السفن الهاربة',
+                playAgainBtn: 'العب مجدداً',
+                backToMenuBtn: 'القائمة الرئيسية',
+                floatHeal: '+1 حياة',
+                floatHealPts: '+250 نقطة',
+                floatShieldAbsorbed: 'الدرع امتص الضربة!',
+                floatUpgradeLost: 'فقدت الترقية!',
+                floatWelcomeBack: (name) => `مرحباً بعودتك، ${name}!`,
+                floatWeaponIncoming: 'ترقية سلاح قادمة!',
+                floatAllyActive: 'تم نشر الدعم الحليف!',
+                floatBossDefeated: (pts) => `دمرت السفينة الأم! +${pts}`,
+                floatLevelUp: (lvl) => `المستوى ${lvl}! إطلاق أسرع`,
+                floatShieldActive: 'الدرع نشط!',
+                floatWeaponPermanent: (shots) => `إطلاق ${shots}x دائم!`
             }
         };
 
-        let currentLang = 'en';
-        try {
-            const savedLang = localStorage.getItem('neonDashLang');
-            if (savedLang === 'pt' || savedLang === 'en') {
-                currentLang = savedLang;
-            } else {
-                const navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-                currentLang = navLang.startsWith('pt') ? 'pt' : 'en';
-            }
-        } catch (e) {}
+        function detectSystemLanguage() {
+            try {
+                const candidates = (navigator.languages && navigator.languages.length)
+                    ? navigator.languages
+                    : [navigator.language || navigator.userLanguage || 'en'];
+
+                for (const raw of candidates) {
+                    if (!raw) continue;
+                    const base = raw.toLowerCase().split('-')[0].split('_')[0];
+                    if (I18N[base]) return base;
+                }
+            } catch (e) {}
+            return 'en';
+        }
+
+        const currentLang = detectSystemLanguage();
 
         function t(key, ...args) {
             const val = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
@@ -1270,10 +1834,10 @@
         // =====================================================================
         const SHOW_CHANGELOG_FEATURE = false;
         const UPDATE_INFO = {
-            version: '2.3',
+            version: '2.4',
             title: 'NEON IMPACT GALAXY!',
             notes: [
-                'Multi-language support: Switch seamlessly between English and Portuguese!',
+                'Automatic Native Language Detection across 12 world languages!',
                 'Interactive 16-bit onboarding tutorial for new pilots.',
                 'Retro 16-bit pixel sprites, Mothership boss battle & Ally Wingman support.',
                 'All high scores, levels, and pilot profiles are preserved!'
@@ -1442,7 +2006,7 @@
 
         // Estado do Tutorial Interativo (Walkthrough)
         let tutorialCompleted = false;
-        let tutorialStep = 0; // 0 = inativo, 1 = pausado aguardando 4 direções, 2 = combate liberado
+        let tutorialStep = 0;
         let tutorialTimer = 0;
         let isTutorialPaused = false;
         let tutorialDirProgress = { up: 0, down: 0, left: 0, right: 0 };
@@ -1576,9 +2140,7 @@
         const newRecordBadge = document.getElementById('newRecordBadge');
 
         function applyLanguageUI() {
-            document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
-            document.getElementById('menuLangBtn').textContent = t('langBtnMenu');
-            document.getElementById('hudLangBtn').textContent = t('langBtnHud');
+            document.documentElement.lang = currentLang;
             document.getElementById('menuSubtitle').textContent = t('subtitle');
             document.getElementById('pilotLabel').textContent = t('pilotLabel');
             playerNameInput.placeholder = t('pilotPlaceholder');
@@ -1621,25 +2183,10 @@
                 tutorialStepTag.textContent = t('tutStep1Tag');
                 tutorialText.textContent = t('tutStep1Text');
                 tutorialSub.textContent = t('tutStep1Sub');
-            } else if (tutorialStep === 2) {
-                tutorialStepTag.textContent = t('tutStep2Tag');
-                tutorialText.textContent = t('tutStep2Text');
-                tutorialSub.textContent = t('tutStep2Sub');
             }
 
             refreshMenuProgressUI(false);
         }
-
-        function toggleLanguage() {
-            currentLang = currentLang === 'pt' ? 'en' : 'pt';
-            try {
-                localStorage.setItem('neonDashLang', currentLang);
-            } catch (e) {}
-            applyLanguageUI();
-        }
-
-        document.getElementById('menuLangBtn').addEventListener('click', toggleLanguage);
-        document.getElementById('hudLangBtn').addEventListener('click', toggleLanguage);
 
         // =====================================================================
         // CONTROLE DO TUTORIAL INTERATIVO (WALKTHROUGH)
