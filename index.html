@@ -2,8 +2,8 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Neon Impact Galaxy: Aventura Espacial em 16-Bit</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">a
+    <title>Neon Impact Galaxy: 16-Bit Space Shooter</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
@@ -58,6 +58,38 @@
             image-rendering: crisp-edges;
         }
 
+        /* Botão de Idioma (PT / EN) */
+        .lang-toggle-btn {
+            background: #111827;
+            border: 3px solid #ffaa00;
+            box-shadow: 3px 3px 0px #000000;
+            color: #ffaa00;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.54rem;
+            padding: 7px 9px;
+            border-radius: 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            height: 34px;
+        }
+
+        .lang-toggle-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #000000;
+        }
+
+        .menu-top-bar {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 25;
+        }
+
         /* HUD Superior Pixel Art */
         .hud {
             position: absolute;
@@ -94,8 +126,8 @@
             box-shadow: 3px 3px 0px #000000;
             color: #00f3ff;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.58rem;
-            padding: 6px 10px;
+            font-size: 0.56rem;
+            padding: 6px 9px;
             border-radius: 0;
             cursor: pointer;
             margin-bottom: 4px;
@@ -116,7 +148,7 @@
         }
 
         .hud-highscore {
-            font-size: 0.56rem;
+            font-size: 0.54rem;
             color: #94a3b8;
             text-shadow: 2px 2px 0px #000000;
             letter-spacing: 0.04em;
@@ -124,7 +156,7 @@
 
         .hud-destroyed {
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.58rem;
+            font-size: 0.56rem;
             color: #e2e8f0;
             text-shadow: 2px 2px 0px #000000;
             line-height: 1.3;
@@ -147,7 +179,7 @@
             box-shadow: 3px 3px 0px #000000;
             color: #fff;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.56rem;
+            font-size: 0.54rem;
             padding: 4px 8px;
             border-radius: 0;
             margin-top: 2px;
@@ -170,23 +202,23 @@
         .top-controls-row {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             pointer-events: auto;
         }
 
         .lives-container {
             display: flex;
-            gap: 5px;
+            gap: 3px;
             background: #111827;
-            padding: 6px 8px;
+            padding: 6px 6px;
             border-radius: 0;
             border: 3px solid #334155;
             box-shadow: 3px 3px 0px #000000;
         }
 
         .heart-icon {
-            width: 16px;
-            height: 16px;
+            width: 13px;
+            height: 13px;
             fill: #ff2a6d;
             transition: all 0.15s steps(2);
         }
@@ -230,7 +262,7 @@
             border-radius: 0;
             padding: 5px 8px;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.52rem;
+            font-size: 0.5rem;
             color: #ffaa00;
         }
 
@@ -241,7 +273,7 @@
             border-radius: 0;
             padding: 5px 8px;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.52rem;
+            font-size: 0.5rem;
             color: #00f3ff;
             display: none;
         }
@@ -261,7 +293,7 @@
             box-shadow: 4px 4px 0px #000000;
             color: #ff2a6d;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.62rem;
+            font-size: 0.58rem;
             padding: 10px 14px;
             border-radius: 0;
             pointer-events: none;
@@ -274,6 +306,93 @@
         .hostile-banner.visible {
             opacity: 1;
             transform: translateX(-50%) scale(1);
+        }
+
+        /* Walkthrough / Tutorial Interativo em 16-Bit */
+        .tutorial-banner {
+            position: absolute;
+            top: 132px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 350px;
+            background: rgba(11, 18, 34, 0.94);
+            border: 3px solid #00ff88;
+            box-shadow: 5px 5px 0px #000000;
+            padding: 12px 14px;
+            z-index: 16;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-align: center;
+            pointer-events: auto;
+        }
+
+        .tutorial-banner.visible {
+            display: flex;
+            animation: tutorialBlink 0.9s steps(2) infinite alternate;
+        }
+
+        @keyframes tutorialBlink {
+            from { border-color: #00ff88; }
+            to { border-color: #00f3ff; }
+        }
+
+        .tutorial-step-tag {
+            background: #00ff88;
+            color: #070913;
+            font-size: 0.48rem;
+            padding: 3px 7px;
+        }
+
+        .tutorial-text {
+            font-size: 0.58rem;
+            color: #ffffff;
+            line-height: 1.55;
+            text-shadow: 2px 2px 0px #000000;
+        }
+
+        .tutorial-sub {
+            font-size: 0.48rem;
+            color: #ffaa00;
+            line-height: 1.4;
+        }
+
+        .tutorial-dirs {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin: 2px 0;
+            flex-wrap: wrap;
+        }
+
+        .dir-pill {
+            background: #111827;
+            border: 2px solid #475569;
+            color: #94a3b8;
+            font-size: 0.48rem;
+            padding: 5px 7px;
+            transition: all 0.15s steps(2);
+        }
+
+        .dir-pill.done {
+            background: #063b24;
+            border-color: #00ff88;
+            color: #00ff88;
+            box-shadow: 2px 2px 0px #000000;
+        }
+
+        .tutorial-skip-btn {
+            background: transparent;
+            border: 2px solid #64748b;
+            color: #94a3b8;
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.46rem;
+            padding: 4px 8px;
+            cursor: pointer;
+            margin-top: 2px;
         }
 
         /* Telas Sobrepostas (Menu e Fim de Jogo) */
@@ -329,7 +448,7 @@
 
         .game-subtitle {
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.58rem;
+            font-size: 0.56rem;
             color: #ffaa00;
             text-shadow: 2px 2px 0px #000000;
             letter-spacing: 0.08em;
@@ -393,14 +512,14 @@
         }
 
         .stat-label {
-            font-size: 0.58rem;
+            font-size: 0.56rem;
             color: #94a3b8;
             line-height: 1.4;
         }
 
         .stat-value {
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             color: #ffffff;
             min-height: 1.2em;
             text-shadow: 2px 2px 0px #000000;
@@ -424,7 +543,7 @@
             background: #00f3ff;
             color: #070913;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             padding: 14px 20px;
             width: 100%;
             border: 4px solid #ffffff;
@@ -438,7 +557,7 @@
             background: #00ff88;
             color: #070913;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             padding: 13px 18px;
             width: 100%;
             border: 4px solid #ffffff;
@@ -457,7 +576,7 @@
             background: #111827;
             color: #00f3ff;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             padding: 13px 18px;
             width: 100%;
             border: 3px solid #00f3ff;
@@ -473,7 +592,7 @@
         }
 
         .controls-hint {
-            font-size: 0.56rem;
+            font-size: 0.54rem;
             color: #cbd5e1;
             line-height: 1.65;
             max-width: 360px;
@@ -497,7 +616,7 @@
 
         .record-holder-header {
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.55rem;
+            font-size: 0.52rem;
             color: #ffd700;
             margin-bottom: 8px;
             line-height: 1.4;
@@ -510,7 +629,7 @@
             align-items: center;
             gap: 6px;
             font-family: 'Press Start 2P', monospace;
-            font-size: 0.52rem;
+            font-size: 0.5rem;
             color: #e2e8f0;
         }
 
@@ -603,27 +722,28 @@
             <div class="hud-stats">
                 <button class="hud-home-btn" id="hudHomeBtn" title="Salvar e Voltar ao Início">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                    INÍCIO
+                    <span id="hudHomeLabel">INÍCIO</span>
                 </button>
-                <div class="hud-highscore" id="hudPilotRow" style="color: #00ff88;">PILOTO: <span id="hudPilotName"></span></div>
+                <div class="hud-highscore" id="hudPilotRow" style="color: #00ff88;"><span id="hudPilotLabel">PILOTO:</span> <span id="hudPilotName"></span></div>
                 <div class="score-box" id="scoreDisplay">0</div>
-                <div class="hud-highscore">RECORDE: <span id="hudHighScore">0</span></div>
-                <div class="hud-destroyed" id="hudLevelContainer" style="color: #00ff88;">NÍVEL: <span id="hudLevelCount">0</span></div>
-                <div class="hud-destroyed" id="hudDestroyedContainer">ABATES: <span id="hudDestroyedCount">0</span> / 300</div>
-                <div class="hud-destroyed" id="hudMissedContainer" style="color: #ff8800;">ESCAPARAM: <span id="hudMissedCount">0</span> / 100</div>
+                <div class="hud-highscore"><span id="hudRecordLabel">RECORDE:</span> <span id="hudHighScore">0</span></div>
+                <div class="hud-destroyed" id="hudLevelContainer" style="color: #00ff88;"><span id="hudLevelLabel">NÍVEL:</span> <span id="hudLevelCount">0</span></div>
+                <div class="hud-destroyed" id="hudDestroyedContainer"><span id="hudKillsLabel">ABATES:</span> <span id="hudDestroyedCount">0</span> / 300</div>
+                <div class="hud-destroyed" id="hudMissedContainer" style="color: #ff8800;"><span id="hudMissedLabel">ESCAPARAM:</span> <span id="hudMissedCount">0</span> / 100</div>
                 <div class="combo-badge" id="comboDisplay">COMBO x2</div>
             </div>
 
             <div class="hud-right">
                 <div class="top-controls-row">
+                    <button type="button" class="lang-toggle-btn" id="hudLangBtn" title="Switch Language">PT</button>
                     <div class="lives-container" id="livesContainer">
                         <svg class="heart-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                         <svg class="heart-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                         <svg class="heart-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     </div>
                     <button class="sound-btn" id="soundToggleBtn" title="Ativar/Desativar Som">
-                        <svg id="soundOnIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
-                        <svg id="soundOffIcon" style="display:none;" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+                        <svg id="soundOnIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                        <svg id="soundOffIcon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
                     </button>
                 </div>
 
@@ -634,38 +754,56 @@
             </div>
         </div>
 
+        <!-- Tutorial Interativo Rápido (Walkthrough) -->
+        <div class="tutorial-banner" id="tutorialBanner">
+            <div class="tutorial-step-tag" id="tutorialStepTag">TUTORIAL • JOGO PAUSADO</div>
+            <div class="tutorial-text" id="tutorialText">MOVA SUA NAVE NAS 4 DIREÇÕES PARA COMEÇAR!</div>
+            <div class="tutorial-dirs" id="tutorialDirsRow">
+                <span class="dir-pill" id="dirUpPill">↑ CIMA</span>
+                <span class="dir-pill" id="dirDownPill">↓ BAIXO</span>
+                <span class="dir-pill" id="dirLeftPill">← ESQ</span>
+                <span class="dir-pill" id="dirRightPill">→ DIR</span>
+            </div>
+            <div class="tutorial-sub" id="tutorialSub">ARRASTE O DEDO NA TELA OU USE AS SETAS</div>
+            <button type="button" class="tutorial-skip-btn" id="tutorialSkipBtn">PULAR [X]</button>
+        </div>
+
         <!-- Alerta de Modo Overdrive -->
         <div class="hostile-banner" id="hostileAlertBanner">⚠ ALERTA: OVERDRIVE INIMIGO ATIVADO!</div>
 
         <!-- Tela Inicial -->
         <div class="overlay-screen" id="startScreen">
+            <div class="menu-top-bar">
+                <button type="button" class="lang-toggle-btn" id="menuLangBtn" title="Switch Language">🌐 PT / EN</button>
+            </div>
+
             <button type="button" class="version-badge-btn" id="openChangelogBtn" style="display: none;">
-                <span>★ NOVIDADES</span>
-                <span id="menuVersionLabel">2.1</span>
+                <span id="menuNewBadgeText">★ NOVIDADES</span>
+                <span id="menuVersionLabel">v2.3</span>
             </button>
 
             <div class="game-title" id="menuGameTitle">NEON IMPACT GALAXY</div>
-            <div class="game-subtitle">AVENTURA ESPACIAL EM 16-BIT</div>
+            <div class="game-subtitle" id="menuSubtitle">AVENTURA ESPACIAL EM 16-BIT</div>
 
             <div class="card-panel">
                 <div class="pilot-input-group">
-                    <label for="playerNameInput" class="stat-label">NOME DO PILOTO</label>
+                    <label for="playerNameInput" class="stat-label" id="pilotLabel">NOME DO PILOTO</label>
                     <input type="text" id="playerNameInput" class="pilot-input" maxlength="16" placeholder="" value="">
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">RECORDE PESSOAL</span>
+                    <span class="stat-label" id="menuHighScoreLabel">RECORDE PESSOAL</span>
                     <span class="stat-value highlight" id="menuHighScore"></span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">NÍVEL ALCANÇADO</span>
+                    <span class="stat-label" id="menuBestLevelLabel">NÍVEL ALCANÇADO</span>
                     <span class="stat-value" id="menuBestLevel" style="color: #00ff88;"></span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">ABATES</span>
+                    <span class="stat-label" id="menuTotalKillsLabel">ABATES</span>
                     <span class="stat-value" id="menuTotalKills" style="color: #00f3ff;"></span>
                 </div>
                 <div class="stat-row" id="savedProgressRow" style="display: none;">
-                    <span class="stat-label">PROGRESSO SALVO</span>
+                    <span class="stat-label" id="savedProgressLabel">PROGRESSO SALVO</span>
                     <span class="stat-value" id="savedProgressSummary" style="color: #ffaa00; font-size: 0.72rem;">NV. 0 • 0/300</span>
                 </div>
             </div>
@@ -675,7 +813,7 @@
                 <button class="primary-btn" id="startBtn">NOVA MISSÃO</button>
             </div>
 
-            <div class="controls-hint">
+            <div class="controls-hint" id="controlsHintBox">
                 <strong>Missão:</strong> Destrua <strong>300</strong> naves inimigas para vencer!<br>
                 <strong>Atenção:</strong> Se <strong>100</strong> passarem pela defesa, você perde.<br>
                 Seu progresso é salvo automaticamente durante a partida!
@@ -683,12 +821,12 @@
 
             <div class="record-holder-box">
                 <div class="record-holder-header">
-                    ★ RECORDE ATUAL • PILOTO: <span id="recordHolderNameEl" style="color: #00f3ff;"></span>
+                    <span id="recordHolderHeaderLabel">★ RECORDE ATUAL • PILOTO:</span> <span id="recordHolderNameEl" style="color: #00f3ff;"></span>
                 </div>
                 <div class="record-holder-grid">
-                    <span>RECORDE: <strong id="bottomMenuHighScore" style="color: #ffd700;">0</strong></span>
-                    <span>NÍVEL: <strong id="recordHolderLevelEl" style="color: #00ff88;">0</strong></span>
-                    <span>ABATES: <strong id="recordHolderKillsEl" style="color: #00f3ff;">0</strong></span>
+                    <span><span id="bottomRecordLabel">RECORDE:</span> <strong id="bottomMenuHighScore" style="color: #ffd700;">0</strong></span>
+                    <span><span id="bottomLevelLabel">NÍVEL:</span> <strong id="recordHolderLevelEl" style="color: #00ff88;">0</strong></span>
+                    <span><span id="bottomKillsLabel">ABATES:</span> <strong id="recordHolderKillsEl" style="color: #00f3ff;">0</strong></span>
                 </div>
             </div>
         </div>
@@ -702,23 +840,23 @@
 
             <div class="card-panel">
                 <div class="stat-row">
-                    <span class="stat-label">PONTUAÇÃO</span>
+                    <span class="stat-label" id="endScoreLabel">PONTUAÇÃO</span>
                     <span class="stat-value" id="finalScore">0</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">RECORDE</span>
+                    <span class="stat-label" id="endRecordLabel">RECORDE</span>
                     <span class="stat-value highlight" id="gameOverHighScore">0</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">NÍVEL ALCANÇADO</span>
+                    <span class="stat-label" id="endLevelLabel">NÍVEL ALCANÇADO</span>
                     <span class="stat-value" id="finalLevelEl" style="color: #00ff88;">0</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">NAVES ABATIDAS</span>
+                    <span class="stat-label" id="endKillsLabel">NAVES ABATIDAS</span>
                     <span class="stat-value" id="asteroidsDestroyedEl">0 / 300</span>
                 </div>
                 <div class="stat-row">
-                    <span class="stat-label">NAVES QUE PASSARAM</span>
+                    <span class="stat-label" id="endMissedLabel">NAVES QUE PASSARAM</span>
                     <span class="stat-value" id="asteroidsMissedEl" style="color: #ff8800;">0 / 100</span>
                 </div>
             </div>
@@ -732,7 +870,7 @@
         <!-- Pop-up de Novidades da Atualização (Oculto no momento) -->
         <div class="changelog-modal" id="changelogModal" style="display: none;">
             <div class="changelog-card">
-                <div class="changelog-tag" id="changelogVersionTag">ATUALIZAÇÃO 2.1</div>
+                <div class="changelog-tag" id="changelogVersionTag">ATUALIZAÇÃO v2.3</div>
                 <div class="changelog-title" id="changelogTitleEl">NOVIDADES DA VERSÃO</div>
                 <ul class="changelog-list" id="changelogListEl"></ul>
                 <button type="button" class="primary-btn" id="closeChangelogBtn">ENTENDI, VAMOS JOGAR!</button>
@@ -741,6 +879,158 @@
     </div>
 
     <script>
+        // =====================================================================
+        // SISTEMA DE INTERNACIONALIZAÇÃO (PT-BR / EN)
+        // =====================================================================
+        const I18N = {
+            pt: {
+                langBtnMenu: '🌐 PT / EN',
+                langBtnHud: 'PT',
+                subtitle: 'AVENTURA ESPACIAL EM 16-BIT',
+                pilotLabel: 'NOME DO PILOTO',
+                pilotPlaceholder: 'DIGITE SEU NOME',
+                menuHighScoreLabel: 'RECORDE PESSOAL',
+                menuBestLevelLabel: 'NÍVEL ALCANÇADO',
+                menuTotalKillsLabel: 'ABATES',
+                savedProgressLabel: 'PROGRESSO SALVO',
+                savedLvlPrefix: 'NV.',
+                continueBtn: 'CONTINUAR MISSÃO',
+                startBtn: 'NOVA MISSÃO',
+                controlsHintHtml: '<strong>Missão:</strong> Destrua <strong>300</strong> naves inimigas para vencer!<br><strong>Atenção:</strong> Se <strong>100</strong> passarem pela defesa, você perde.<br>Seu progresso é salvo automaticamente durante a partida!',
+                recordHolderHeader: '★ RECORDE ATUAL • PILOTO:',
+                bottomRecordLabel: 'RECORDE:',
+                bottomLevelLabel: 'NÍVEL:',
+                bottomKillsLabel: 'ABATES:',
+                hudHome: 'INÍCIO',
+                hudPilot: 'PILOTO:',
+                hudRecord: 'RECORDE:',
+                hudLevel: 'NÍVEL:',
+                hudKills: 'ABATES:',
+                hudMissed: 'ESCAPARAM:',
+                weaponStatus: (lvl, shots) => `ARMA NV. ${lvl} (${shots}x)`,
+                shieldStatus: 'ESCUDO ATIVO',
+                overdriveBanner: '⚠ ALERTA: OVERDRIVE INIMIGO ATIVADO!',
+                bossBanner: '⚠ ALERTA: NAVE-MÃE INIMIGA DETECTADA!',
+                tutStep1Tag: 'TUTORIAL • JOGO PAUSADO',
+                tutStep1Text: 'MOVA A NAVE NAS 4 DIREÇÕES PARA INICIAR!',
+                tutStep1Sub: 'ARRASTE O DEDO NA TELA OU USE AS SETAS',
+                tutDirUp: '↑ CIMA',
+                tutDirDown: '↓ BAIXO',
+                tutDirLeft: '← ESQ',
+                tutDirRight: '→ DIR',
+                tutReadyFloat: 'CONTROLES OK! VALENDO!',
+                tutStep2Tag: 'TUTORIAL • PASSO 2/2',
+                tutStep2Text: 'DISPARO AUTOMÁTICO! ABATA 300 NAVES PARA VENCER!',
+                tutStep2Sub: 'NÃO DEIXE 100 INIMIGOS PASSAREM PELA DEFESA',
+                tutSkip: 'PULAR [X]',
+                gameOverTitle: 'FIM DE JOGO',
+                victoryTitle: 'MISSÃO CUMPRIDA!',
+                reasonShipDestroyed: 'NAVE DESTRUÍDA',
+                reasonDefenseBreached: '100 INIMIGOS ROMPERAM A DEFESA!',
+                reasonVictory: '300 INIMIGOS DESTRUÍDOS!',
+                newRecordBadge: '★ NOVO RECORDE! ★',
+                endScoreLabel: 'PONTUAÇÃO',
+                endRecordLabel: 'RECORDE',
+                endLevelLabel: 'NÍVEL ALCANÇADO',
+                endKillsLabel: 'NAVES ABATIDAS',
+                endMissedLabel: 'NAVES QUE PASSARAM',
+                playAgainBtn: 'JOGAR NOVAMENTE',
+                backToMenuBtn: 'PÁGINA INICIAL',
+                floatHeal: '+1 VIDA',
+                floatHealPts: '+250 PTS',
+                floatShieldAbsorbed: 'ESCUDO ABSORVEU!',
+                floatUpgradeLost: 'UPGRADE PERDIDO!',
+                floatWelcomeBack: (name) => `BEM-VINDO DE VOLTA, ${name}!`,
+                floatWeaponIncoming: 'MELHORIA DE DISPARO A CAMINHO!',
+                floatAllyActive: 'SUPORTE ALIADO ATIVADO!',
+                floatBossDefeated: (pts) => `NAVE-MÃE DESTRUÍDA! +${pts}`,
+                floatLevelUp: (lvl) => `NÍVEL ${lvl}! TIROS +RÁPIDOS`,
+                floatShieldActive: 'ESCUDO ATIVO!',
+                floatWeaponPermanent: (shots) => `DISPARO ${shots}x PERMANENTE!`
+            },
+            en: {
+                langBtnMenu: '🌐 EN / PT',
+                langBtnHud: 'EN',
+                subtitle: '16-BIT RETRO SPACE SHOOTER',
+                pilotLabel: 'PILOT CALLSIGN',
+                pilotPlaceholder: 'ENTER YOUR NAME',
+                menuHighScoreLabel: 'PERSONAL BEST',
+                menuBestLevelLabel: 'HIGHEST LEVEL',
+                menuTotalKillsLabel: 'TOTAL KILLS',
+                savedProgressLabel: 'SAVED MISSION',
+                savedLvlPrefix: 'LVL',
+                continueBtn: 'CONTINUE MISSION',
+                startBtn: 'NEW MISSION',
+                controlsHintHtml: '<strong>Mission:</strong> Destroy <strong>300</strong> enemy ships to win!<br><strong>Warning:</strong> If <strong>100</strong> slip past your defense, you lose.<br>Your progress is saved automatically during battle!',
+                recordHolderHeader: '★ TOP RECORD • PILOT:',
+                bottomRecordLabel: 'BEST:',
+                bottomLevelLabel: 'LVL:',
+                bottomKillsLabel: 'KILLS:',
+                hudHome: 'HOME',
+                hudPilot: 'PILOT:',
+                hudRecord: 'BEST:',
+                hudLevel: 'LEVEL:',
+                hudKills: 'KILLS:',
+                hudMissed: 'ESCAPED:',
+                weaponStatus: (lvl, shots) => `WEAPON LV.${lvl} (${shots}x)`,
+                shieldStatus: 'SHIELD ACTIVE',
+                overdriveBanner: '⚠ WARNING: ENEMY OVERDRIVE ACTIVE!',
+                bossBanner: '⚠ ALERT: ENEMY MOTHERSHIP DETECTED!',
+                tutStep1Tag: 'TUTORIAL • GAME PAUSED',
+                tutStep1Text: 'MOVE YOUR SHIP IN ALL 4 DIRECTIONS TO START!',
+                tutStep1Sub: 'DRAG YOUR FINGER ON SCREEN OR USE ARROWS',
+                tutDirUp: '↑ UP',
+                tutDirDown: '↓ DOWN',
+                tutDirLeft: '← LEFT',
+                tutDirRight: '→ RIGHT',
+                tutReadyFloat: 'CONTROLS READY! GO!',
+                tutStep2Tag: 'TUTORIAL • STEP 2/2',
+                tutStep2Text: 'AUTO-FIRE ACTIVE! DESTROY 300 SHIPS TO WIN!',
+                tutStep2Sub: 'DO NOT LET 100 ENEMIES BREACH YOUR DEFENSE',
+                tutSkip: 'SKIP [X]',
+                gameOverTitle: 'GAME OVER',
+                victoryTitle: 'MISSION ACCOMPLISHED!',
+                reasonShipDestroyed: 'SHIP DESTROYED',
+                reasonDefenseBreached: '100 ENEMIES BREACHED DEFENSE!',
+                reasonVictory: '300 ENEMIES DESTROYED!',
+                newRecordBadge: '★ NEW HIGH SCORE! ★',
+                endScoreLabel: 'FINAL SCORE',
+                endRecordLabel: 'HIGH SCORE',
+                endLevelLabel: 'LEVEL REACHED',
+                endKillsLabel: 'SHIPS DESTROYED',
+                endMissedLabel: 'SHIPS ESCAPED',
+                playAgainBtn: 'PLAY AGAIN',
+                backToMenuBtn: 'MAIN MENU',
+                floatHeal: '+1 LIFE',
+                floatHealPts: '+250 PTS',
+                floatShieldAbsorbed: 'SHIELD ABSORBED HIT!',
+                floatUpgradeLost: 'UPGRADE LOST!',
+                floatWelcomeBack: (name) => `WELCOME BACK, ${name}!`,
+                floatWeaponIncoming: 'WEAPON UPGRADE INCOMING!',
+                floatAllyActive: 'ALLY SUPPORT DEPLOYED!',
+                floatBossDefeated: (pts) => `MOTHERSHIP DESTROYED! +${pts}`,
+                floatLevelUp: (lvl) => `LEVEL ${lvl}! FASTER FIRE RATE`,
+                floatShieldActive: 'SHIELD ACTIVE!',
+                floatWeaponPermanent: (shots) => `PERMANENT ${shots}x FIRE!`
+            }
+        };
+
+        let currentLang = 'en';
+        try {
+            const savedLang = localStorage.getItem('neonDashLang');
+            if (savedLang === 'pt' || savedLang === 'en') {
+                currentLang = savedLang;
+            } else {
+                const navLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+                currentLang = navLang.startsWith('pt') ? 'pt' : 'en';
+            }
+        } catch (e) {}
+
+        function t(key, ...args) {
+            const val = (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+            return typeof val === 'function' ? val(...args) : val;
+        }
+
         // =====================================================================
         // MOTOR DE ÁUDIO SINTETIZADO (8-BIT / ARCADE)
         // =====================================================================
@@ -976,17 +1266,17 @@
         }
 
         // =====================================================================
-        // CONFIGURAÇÃO DE VERSÃO E NOVIDADES (DESATIVADO TEMPORARIAMENTE)
+        // CONFIGURAÇÃO DE VERSÃO E NOVIDADES
         // =====================================================================
         const SHOW_CHANGELOG_FEATURE = false;
         const UPDATE_INFO = {
-            version: '2.1',
+            version: '2.3',
             title: 'NEON IMPACT GALAXY!',
             notes: [
-                'Novo título oficial: NEON IMPACT GALAXY: Aventura Espacial em 16-Bit!',
-                'Sistema de recordes competitivo e protegido contra alterações manuais.',
-                'Sprites pixelados 16-bit retrô, batalha contra a Nave-Mãe e suporte aliado.',
-                'Todos os seus recordes, níveis e perfis de piloto foram preservados!'
+                'Multi-language support: Switch seamlessly between English and Portuguese!',
+                'Interactive 16-bit onboarding tutorial for new pilots.',
+                'Retro 16-bit pixel sprites, Mothership boss battle & Ally Wingman support.',
+                'All high scores, levels, and pilot profiles are preserved!'
             ]
         };
 
@@ -1083,26 +1373,42 @@
             Y: '#ffaa00'
         };
 
-        function drawPixelMatrix(ctx, matrix, pixelSize, overrideColor = null) {
+        const spriteCache = new Map();
+
+        function getCachedSprite(matrix, pixelSize, overrideColor = null) {
+            const key = `${matrix[0]}_${matrix.length}_${pixelSize}_${overrideColor || 'default'}`;
+            let cached = spriteCache.get(key);
+            if (cached) return cached;
+
             const rows = matrix.length;
             const cols = matrix[0].length;
-            const startX = -Math.floor((cols * pixelSize) / 2);
-            const startY = -Math.floor((rows * pixelSize) / 2);
+            const offCanvas = document.createElement('canvas');
+            offCanvas.width = cols * pixelSize;
+            offCanvas.height = rows * pixelSize;
+            const offCtx = offCanvas.getContext('2d');
+            offCtx.imageSmoothingEnabled = false;
 
             for (let r = 0; r < rows; r++) {
                 const rowStr = matrix[r];
                 for (let c = 0; c < cols; c++) {
                     const ch = rowStr[c];
                     if (ch === '.') continue;
-                    ctx.fillStyle = overrideColor || PIXEL_PALETTE[ch] || '#ffffff';
-                    ctx.fillRect(
-                        Math.round(startX + c * pixelSize),
-                        Math.round(startY + r * pixelSize),
-                        pixelSize,
-                        pixelSize
-                    );
+                    offCtx.fillStyle = overrideColor || PIXEL_PALETTE[ch] || '#ffffff';
+                    offCtx.fillRect(c * pixelSize, r * pixelSize, pixelSize, pixelSize);
                 }
             }
+
+            spriteCache.set(key, offCanvas);
+            return offCanvas;
+        }
+
+        function drawPixelMatrix(ctx, matrix, pixelSize, overrideColor = null) {
+            const sprite = getCachedSprite(matrix, pixelSize, overrideColor);
+            ctx.drawImage(
+                sprite,
+                -Math.floor(sprite.width / 2),
+                -Math.floor(sprite.height / 2)
+            );
         }
 
         const canvas = document.getElementById('gameCanvas');
@@ -1134,7 +1440,16 @@
         let totalCareerKills = 0;
         let savedProgress = null;
 
+        // Estado do Tutorial Interativo (Walkthrough)
+        let tutorialCompleted = false;
+        let tutorialStep = 0; // 0 = inativo, 1 = pausado aguardando 4 direções, 2 = combate liberado
+        let tutorialTimer = 0;
+        let isTutorialPaused = false;
+        let tutorialDirProgress = { up: 0, down: 0, left: 0, right: 0 };
+        let tutorialDirsDone = { up: false, down: false, left: false, right: false };
+
         try {
+            tutorialCompleted = localStorage.getItem('neonDashTutorialDone') === '1';
             const storedUser = (localStorage.getItem('neonDashUsername') || '').trim().toUpperCase();
             playerName = storedUser === 'PILOTO 01' ? '' : storedUser;
             highScore = parseInt(localStorage.getItem('neonDashHighScore') || '0', 10);
@@ -1192,6 +1507,7 @@
         let elapsedTime = 0;
         let screenShake = 0;
         let autoSaveTimer = 0;
+        let lastDisplayedScore = -1;
 
         let enemySpawnTimer = 0;
         let powerUpSpawnTimer = 4.5;
@@ -1217,6 +1533,17 @@
         const weaponStatusEl = document.getElementById('weaponStatus');
         const shieldStatusEl = document.getElementById('shieldStatus');
         const hostileAlertBanner = document.getElementById('hostileAlertBanner');
+
+        const tutorialBanner = document.getElementById('tutorialBanner');
+        const tutorialStepTag = document.getElementById('tutorialStepTag');
+        const tutorialText = document.getElementById('tutorialText');
+        const tutorialDirsRow = document.getElementById('tutorialDirsRow');
+        const dirUpPill = document.getElementById('dirUpPill');
+        const dirDownPill = document.getElementById('dirDownPill');
+        const dirLeftPill = document.getElementById('dirLeftPill');
+        const dirRightPill = document.getElementById('dirRightPill');
+        const tutorialSub = document.getElementById('tutorialSub');
+        const tutorialSkipBtn = document.getElementById('tutorialSkipBtn');
 
         const playerNameInput = document.getElementById('playerNameInput');
         const menuHighScore = document.getElementById('menuHighScore');
@@ -1248,9 +1575,120 @@
         const asteroidsMissedEl = document.getElementById('asteroidsMissedEl');
         const newRecordBadge = document.getElementById('newRecordBadge');
 
+        function applyLanguageUI() {
+            document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : 'en';
+            document.getElementById('menuLangBtn').textContent = t('langBtnMenu');
+            document.getElementById('hudLangBtn').textContent = t('langBtnHud');
+            document.getElementById('menuSubtitle').textContent = t('subtitle');
+            document.getElementById('pilotLabel').textContent = t('pilotLabel');
+            playerNameInput.placeholder = t('pilotPlaceholder');
+            document.getElementById('menuHighScoreLabel').textContent = t('menuHighScoreLabel');
+            document.getElementById('menuBestLevelLabel').textContent = t('menuBestLevelLabel');
+            document.getElementById('menuTotalKillsLabel').textContent = t('menuTotalKillsLabel');
+            document.getElementById('savedProgressLabel').textContent = t('savedProgressLabel');
+            continueBtn.textContent = t('continueBtn');
+            document.getElementById('startBtn').textContent = t('startBtn');
+            document.getElementById('controlsHintBox').innerHTML = t('controlsHintHtml');
+            document.getElementById('recordHolderHeaderLabel').textContent = t('recordHolderHeader');
+            document.getElementById('bottomRecordLabel').textContent = t('bottomRecordLabel');
+            document.getElementById('bottomLevelLabel').textContent = t('bottomLevelLabel');
+            document.getElementById('bottomKillsLabel').textContent = t('bottomKillsLabel');
+
+            document.getElementById('hudHomeLabel').textContent = t('hudHome');
+            document.getElementById('hudPilotLabel').textContent = t('hudPilot');
+            document.getElementById('hudRecordLabel').textContent = t('hudRecord');
+            document.getElementById('hudLevelLabel').textContent = t('hudLevel');
+            document.getElementById('hudKillsLabel').textContent = t('hudKills');
+            document.getElementById('hudMissedLabel').textContent = t('hudMissed');
+            shieldStatusEl.textContent = t('shieldStatus');
+            updateWeaponHUD();
+
+            document.getElementById('endScoreLabel').textContent = t('endScoreLabel');
+            document.getElementById('endRecordLabel').textContent = t('endRecordLabel');
+            document.getElementById('endLevelLabel').textContent = t('endLevelLabel');
+            document.getElementById('endKillsLabel').textContent = t('endKillsLabel');
+            document.getElementById('endMissedLabel').textContent = t('endMissedLabel');
+            newRecordBadge.textContent = t('newRecordBadge');
+            document.getElementById('playAgainBtn').textContent = t('playAgainBtn');
+            document.getElementById('backToMenuBtn').textContent = t('backToMenuBtn');
+            tutorialSkipBtn.textContent = t('tutSkip');
+            dirUpPill.textContent = t('tutDirUp');
+            dirDownPill.textContent = t('tutDirDown');
+            dirLeftPill.textContent = t('tutDirLeft');
+            dirRightPill.textContent = t('tutDirRight');
+
+            if (tutorialStep === 1) {
+                tutorialStepTag.textContent = t('tutStep1Tag');
+                tutorialText.textContent = t('tutStep1Text');
+                tutorialSub.textContent = t('tutStep1Sub');
+            } else if (tutorialStep === 2) {
+                tutorialStepTag.textContent = t('tutStep2Tag');
+                tutorialText.textContent = t('tutStep2Text');
+                tutorialSub.textContent = t('tutStep2Sub');
+            }
+
+            refreshMenuProgressUI(false);
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'pt' ? 'en' : 'pt';
+            try {
+                localStorage.setItem('neonDashLang', currentLang);
+            } catch (e) {}
+            applyLanguageUI();
+        }
+
+        document.getElementById('menuLangBtn').addEventListener('click', toggleLanguage);
+        document.getElementById('hudLangBtn').addEventListener('click', toggleLanguage);
+
+        // =====================================================================
+        // CONTROLE DO TUTORIAL INTERATIVO (WALKTHROUGH)
+        // =====================================================================
+        function updateTutorialDirsUI() {
+            dirUpPill.classList.toggle('done', tutorialDirsDone.up);
+            dirDownPill.classList.toggle('done', tutorialDirsDone.down);
+            dirLeftPill.classList.toggle('done', tutorialDirsDone.left);
+            dirRightPill.classList.toggle('done', tutorialDirsDone.right);
+        }
+
+        function startTutorialWalkthrough() {
+            tutorialStep = 1;
+            isTutorialPaused = true;
+            tutorialTimer = 0;
+            player.x = width / 2;
+            player.y = Math.max(180, Math.min(height - 165, height * 0.68));
+            tutorialDirProgress = { up: 0, down: 0, left: 0, right: 0 };
+            tutorialDirsDone = { up: false, down: false, left: false, right: false };
+            updateTutorialDirsUI();
+            tutorialDirsRow.style.display = 'flex';
+            tutorialStepTag.textContent = t('tutStep1Tag');
+            tutorialText.textContent = t('tutStep1Text');
+            tutorialSub.textContent = t('tutStep1Sub');
+            tutorialBanner.classList.add('visible');
+        }
+
+        function advanceTutorialToStep2() {
+            if (tutorialStep !== 1) return;
+            sound.playWeaponUpgrade();
+            addFloatingText(player.x, player.y - 45, t('tutReadyFloat'), '#00ff88');
+            finishTutorialWalkthrough();
+        }
+
+        function finishTutorialWalkthrough() {
+            isTutorialPaused = false;
+            tutorialStep = 0;
+            tutorialCompleted = true;
+            tutorialBanner.classList.remove('visible');
+            try {
+                localStorage.setItem('neonDashTutorialDone', '1');
+            } catch (e) {}
+        }
+
+        tutorialSkipBtn.addEventListener('click', finishTutorialWalkthrough);
+
         function renderChangelogModal() {
             menuVersionLabel.textContent = `v${UPDATE_INFO.version}`;
-            changelogVersionTag.textContent = `ATUALIZAÇÃO v${UPDATE_INFO.version}`;
+            changelogVersionTag.textContent = `UPDATE v${UPDATE_INFO.version}`;
             changelogTitleEl.textContent = UPDATE_INFO.title;
             changelogListEl.innerHTML = '';
             UPDATE_INFO.notes.forEach(note => {
@@ -1397,7 +1835,7 @@
 
             if (savedProgress && savedProgress.asteroidsDestroyed < TARGET_DESTROYED && savedProgress.lives > 0) {
                 savedProgressRow.style.display = 'flex';
-                savedProgressSummary.textContent = `NV. ${savedProgress.currentLevel} • ${savedProgress.asteroidsDestroyed}/300`;
+                savedProgressSummary.textContent = `${t('savedLvlPrefix')} ${savedProgress.currentLevel} • ${savedProgress.asteroidsDestroyed}/300`;
                 continueBtn.classList.add('visible');
             } else {
                 savedProgressRow.style.display = 'none';
@@ -1438,14 +1876,14 @@
             refreshMenuProgressUI(true);
         });
 
-        refreshMenuProgressUI(true);
-
         const keys = { ArrowLeft: false, ArrowRight: false, ArrowUp: false, ArrowDown: false, a: false, d: false, w: false, s: false };
         let isDragging = false;
         let dragStartX = 0;
         let dragStartY = 0;
         let playerStartX = 0;
         let playerStartY = 0;
+        let targetDragX = null;
+        let targetDragY = null;
 
         class Star {
             constructor() {
@@ -1475,10 +1913,12 @@
             constructor() {
                 this.x = width / 2;
                 this.y = height - 115;
+                this.vx = 0;
+                this.vy = 0;
                 this.radius = 20;
-                this.speed = 420;
+                this.speed = 360;
                 this.lives = 3;
-                this.maxLives = 4;
+                this.maxLives = 6;
                 this.hasShield = false;
                 this.weaponLevel = 1;
                 this.shootTimer = 0;
@@ -1487,6 +1927,12 @@
             }
 
             update(dt) {
+                const prevX = this.x;
+                const prevY = this.y;
+                const marginX = 28;
+                const minY = 85;
+                const maxY = height - 45;
+
                 let moveX = 0;
                 let moveY = 0;
 
@@ -1495,24 +1941,89 @@
                 if (keys.ArrowUp || keys.w) moveY -= 1;
                 if (keys.ArrowDown || keys.s) moveY += 1;
 
-                if (moveX !== 0 || moveY !== 0) {
-                    const len = Math.hypot(moveX, moveY);
-                    this.x += (moveX / len) * this.speed * dt;
-                    this.y += (moveY / len) * this.speed * dt;
+                if (isDragging && targetDragX !== null && targetDragY !== null) {
+                    const clampedTargetX = Math.max(marginX, Math.min(width - marginX, targetDragX));
+                    const clampedTargetY = Math.max(minY, Math.min(maxY, targetDragY));
+                    const smoothFactor = Math.min(1, dt * 11);
+                    this.x += (clampedTargetX - this.x) * smoothFactor;
+                    this.y += (clampedTargetY - this.y) * smoothFactor;
+                    this.vx = (clampedTargetX - this.x) * 8;
+                    this.vy = (clampedTargetY - this.y) * 8;
+                } else {
+                    let targetVx = 0;
+                    let targetVy = 0;
+                    if (moveX !== 0 || moveY !== 0) {
+                        const len = Math.hypot(moveX, moveY);
+                        targetVx = (moveX / len) * this.speed;
+                        targetVy = (moveY / len) * this.speed;
+                    }
+                    const accelRate = (moveX !== 0 || moveY !== 0) ? 10 : 8.5;
+                    const velSmooth = Math.min(1, dt * accelRate);
+                    this.vx += (targetVx - this.vx) * velSmooth;
+                    this.vy += (targetVy - this.vy) * velSmooth;
+
+                    if (Math.abs(this.vx) < 1) this.vx = 0;
+                    if (Math.abs(this.vy) < 1) this.vy = 0;
+
+                    this.x += this.vx * dt;
+                    this.y += this.vy * dt;
                 }
 
-                const targetTilt = moveX * 0.28;
-                this.tilt += (targetTilt - this.tilt) * Math.min(1, dt * 12);
+                const targetTilt = Math.max(-0.28, Math.min(0.28, (this.vx / this.speed) * 0.28));
+                this.tilt += (targetTilt - this.tilt) * Math.min(1, dt * 10);
 
-                const marginX = 28;
-                const minY = 85;
-                const maxY = height - 45;
                 this.x = Math.max(marginX, Math.min(width - marginX, this.x));
                 this.y = Math.max(minY, Math.min(maxY, this.y));
+
+                const dxMoved = this.x - prevX;
+                const dyMoved = this.y - prevY;
+                if (tutorialStep === 1 && (dxMoved !== 0 || dyMoved !== 0)) {
+                    const DIR_THRESHOLD = 105;
+                    let newlyCompleted = false;
+
+                    if (!tutorialDirsDone.up && dyMoved < 0) {
+                        tutorialDirProgress.up += -dyMoved;
+                        if (tutorialDirProgress.up >= DIR_THRESHOLD) {
+                            tutorialDirsDone.up = true;
+                            newlyCompleted = true;
+                        }
+                    }
+                    if (!tutorialDirsDone.down && dyMoved > 0) {
+                        tutorialDirProgress.down += dyMoved;
+                        if (tutorialDirProgress.down >= DIR_THRESHOLD) {
+                            tutorialDirsDone.down = true;
+                            newlyCompleted = true;
+                        }
+                    }
+                    if (!tutorialDirsDone.left && dxMoved < 0) {
+                        tutorialDirProgress.left += -dxMoved;
+                        if (tutorialDirProgress.left >= DIR_THRESHOLD) {
+                            tutorialDirsDone.left = true;
+                            newlyCompleted = true;
+                        }
+                    }
+                    if (!tutorialDirsDone.right && dxMoved > 0) {
+                        tutorialDirProgress.right += dxMoved;
+                        if (tutorialDirProgress.right >= DIR_THRESHOLD) {
+                            tutorialDirsDone.right = true;
+                            newlyCompleted = true;
+                        }
+                    }
+
+                    if (newlyCompleted) {
+                        updateTutorialDirsUI();
+                        sound.playLaser(2);
+                        if (tutorialDirsDone.up && tutorialDirsDone.down && tutorialDirsDone.left && tutorialDirsDone.right) {
+                            advanceTutorialToStep2();
+                        }
+                    }
+                }
 
                 if (this.invulnTimer > 0) {
                     this.invulnTimer -= dt;
                 }
+
+                if (isTutorialPaused) return;
 
                 const levelFireBoost = Math.pow(0.92, currentLevel);
                 const baseInterval = Math.max(0.085, 0.25 * levelFireBoost);
@@ -1565,10 +2076,10 @@
                 if (this.lives < this.maxLives) {
                     this.lives++;
                     updateLivesHUD();
-                    addFloatingText(this.x, this.y - 35, '+1 VIDA', '#ff2a6d');
+                    addFloatingText(this.x, this.y - 35, t('floatHeal'), '#ff2a6d');
                 } else {
                     score += 250;
-                    addFloatingText(this.x, this.y - 35, '+250 PTS', '#ffd700');
+                    addFloatingText(this.x, this.y - 35, t('floatHealPts'), '#ffd700');
                 }
                 saveCurrentProgress();
                 sound.playHeal();
@@ -1584,7 +2095,7 @@
                     screenShake = 10;
                     sound.playShield();
                     createExplosion(this.x, this.y, '#00f3ff', 22);
-                    addFloatingText(this.x, this.y - 30, 'ESCUDO ABSORVEU!', '#00f3ff');
+                    addFloatingText(this.x, this.y - 30, t('floatShieldAbsorbed'), '#00f3ff');
                     saveCurrentProgress();
                     return false;
                 }
@@ -1592,7 +2103,7 @@
                 if (this.weaponLevel > 1) {
                     this.weaponLevel = 1;
                     updateWeaponHUD();
-                    addFloatingText(this.x, this.y - 48, 'UPGRADE PERDIDO!', '#ff8800');
+                    addFloatingText(this.x, this.y - 48, t('floatUpgradeLost'), '#ff8800');
                 }
 
                 this.lives--;
@@ -2079,20 +2590,23 @@
         let floatingTexts = [];
 
         function createExplosion(x, y, color, count = 15) {
-            for (let i = 0; i < count; i++) {
+            const maxParticles = 140;
+            const allowed = Math.max(0, Math.min(count, maxParticles - particles.length));
+            for (let i = 0; i < allowed; i++) {
                 particles.push(new Particle(x, y, color));
             }
         }
 
         function addFloatingText(x, y, text, color) {
+            if (floatingTexts.length > 24) floatingTexts.shift();
             floatingTexts.push(new FloatingText(x, y, text, color));
         }
 
         function updateLivesHUD() {
             const container = document.getElementById('livesContainer');
             container.innerHTML = '';
-            for (let i = 0; i < player.maxLives; i++) {
-                if (i >= player.lives && i >= 3) continue;
+            const visibleSlots = Math.max(3, player.lives);
+            for (let i = 0; i < visibleSlots; i++) {
                 const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
                 svg.setAttribute('viewBox', '0 0 24 24');
                 svg.classList.add('heart-icon');
@@ -2115,7 +2629,7 @@
 
         function updateWeaponHUD() {
             const shotCount = player.weaponLevel === 1 ? 1 : player.weaponLevel === 2 ? 3 : 5;
-            weaponStatusEl.textContent = `ARMA NV. ${player.weaponLevel} (${shotCount}x)`;
+            weaponStatusEl.textContent = t('weaponStatus', player.weaponLevel, shotCount);
         }
 
         function startGame(resumeFromSave = false) {
@@ -2129,6 +2643,9 @@
             } catch (e) {}
 
             gameState = 'PLAYING';
+            isDragging = false;
+            targetDragX = null;
+            targetDragY = null;
             player = new Player();
             allies = [];
             bossShip = null;
@@ -2149,7 +2666,7 @@
                 isHostileActive = Boolean(savedProgress.isHostileActive);
                 bossDefeated = asteroidsDestroyed > 100;
                 elapsedTime = savedProgress.elapsedTime || 0;
-                player.lives = Math.max(1, savedProgress.lives || 3);
+                player.lives = Math.max(1, Math.min(player.maxLives, savedProgress.lives || 3));
                 player.hasShield = Boolean(savedProgress.hasShield);
                 player.weaponLevel = Math.min(3, Math.max(1, savedProgress.weaponLevel || 1));
             } else {
@@ -2173,7 +2690,8 @@
             weaponUpgradeTimer = 17.0;
             allySpawnTimer = 23.0;
 
-            scoreDisplay.textContent = Math.floor(score);
+            lastDisplayedScore = Math.floor(score);
+            scoreDisplay.textContent = lastDisplayedScore;
             hudLevelCount.textContent = currentLevel;
             hudDestroyedCount.textContent = asteroidsDestroyed;
             hudMissedCount.textContent = asteroidsMissed;
@@ -2186,7 +2704,15 @@
             updateWeaponHUD();
 
             if (resumeFromSave && savedProgress && playerName) {
-                addFloatingText(player.x, player.y - 45, `BEM-VINDO DE VOLTA, ${playerName}!`, '#00ff88');
+                addFloatingText(player.x, player.y - 45, t('floatWelcomeBack', playerName), '#00ff88');
+            }
+
+            if (!tutorialCompleted && !resumeFromSave) {
+                startTutorialWalkthrough();
+            } else {
+                isTutorialPaused = false;
+                tutorialStep = 0;
+                tutorialBanner.classList.remove('visible');
             }
 
             saveCurrentProgress();
@@ -2195,25 +2721,30 @@
             hud.classList.add('active');
         }
 
-        function triggerEndGame(isVictory = false, reasonText = 'NAVE DESTRUÍDA') {
+        function triggerEndGame(isVictory = false, reasonKey = 'reasonShipDestroyed') {
             gameState = 'GAMEOVER';
+            isTutorialPaused = false;
+            isDragging = false;
+            targetDragX = null;
+            targetDragY = null;
+            tutorialBanner.classList.remove('visible');
             clearSavedProgress();
 
             if (isVictory) {
                 sound.playVictory();
-                endScreenTitle.textContent = 'MISSÃO CUMPRIDA!';
+                endScreenTitle.textContent = t('victoryTitle');
                 endScreenTitle.style.color = '#00ff88';
                 endScreenTitle.style.textShadow = '4px 4px 0px #00f3ff, 7px 7px 0px #000000';
                 endScreenReason.style.color = '#00ff88';
             } else {
                 sound.playGameOver();
-                endScreenTitle.textContent = 'FIM DE JOGO';
+                endScreenTitle.textContent = t('gameOverTitle');
                 endScreenTitle.style.color = '#ff2a6d';
                 endScreenTitle.style.textShadow = '4px 4px 0px #ffaa00, 7px 7px 0px #000000';
                 endScreenReason.style.color = '#ff2a6d';
             }
-            endScreenReason.textContent = reasonText;
-            endPilotDisplay.textContent = playerName ? `PILOTO: ${playerName}` : '';
+            endScreenReason.textContent = t(reasonKey);
+            endPilotDisplay.textContent = playerName ? `${t('hudPilot')} ${playerName}` : '';
             endPilotDisplay.style.display = playerName ? 'block' : 'none';
 
             hud.classList.remove('active');
@@ -2234,12 +2765,10 @@
             gameOverScreen.classList.remove('hidden');
         }
 
-        function triggerGameOver() {
-            triggerEndGame(false, 'NAVE DESTRUÍDA');
-        }
-
         function returnToMenu() {
             gameState = 'MENU';
+            isTutorialPaused = false;
+            tutorialBanner.classList.remove('visible');
             gameOverScreen.classList.add('hidden');
             hud.classList.remove('active');
             hostileAlertBanner.classList.remove('visible');
@@ -2260,9 +2789,33 @@
 
             if (gameState !== 'PLAYING') return;
 
+            if (isTutorialPaused) {
+                player.update(dt);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    particles[i].update(dt);
+                    if (particles[i].alpha <= 0) particles.splice(i, 1);
+                }
+                for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                    floatingTexts[i].update(dt);
+                    if (floatingTexts[i].alpha <= 0) floatingTexts.splice(i, 1);
+                }
+                return;
+            }
+
             elapsedTime += dt;
             score += dt * 12;
-            scoreDisplay.textContent = Math.floor(score);
+            const currentIntScore = Math.floor(score);
+            if (currentIntScore !== lastDisplayedScore) {
+                lastDisplayedScore = currentIntScore;
+                scoreDisplay.textContent = currentIntScore;
+            }
+
+            if (tutorialStep === 2) {
+                tutorialTimer -= dt;
+                if (tutorialTimer <= 0) {
+                    finishTutorialWalkthrough();
+                }
+            }
 
             autoSaveTimer -= dt;
             if (autoSaveTimer <= 0) {
@@ -2299,7 +2852,7 @@
                 if (!bossShip && !bossSpawned) {
                     bossShip = new BossShip();
                     bossSpawned = true;
-                    hostileAlertBanner.textContent = '⚠ ALERTA: NAVE-MÃE INIMIGA DETECTADA!';
+                    hostileAlertBanner.textContent = t('bossBanner');
                     hostileAlertBanner.classList.add('visible');
                     hostileAlertTimer = 3.5;
                     screenShake = 18;
@@ -2325,7 +2878,7 @@
                 if (weaponUpgradeTimer <= 0) {
                     powerUps.push(new PowerUp('weapon'));
                     weaponUpgradeTimer = 17.0;
-                    addFloatingText(width / 2, 110, 'MELHORIA DE DISPARO A CAMINHO!', '#ffaa00');
+                    addFloatingText(width / 2, 110, t('floatWeaponIncoming'), '#ffaa00');
                 }
 
                 allySpawnTimer -= dt;
@@ -2333,7 +2886,7 @@
                     allies.push(new AllyShip(player));
                     allySpawnTimer = 23.0;
                     sound.playShield();
-                    addFloatingText(player.x, player.y - 52, 'SUPORTE ALIADO ATIVADO!', '#00ff88');
+                    addFloatingText(player.x, player.y - 52, t('floatAllyActive'), '#00ff88');
                 }
             }
 
@@ -2365,7 +2918,7 @@
                     enemyBullets.splice(i, 1);
                     const dead = player.takeDamage();
                     if (dead) {
-                        triggerEndGame(false, 'NAVE DESTRUÍDA');
+                        triggerEndGame(false, 'reasonShipDestroyed');
                         return;
                     }
                 }
@@ -2408,12 +2961,12 @@
                             sound.playExplosion();
                             createExplosion(defeatedX, defeatedY, '#ff2a6d', 45);
                             createExplosion(defeatedX, defeatedY, '#ffaa00', 30);
-                            addFloatingText(defeatedX, defeatedY, `NAVE-MÃE DESTRUÍDA! +${gained}`, '#ffd700');
+                            addFloatingText(defeatedX, defeatedY, t('floatBossDefeated', gained), '#ffd700');
 
                             if (asteroidsDestroyed >= TARGET_DESTROYED) {
                                 score += 5000;
                                 scoreDisplay.textContent = Math.floor(score);
-                                triggerEndGame(true, '300 INIMIGOS DESTRUÍDOS!');
+                                triggerEndGame(true, 'reasonVictory');
                                 return;
                             }
                             break;
@@ -2428,7 +2981,7 @@
                     if (playerBossDist < bossShip.radius + player.radius * 0.8) {
                         const dead = player.takeDamage();
                         if (dead) {
-                            triggerEndGame(false, 'NAVE DESTRUÍDA');
+                            triggerEndGame(false, 'reasonShipDestroyed');
                             return;
                         }
                     }
@@ -2449,7 +3002,7 @@
                     }
 
                     if (asteroidsMissed >= MAX_MISSED) {
-                        triggerEndGame(false, '100 INIMIGOS ROMPERAM A DEFESA!');
+                        triggerEndGame(false, 'reasonDefenseBreached');
                         return;
                     }
                     continue;
@@ -2468,18 +3021,23 @@
                             asteroidsDestroyed++;
                             hudDestroyedCount.textContent = asteroidsDestroyed;
 
+                            if (tutorialStep === 2 && asteroidsDestroyed >= 2) {
+                                finishTutorialWalkthrough();
+                            }
+
                             const newLevel = Math.floor(asteroidsDestroyed / 13);
                             if (newLevel > currentLevel) {
                                 currentLevel = newLevel;
                                 hudLevelCount.textContent = currentLevel;
                                 sound.playWeaponUpgrade();
-                                addFloatingText(player.x, player.y - 44, `NÍVEL ${currentLevel}! TIROS +RÁPIDOS`, '#00ff88');
+                                addFloatingText(player.x, player.y - 44, t('floatLevelUp', currentLevel), '#00ff88');
                             }
 
                             if (asteroidsDestroyed === 103 && !isHostileActive) {
                                 isHostileActive = true;
                                 hostileAlertTimer = 3.5;
                                 hudDestroyedContainer.classList.add('hostile-mode');
+                                hostileAlertBanner.textContent = t('overdriveBanner');
                                 hostileAlertBanner.classList.add('visible');
                                 screenShake = 18;
                                 sound.playHostileAlert();
@@ -2500,7 +3058,7 @@
                                 obstacles.splice(i, 1);
                                 score += 5000;
                                 scoreDisplay.textContent = Math.floor(score);
-                                triggerEndGame(true, '300 INIMIGOS DESTRUÍDOS!');
+                                triggerEndGame(true, 'reasonVictory');
                                 return;
                             }
                         } else {
@@ -2521,7 +3079,7 @@
                     createExplosion(obs.x, obs.y, obs.color, 20);
                     const dead = player.takeDamage();
                     if (dead) {
-                        triggerEndGame(false, 'NAVE DESTRUÍDA');
+                        triggerEndGame(false, 'reasonShipDestroyed');
                         return;
                     }
                 }
@@ -2544,11 +3102,11 @@
                         player.heal();
                     } else if (pu.type === 'shield') {
                         player.activateShield();
-                        addFloatingText(player.x, player.y - 35, 'ESCUDO ATIVO!', '#00f3ff');
+                        addFloatingText(player.x, player.y - 35, t('floatShieldActive'), '#00f3ff');
                     } else if (pu.type === 'weapon') {
                         player.upgradeWeapon();
                         const shotCount = player.weaponLevel === 2 ? 3 : 5;
-                        addFloatingText(player.x, player.y - 35, `DISPARO ${shotCount}x PERMANENTE!`, '#ffaa00');
+                        addFloatingText(player.x, player.y - 35, t('floatWeaponPermanent', shotCount), '#ffaa00');
                     }
                 }
             }
@@ -2622,6 +3180,8 @@
             dragStartY = touch.clientY;
             playerStartX = player.x;
             playerStartY = player.y;
+            targetDragX = player.x;
+            targetDragY = player.y;
         }, { passive: true });
 
         canvas.addEventListener('touchmove', (e) => {
@@ -2629,12 +3189,14 @@
             const touch = e.touches[0];
             const dx = touch.clientX - dragStartX;
             const dy = touch.clientY - dragStartY;
-            player.x = playerStartX + dx;
-            player.y = playerStartY + dy;
+            targetDragX = playerStartX + dx;
+            targetDragY = playerStartY + dy;
         }, { passive: true });
 
         canvas.addEventListener('touchend', () => {
             isDragging = false;
+            targetDragX = null;
+            targetDragY = null;
         });
 
         canvas.addEventListener('mousedown', (e) => {
@@ -2644,25 +3206,35 @@
             dragStartY = e.clientY;
             playerStartX = player.x;
             playerStartY = player.y;
+            targetDragX = player.x;
+            targetDragY = player.y;
         });
 
         window.addEventListener('mousemove', (e) => {
             if (!isDragging || gameState !== 'PLAYING') return;
             const dx = e.clientX - dragStartX;
             const dy = e.clientY - dragStartY;
-            player.x = playerStartX + dx;
-            player.y = playerStartY + dy;
+            targetDragX = playerStartX + dx;
+            targetDragY = playerStartY + dy;
         });
 
         window.addEventListener('mouseup', () => {
             isDragging = false;
+            targetDragX = null;
+            targetDragY = null;
         });
 
         document.getElementById('hudHomeBtn').addEventListener('click', saveAndReturnToMenu);
         document.getElementById('startBtn').addEventListener('click', () => startGame(false));
         continueBtn.addEventListener('click', () => startGame(true));
-        document.getElementById('playAgainBtn').addEventListener('click', () => startGame(false));
-        document.getElementById('backToMenuBtn').addEventListener('click', returnToMenu);
+
+        document.getElementById('playAgainBtn').addEventListener('click', () => {
+            startGame(false);
+        });
+
+        document.getElementById('backToMenuBtn').addEventListener('click', () => {
+            returnToMenu();
+        });
 
         document.getElementById('soundToggleBtn').addEventListener('click', () => {
             sound.init();
@@ -2676,6 +3248,9 @@
                 saveCurrentProgress();
             }
         });
+
+        applyLanguageUI();
+        refreshMenuProgressUI(true);
 
         window.onload = function () {
             lastTime = performance.now();
