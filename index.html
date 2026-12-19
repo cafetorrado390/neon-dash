@@ -2148,6 +2148,8 @@
         const reviveAdBtn = document.getElementById('reviveAdBtn');
 
         // Controle do Google AdMob (Ponte Android)
+        // Mude para false antes de publicar no GitHub/Play Store
+        const SIMULATE_ADMOB_IN_BROWSER = false;
         let lossesSinceLastAd = 0;
         let hasRevivedThisRun = false;
 
@@ -2156,16 +2158,17 @@
                 lossesSinceLastAd = 0;
                 if (window.AndroidAdMob && typeof window.AndroidAdMob.showInterstitialAd === 'function') {
                     window.AndroidAdMob.showInterstitialAd();
+                } else if (SIMULATE_ADMOB_IN_BROWSER) {
+                    console.log('[AdMob Simulação] Intersticial exibido (3ª derrota).');
                 }
             }
         }
 
         function isRewardedAdAvailable() {
-            return Boolean(
-                window.AndroidAdMob &&
-                typeof window.AndroidAdMob.isRewardedReady === 'function' &&
-                window.AndroidAdMob.isRewardedReady()
-            );
+            if (window.AndroidAdMob && typeof window.AndroidAdMob.isRewardedReady === 'function') {
+                return Boolean(window.AndroidAdMob.isRewardedReady());
+            }
+            return SIMULATE_ADMOB_IN_BROWSER;
         }
 
         window.onAdMobRewarded = function () {
@@ -3829,8 +3832,27 @@
         continueBtn.addEventListener('click', () => startGame(true));
 
         reviveAdBtn.addEventListener('click', () => {
-            if (isRewardedAdAvailable()) {
-                window.AndroidAdMob.showRewardedAd();
+            if (window.AndroidAdMob && typeof window.AndroidAdMob.showRewardedAd === 'function') {
+                if (window.AndroidAdMob.isRewardedReady()) {
+                    window.AndroidAdMob.showRewardedAd();
+                }
+                return;
+            }
+            if (SIMULATE_ADMOB_IN_BROWSER && !reviveAdBtn.disabled) {
+                reviveAdBtn.disabled = true;
+                let secondsLeft = 2;
+                reviveAdBtn.textContent = `▶ SIMULANDO VÍDEO... ${secondsLeft}s`;
+                const timer = setInterval(() => {
+                    secondsLeft--;
+                    if (secondsLeft > 0) {
+                        reviveAdBtn.textContent = `▶ SIMULANDO VÍDEO... ${secondsLeft}s`;
+                    } else {
+                        clearInterval(timer);
+                        reviveAdBtn.disabled = false;
+                        reviveAdBtn.textContent = t('reviveAdBtn');
+                        window.onAdMobRewarded();
+                    }
+                }, 1000);
             }
         });
 
