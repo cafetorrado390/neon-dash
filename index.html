@@ -830,6 +830,7 @@
             </div>
 
             <div class="menu-buttons-group">
+                <button class="continue-btn" id="reviveAdBtn">▶ REVIVE (+3 LIVES) • AD</button>
                 <button class="primary-btn" id="playAgainBtn">PLAY AGAIN</button>
                 <button class="secondary-btn" id="backToMenuBtn">MAIN MENU</button>
             </div>
@@ -897,6 +898,8 @@
                 endLevelLabel: 'LEVEL REACHED',
                 endKillsLabel: 'SHIPS DESTROYED',
                 endMissedLabel: 'SHIPS ESCAPED',
+                reviveAdBtn: '▶ REVIVE (+3 LIVES) • AD',
+                floatRevived: 'REVIVED! +3 LIVES',
                 playAgainBtn: 'PLAY AGAIN',
                 backToMenuBtn: 'MAIN MENU',
                 floatHeal: '+1 LIFE',
@@ -957,6 +960,8 @@
                 endLevelLabel: 'NÍVEL ALCANÇADO',
                 endKillsLabel: 'NAVES ABATIDAS',
                 endMissedLabel: 'NAVES QUE PASSARAM',
+                reviveAdBtn: '▶ REVIVER (+3 VIDAS) • VÍDEO',
+                floatRevived: 'REVIVEU! +3 VIDAS',
                 playAgainBtn: 'JOGAR NOVAMENTE',
                 backToMenuBtn: 'PÁGINA INICIAL',
                 floatHeal: '+1 VIDA',
@@ -1017,6 +1022,8 @@
                 endLevelLabel: 'NIVEL ALCANZADO',
                 endKillsLabel: 'NAVES DESTRUIDAS',
                 endMissedLabel: 'NAVES ESCAPADAS',
+                reviveAdBtn: '▶ REVIVIR (+3 VIDAS) • ANUNCIO',
+                floatRevived: '¡REVIVIDO! +3 VIDAS',
                 playAgainBtn: 'JUGAR DE NUEVO',
                 backToMenuBtn: 'MENÚ PRINCIPAL',
                 floatHeal: '+1 VIDA',
@@ -2138,6 +2145,47 @@
         const asteroidsDestroyedEl = document.getElementById('asteroidsDestroyedEl');
         const asteroidsMissedEl = document.getElementById('asteroidsMissedEl');
         const newRecordBadge = document.getElementById('newRecordBadge');
+        const reviveAdBtn = document.getElementById('reviveAdBtn');
+
+        // Controle do Google AdMob (Ponte Android)
+        let lossesSinceLastAd = 0;
+        let hasRevivedThisRun = false;
+
+        function maybeShowInterstitialAd() {
+            if (lossesSinceLastAd >= 3) {
+                lossesSinceLastAd = 0;
+                if (window.AndroidAdMob && typeof window.AndroidAdMob.showInterstitialAd === 'function') {
+                    window.AndroidAdMob.showInterstitialAd();
+                }
+            }
+        }
+
+        function isRewardedAdAvailable() {
+            return Boolean(
+                window.AndroidAdMob &&
+                typeof window.AndroidAdMob.isRewardedReady === 'function' &&
+                window.AndroidAdMob.isRewardedReady()
+            );
+        }
+
+        window.onAdMobRewarded = function () {
+            if (gameState !== 'GAMEOVER' || hasRevivedThisRun) return;
+            hasRevivedThisRun = true;
+            gameState = 'PLAYING';
+            player.lives = 3;
+            player.hasShield = false; // Revive sem escudo para manter o desafio
+            player.invulnTimer = 2.0; // Invencibilidade breve para evitar dano instantâneo
+            enemyBullets = [];
+            shieldStatusEl.classList.remove('active');
+            reviveAdBtn.classList.remove('visible');
+            updateLivesHUD();
+            saveCurrentProgress();
+            gameOverScreen.classList.add('hidden');
+            hud.classList.add('active');
+            sound.playHeal();
+            createExplosion(player.x, player.y, '#00ff88', 24);
+            addFloatingText(player.x, player.y - 42, t('floatRevived'), '#00ff88');
+        };
 
         function applyLanguageUI() {
             document.documentElement.lang = currentLang;
@@ -2171,6 +2219,7 @@
             document.getElementById('endKillsLabel').textContent = t('endKillsLabel');
             document.getElementById('endMissedLabel').textContent = t('endMissedLabel');
             newRecordBadge.textContent = t('newRecordBadge');
+            reviveAdBtn.textContent = t('reviveAdBtn');
             document.getElementById('playAgainBtn').textContent = t('playAgainBtn');
             document.getElementById('backToMenuBtn').textContent = t('backToMenuBtn');
             tutorialSkipBtn.textContent = t('tutSkip');
@@ -3224,6 +3273,7 @@
                 asteroidsMissed = 0;
                 isHostileActive = false;
                 elapsedTime = 0;
+                hasRevivedThisRun = false;
             }
 
             combo = 1;
@@ -3284,12 +3334,15 @@
                 endScreenTitle.style.textShadow = '4px 4px 0px #00f3ff, 7px 7px 0px #000000';
                 endScreenReason.style.color = '#00ff88';
             } else {
+                lossesSinceLastAd++;
                 sound.playGameOver();
                 endScreenTitle.textContent = t('gameOverTitle');
                 endScreenTitle.style.color = '#ff2a6d';
                 endScreenTitle.style.textShadow = '4px 4px 0px #ffaa00, 7px 7px 0px #000000';
                 endScreenReason.style.color = '#ff2a6d';
             }
+            const canReviveWithAd = !isVictory && reasonKey === 'reasonShipDestroyed' && !hasRevivedThisRun && isRewardedAdAvailable();
+            reviveAdBtn.classList.toggle('visible', canReviveWithAd);
             endScreenReason.textContent = t(reasonKey);
             endPilotDisplay.textContent = playerName ? `${t('hudPilot')} ${playerName}` : '';
             endPilotDisplay.style.display = playerName ? 'block' : 'none';
@@ -3775,11 +3828,19 @@
         document.getElementById('startBtn').addEventListener('click', () => startGame(false));
         continueBtn.addEventListener('click', () => startGame(true));
 
+        reviveAdBtn.addEventListener('click', () => {
+            if (isRewardedAdAvailable()) {
+                window.AndroidAdMob.showRewardedAd();
+            }
+        });
+
         document.getElementById('playAgainBtn').addEventListener('click', () => {
+            maybeShowInterstitialAd();
             startGame(false);
         });
 
         document.getElementById('backToMenuBtn').addEventListener('click', () => {
+            maybeShowInterstitialAd();
             returnToMenu();
         });
 
